@@ -1,0 +1,92 @@
+/* Neural Quest — settings.html controls: voice/theme/accessibility pickers. */
+
+.settings-group-heading {
+  margin: 36px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.settings-group-heading:first-of-type { margin-top: 8px; }
+.settings-group-heading h2 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  margin: 0;
+}
+
+.settings-card { margin-bottom: 20px; }
+.settings-card h2 { margin-bottom: 4px; }
+.settings-card > p.lede-sm { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 18px; }
+
+.settings-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.settings-row:last-child { border-bottom: none; }
+.settings-row label.settings-label {
+  font-size: 0.92rem;
+  color: var(--text);
+  font-weight: 500;
+  min-width: 140px;
+}
+.settings-row .settings-control { flex: 1; min-width: 200px; display: flex; align-items: center; gap: 10px; }
+.settings-row select {
+  width: 100%;
+  background: var(--bg-soft-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  padding: 9px 12px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+.settings-row input[type="range"] { flex: 1; accent-color: var(--cyan); }
+.settings-range-value {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--cyan);
+  min-width: 38px;
+  text-align: right;
+}
+
+.swatch-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.swatch-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--border-strong);
+  background: var(--bg-soft-2);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.swatch-btn.is-selected { border-color: var(--cyan); box-shadow: 0 0 0 2px var(--cyan-soft); }
+.swatch-dot { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; }
+
+.toggle-row { display: flex; gap: 8px; }
+.toggle-btn {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-soft-2);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.toggle-btn.is-selected { background: var(--cyan-soft); border-color: var(--cyan); color: var(--cyan); }
+
+.settings-saved-note {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  margin-top: 4px;
+}

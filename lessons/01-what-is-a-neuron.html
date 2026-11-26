@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1: What is a Neuron? — Neural Quest</title>
+<link rel="icon" type="image/svg+xml" href="../src/assets/icons/favicon.svg">
+<link rel="alternate icon" href="../src/assets/icons/favicon.ico">
+<link rel="apple-touch-icon" href="../src/assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../src/css/theme.css">
+<link rel="stylesheet" href="../src/css/course.css">
+<link rel="stylesheet" href="../src/css/robot.css">
+</head>
+<body>
+<div class="container" role="main">
+
+  <div id="lesson-nav-mount"></div>
+
+  <div class="lesson-header">
+    <div id="lesson-header-back-mount"></div>
+    <h1>What is a Neuron?</h1>
+    <span class="eyebrow">Concept</span>
+    <p id="lesson-intro-text">
+      A neuron takes a few numbers in, multiplies each by a <strong>weight</strong>, adds a
+      <strong>bias</strong>, and squeezes the result into a 0–1 output with a curve called
+      <em>sigmoid</em>. That's it — that's the entire building block. Toggle the two inputs on and
+      off and drag the sliders below to see exactly how weights and bias shape the output.
+    </p>
+    <div id="lesson-audio-controls-mount"></div>
+  </div>
+
+  <div class="sim-container">
+    <span class="eyebrow">Experiment</span>
+    <canvas id="perceptron-canvas" width="560" height="220"></canvas>
+    <div class="sim-controls">
+      <button class="btn btn-secondary" id="input1-toggle" type="button"></button>
+      <button class="btn btn-secondary" id="input2-toggle" type="button"></button>
+    </div>
+    <div class="sim-controls">
+      <label>w1 <input type="range" id="w1-slider" min="-3" max="3" step="0.1" value="1"> <span id="w1-value" class="sim-readout"></span></label>
+      <label>w2 <input type="range" id="w2-slider" min="-3" max="3" step="0.1" value="1"> <span id="w2-value" class="sim-readout"></span></label>
+      <label>bias <input type="range" id="bias-slider" min="-3" max="3" step="0.1" value="-0.5"> <span id="bias-value" class="sim-readout"></span></label>
+    </div>
+    <p class="sim-readout" id="perceptron-readout" style="margin-top:12px;"></p>
+
+    <div class="sim-boundary-row">
+      <canvas id="perceptron-boundary-canvas" width="200" height="200" role="img" aria-label="Heatmap of the neuron's output across every possible input, from dark (near 0) to bright (near 1), with the current input marked as a white dot"></canvas>
+      <p class="sim-boundary-caption">The neuron's actual decision surface across <em>every</em> possible (x1, x2) — not just the toggle you picked. Bright = fires close to 1, dark = stays close to 0. The white dot is your current input; the dashed lines mark the four binary corners (0,0), (0,1), (1,0), (1,1).</p>
+    </div>
+
+    <div class="explain-toggle-row">
+      <button class="btn btn-secondary explain-btn" id="perceptron-explain-btn" type="button" aria-expanded="false">Explain this</button>
+      <p class="explain-text" id="perceptron-explain-text" hidden>The lines on the left are this neuron's two real weights — thicker and more solid means a stronger connection, cyan means positive, violet means negative. The heatmap on the right isn't a separate illustration: it's the exact same <code>sigmoid(w1·x1 + w2·x2 + bias)</code> formula from the readout above, evaluated at thousands of points instead of just the one you toggled.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="eyebrow">Observe &amp; Explain</span>
+    <h2 class="card-title">Try this</h2>
+    <p id="lesson-explainer-text">Set w1 and w2 both positive and turn both inputs ON — the output circle should light up bright.
+    Now make the bias very negative — even with both inputs ON, the output should dim. That's how a
+    neuron can act like an "AND gate": it only fires when the evidence is strong enough to overcome
+    the bias.</p>
+    <p class="sim-readout" style="margin-top:10px;">Try it: drag the bias slider from 0 down to -3 while both inputs stay ON. What changed in the output circle, and why do you think a very negative bias overpowers two positive inputs?</p>
+  </div>
+
+  <div class="check-block card">
+    <span class="eyebrow">Quick Check</span>
+    <h2 class="card-title">Quick check</h2>
+    <div id="check-container"></div>
+  </div>
+
+  <div class="card" id="next-card" hidden>
+    <p>Nice work — Lesson 1 complete.</p>
+    <p class="sim-readout">Next up: watch a whole network reorganize itself live as it trains.</p>
+    <a class="btn btn-primary" href="02-how-a-network-learns.html" data-nq-transition="layers">Next: How a Network Learns &rarr;</a>
+  </div>
+
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="../src/js/core/storage.js"></script>
+<script src="../src/js/core/error-handling.js"></script>
+<script src="../src/js/core/page-motion.js"></script>
+<script src="../src/js/core/page-transition.js"></script>
+<script src="../data/class-defaults.js"></script>
+<script src="../src/js/core/settings.js"></script>
+<script src="../src/js/content/lessons-meta.js"></script>
+<script src="../src/js/core/engagement-signals.js"></script>
+<script src="../src/js/core/progress.js"></script>
+<script src="../src/js/core/sound.js"></script>
+<script src="../src/js/sim/canvas-utils.js"></script>
+<script src="../src/js/sim/nn-engine.js"></script>
+<script src="../src/js/sim/perceptron-sim.js"></script>
+<script src="../src/js/core/icons.js"></script>
+<script src="../src/js/core/read-aloud.js"></script>
+<script src="../src/js/core/site-footer.js"></script>
+<script src="../src/js/core/nav-active.js"></script>
+<script src="../src/js/core/lesson-shell.js"></script>
+<script src="../src/js/core/explain-toggle.js"></script>
+<script src="../src/js/core/participant.js"></script>
+<script src="../data/qa-knowledge.js"></script>
+<script src="../data/synonyms.js"></script>
+<script src="../src/js/robot/retrieval.js"></script>
+<script src="../src/js/robot/tutor-modes.js"></script>
+<script src="../src/js/robot/voice-qa.js"></script>
+<script src="../src/js/robot/tutor-dock.js"></script>
+<script>
+  NQTutorDock.init();
+  NQLessonShell.init({ pillClass: 'pill-cyan', pillLabel: 'Lesson 1 of 4' });
+  NQExplain.attach('perceptron-explain-btn', 'perceptron-explain-text');
+  NQFooter.init('Lesson 1 of 4.', '../');
+  NQNav.markActive();
+  NQProgress.recordStart('neuron');
+
+  NQReadAloud.init({
+    buttonId: 'read-aloud-btn',
+    statusId: 'read-aloud-status',
+    textIds: ['lesson-intro-text', 'perceptron-explain-text', 'lesson-explainer-text'],
+  });
+
+  NQPerceptronSim.init({
+    canvas: 'perceptron-canvas',
+    boundaryCanvas: 'perceptron-boundary-canvas',
+    w1Slider: 'w1-slider', w1Value: 'w1-value',
+    w2Slider: 'w2-slider', w2Value: 'w2-value',
+    biasSlider: 'bias-slider', biasValue: 'bias-value',
+    input1Toggle: 'input1-toggle', input2Toggle: 'input2-toggle',
+    readout: 'perceptron-readout',
+  });
+
+  NQProgress.renderCheck('check-container', [
+    {
+      text: 'What does a neuron do with its weighted inputs and bias before producing an output?',
+      options: ['Averages them', 'Squeezes the sum through a curve (like sigmoid)', 'Sorts them', 'Deletes the smallest one'],
+      correctIndex: 1,
+    },
+    {
+      text: 'If you make the bias very negative, what generally happens to the output?',
+      options: ['It gets pushed toward 0 unless inputs are strong', 'It always becomes exactly 1', 'Nothing changes', 'The weights reset'],
+      correctIndex: 0,
+    },
+  ], () => {
+    NQProgress.markComplete('neuron');
+    document.getElementById('next-card').hidden = false;
+  });
+</script>
+</body>
+</html>

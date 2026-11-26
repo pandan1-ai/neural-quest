@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings — Neural Quest</title>
+<link rel="icon" type="image/svg+xml" href="src/assets/icons/favicon.svg">
+<link rel="alternate icon" href="src/assets/icons/favicon.ico">
+<link rel="apple-touch-icon" href="src/assets/icons/apple-touch-icon.png">
+<meta name="description" content="Customize the AI voice, color theme, text size, and motion for Neural Quest — saved on this device.">
+<link rel="stylesheet" href="src/css/theme.css">
+<link rel="stylesheet" href="src/css/course.css">
+<link rel="stylesheet" href="src/css/settings.css">
+</head>
+<body>
+<div id="site-nav-mount"></div>
+<div class="container" role="main">
+  <div class="hero">
+    <h1>Settings</h1>
+    <p class="lede">Make it yours — pick the AI's voice, a color theme, and a few accessibility
+    options. Saved on this device only, the same way your progress is.</p>
+  </div>
+
+  <div class="settings-group-heading"><h2>Accessibility</h2></div>
+
+  <div class="card settings-card" id="reading">
+    <h2>Reading</h2>
+    <p class="lede-sm">Lexend is a font designed with a reading researcher to make text easier to read, including for dyslexic readers.</p>
+    <div class="toggle-row" id="font-toggle" role="group" aria-label="Reading font">
+      <button class="toggle-btn" data-font="standard" type="button" aria-pressed="false">Standard font</button>
+      <button class="toggle-btn" data-font="dyslexia" type="button" aria-pressed="false">Dyslexia-friendly (Lexend)</button>
+    </div>
+  </div>
+
+  <div class="card settings-card">
+    <h2>Text size</h2>
+    <div class="toggle-row" id="textsize-toggle" role="group" aria-label="Text size">
+      <button class="toggle-btn" data-size="normal" type="button" aria-pressed="false">Normal</button>
+      <button class="toggle-btn" data-size="large" type="button" aria-pressed="false">Large</button>
+      <button class="toggle-btn" data-size="x-large" type="button" aria-pressed="false">X-Large</button>
+    </div>
+  </div>
+
+  <div class="card settings-card">
+    <h2>Contrast</h2>
+    <p class="lede-sm">Strengthens muted text and borders across the whole site for easier reading.</p>
+    <div class="toggle-row" id="contrast-toggle" role="group" aria-label="Contrast">
+      <button class="toggle-btn" data-contrast="normal" type="button" aria-pressed="false">Normal</button>
+      <button class="toggle-btn" data-contrast="high" type="button" aria-pressed="false">High</button>
+    </div>
+  </div>
+
+  <div class="card settings-card">
+    <h2>Motion</h2>
+    <p class="lede-sm">Turns off animations and transitions across the whole site.</p>
+    <div class="toggle-row" id="motion-toggle" role="group" aria-label="Motion">
+      <button class="toggle-btn" data-motion="off" type="button" aria-pressed="false">Normal motion</button>
+      <button class="toggle-btn" data-motion="on" type="button" aria-pressed="false">Reduce motion</button>
+    </div>
+  </div>
+
+  <div class="card settings-card">
+    <h2>Visual quality</h2>
+    <p class="lede-sm">Controls how much 3D work the decorative background does. Auto picks based on your device; Low skips the custom 3D model and uses fewer particles — useful on older laptops or phones.</p>
+    <div class="toggle-row" id="quality-toggle" role="group" aria-label="Visual quality">
+      <button class="toggle-btn" data-quality="auto" type="button" aria-pressed="false">Auto</button>
+      <button class="toggle-btn" data-quality="high" type="button" aria-pressed="false">High</button>
+      <button class="toggle-btn" data-quality="low" type="button" aria-pressed="false">Low</button>
+    </div>
+    <p class="lede-sm" style="margin-top:8px;">Takes effect the next time a page loads.</p>
+  </div>
+
+  <div class="settings-group-heading"><h2>Appearance</h2></div>
+
+  <div class="card settings-card">
+    <h2>Color theme</h2>
+    <p class="lede-sm">Applies everywhere — the dashboard, lessons, and the course assistant.</p>
+    <div class="swatch-row" id="theme-swatches" role="group" aria-label="Color theme">
+      <button class="swatch-btn" data-theme="default" type="button" aria-pressed="false"><span class="swatch-dot" style="background:linear-gradient(90deg,#4FD8E8,#9B7BFF)"></span> Default</button>
+      <button class="swatch-btn" data-theme="green" type="button" aria-pressed="false"><span class="swatch-dot" style="background:linear-gradient(90deg,#34D399,#FBBF24)"></span> Green</button>
+      <button class="swatch-btn" data-theme="pink" type="button" aria-pressed="false"><span class="swatch-dot" style="background:linear-gradient(90deg,#F472B6,#A78BFA)"></span> Pink</button>
+      <button class="swatch-btn" data-theme="sunset" type="button" aria-pressed="false"><span class="swatch-dot" style="background:linear-gradient(90deg,#FB923C,#F87171)"></span> Sunset</button>
+      <button class="swatch-btn" data-theme="sky" type="button" aria-pressed="false"><span class="swatch-dot" style="background:linear-gradient(90deg,#38BDF8,#2DD4BF)"></span> Sky</button>
+      <button class="swatch-btn" data-theme="violet" type="button" aria-pressed="false"><span class="swatch-dot" style="background:linear-gradient(90deg,#A78BFA,#818CF8)"></span> Violet</button>
+      <button class="swatch-btn" data-theme="mono" type="button" aria-pressed="false"><span class="swatch-dot" style="background:linear-gradient(90deg,#CBD5E1,#94A3B8)"></span> Mono</button>
+      <button class="swatch-btn" data-theme="custom" type="button" aria-pressed="false"><span class="swatch-dot" id="custom-swatch-dot" style="background:linear-gradient(90deg,#4FD8E8,#9B7BFF)"></span> Custom</button>
+    </div>
+    <div class="settings-row" id="custom-color-row" hidden style="margin-top:14px;">
+      <label class="settings-label" for="custom-cyan-input">Custom colors</label>
+      <div class="settings-control" style="gap:14px;">
+        <span style="display:flex; align-items:center; gap:6px;">
+          <input type="color" id="custom-cyan-input" value="#4FD8E8">
+          <span class="lede-sm" style="margin:0;">Primary</span>
+        </span>
+        <span style="display:flex; align-items:center; gap:6px;">
+          <input type="color" id="custom-violet-input" value="#9B7BFF">
+          <span class="lede-sm" style="margin:0;">Secondary</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card settings-card">
+    <h2>Assistant color</h2>
+    <p class="lede-sm">Just the 3D particle assistant on the homepage — separate from the site's color theme above.</p>
+    <div class="swatch-row" id="model-color-swatches" role="group" aria-label="Assistant color">
+      <button class="swatch-btn" data-model-color="warm" type="button" aria-pressed="false"><span class="swatch-dot" style="background:linear-gradient(90deg,#ff8a5c,#ff6b6b)"></span> Warm</button>
+      <button class="swatch-btn" data-model-color="sky" type="button" aria-pressed="false"><span class="swatch-dot" style="background:linear-gradient(90deg,#38bdf8,#22d3ee)"></span> Sky</button>
+      <button class="swatch-btn" data-model-color="amethyst" type="button" aria-pressed="false"><span class="swatch-dot" style="background:linear-gradient(90deg,#a78bfa,#c084fc)"></span> Amethyst</button>
+      <button class="swatch-btn" data-model-color="emerald" type="button" aria-pressed="false"><span class="swatch-dot" style="background:linear-gradient(90deg,#34d399,#4ade80)"></span> Emerald</button>
+      <button class="swatch-btn" data-model-color="silver" type="button" aria-pressed="false"><span class="swatch-dot" style="background:linear-gradient(90deg,#cbd5e1,#e2e8f0)"></span> Silver</button>
+    </div>
+    <p class="lede-sm" style="margin-top:12px;">Takes effect next time the homepage loads.</p>
+  </div>
+
+  <div class="settings-group-heading"><h2>Audio</h2></div>
+
+  <div class="card settings-card">
+    <h2>Sound effects</h2>
+    <p class="lede-sm">A short, optional tone on a correct quiz answer and on finishing a lesson.
+    Off by default — never plays automatically, only in response to something you do.</p>
+    <div class="toggle-row" id="sound-toggle" role="group" aria-label="Sound effects">
+      <button class="toggle-btn" data-sound="off" type="button" aria-pressed="false">Off</button>
+      <button class="toggle-btn" data-sound="on" type="button" aria-pressed="false">On</button>
+    </div>
+    <div class="settings-row" style="border-bottom:none; padding-bottom:0;">
+      <button class="btn btn-secondary" id="test-sound-btn" type="button">Test sound</button>
+    </div>
+  </div>
+
+  <div class="card settings-card">
+    <h2>AI voice</h2>
+    <p class="lede-sm">Changes how the course assistant sounds when it answers you out loud.</p>
+
+    <div class="settings-row">
+      <label class="settings-label" for="voice-select">Voice</label>
+      <div class="settings-control">
+        <select id="voice-select"><option>Loading voices…</option></select>
+      </div>
+    </div>
+    <div class="settings-row">
+      <label class="settings-label" for="rate-slider">Speed</label>
+      <div class="settings-control">
+        <input type="range" id="rate-slider" min="0.7" max="1.3" step="0.05" value="1.0">
+        <span class="settings-range-value" id="rate-value">1.0x</span>
+      </div>
+    </div>
+    <div class="settings-row">
+      <label class="settings-label" for="pitch-slider">Pitch</label>
+      <div class="settings-control">
+        <input type="range" id="pitch-slider" min="0.5" max="1.5" step="0.05" value="0.85">
+        <span class="settings-range-value" id="pitch-value">0.85</span>
+      </div>
+    </div>
+    <div class="settings-row">
+      <button class="btn btn-secondary" id="test-voice-btn" type="button"><svg class="nq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l4.5-3.5v11L6 12H3z"/><path d="M13.5 7a4 4 0 0 1 0 6"/><path d="M15.8 4.7a7.5 7.5 0 0 1 0 10.6"/></svg> Test voice</button>
+    </div>
+  </div>
+
+  <div class="card settings-card">
+    <h2>Microphone &amp; speaker</h2>
+    <p class="lede-sm">Browsers don't let a website choose which microphone or speaker it
+    uses for voice input/output — that's always your device's default. This just shows what
+    your browser currently sees, so you can confirm the right one is active; to actually
+    change it, use your operating system's sound settings, not this page.</p>
+    <div class="settings-row">
+      <button class="btn btn-secondary" id="check-devices-btn" type="button">Check my mic &amp; speaker</button>
+    </div>
+    <p class="sim-readout" id="device-status"></p>
+    <div id="device-lists" hidden>
+      <p><strong>Microphones (default marked):</strong></p>
+      <ul id="mic-list"></ul>
+      <p><strong>Speakers (default marked):</strong></p>
+      <ul id="speaker-list"></ul>
+    </div>
+  </div>
+
+  <div class="settings-group-heading"><h2>Participant &amp; data</h2></div>
+
+  <div class="card settings-card">
+    <h2>Participant code</h2>
+    <p class="lede-sm">This anonymous code links your tutor assignment and quiz scores across
+    devices — no name or email involved. If you're on a new device, enter your existing code
+    below instead of getting a new one.</p>
+    <div class="settings-row">
+      <label class="settings-label" for="participant-code-input">Your code</label>
+      <div class="settings-control">
+        <input type="text" id="participant-code-input" maxlength="6" style="font-family:var(--font-mono); letter-spacing:0.15em; text-transform:uppercase; width:8ch;">
+        <button class="btn btn-secondary" id="save-code-btn" type="button">Use this code</button>
+      </div>
+    </div>
+    <p class="sim-readout" id="code-status"></p>
+    <p class="lede-sm" style="margin-top:14px;">Everything above is stored only in this browser —
+    see <a href="safety-privacy.html">Safety &amp; Privacy</a> for exactly what's collected and why.</p>
+  </div>
+
+  <div class="settings-group-heading"><h2>About</h2></div>
+
+  <div class="card settings-card">
+    <h2>Neural Quest</h2>
+    <p class="lede-sm">An EYSC 2026 submission by Hamdan Alkindi, Applied Technology School.
+    <a href="about.html">About the project</a> · <a href="validation.html">Validation</a> ·
+    <a href="safety-privacy.html">Safety &amp; Privacy</a></p>
+  </div>
+
+  <p class="settings-saved-note" id="saved-note"></p>
+
+  <div class="card settings-card" id="admin-checklist" hidden>
+    <h2>Before You Submit — admin checklist</h2>
+    <p class="lede-sm">Developer-only (Ctrl+Shift+A to toggle) — mirrors the testing checklist in
+    <code>docs/proposal-draft.md</code>. Not a scored form, just a personal progress tracker before
+    the real class pilot; checks persist on this device.</p>
+    <div id="admin-checklist-items"></div>
+  </div>
+
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="src/js/core/storage.js"></script>
+<script src="src/js/core/error-handling.js"></script>
+<script src="src/js/core/page-motion.js"></script>
+<script src="src/js/core/page-transition.js"></script>
+<script src="data/class-defaults.js"></script>
+<script src="src/js/core/settings.js"></script>
+<script src="src/js/core/sound.js"></script>
+<script src="src/js/core/participant.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="src/js/core/webgl-support.js"></script>
+<script src="src/js/core/network-background.js"></script>
+<script src="src/js/core/site-footer.js"></script>
+<script src="src/js/core/nav-active.js"></script>
+<script src="src/js/core/icons.js"></script>
+<script src="src/js/core/nav-shell.js"></script>
+<script>
+  NQNetworkBackground.init('body');
+  NQNavShell.init();
+  NQFooter.init('Settings are stored only in your browser, like your progress.');
+  NQNav.markActive();
+
+  const codeInput = document.getElementById('participant-code-input');
+  const codeStatus = document.getElementById('code-status');
+  codeInput.value = NQParticipant.getOrCreate();
+  document.getElementById('save-code-btn').addEventListener('click', () => {
+    const ok = NQParticipant.setCode(codeInput.value);
+    codeInput.value = NQParticipant.getOrCreate();
+    codeStatus.textContent = ok ? 'Saved — this device now uses that code.' : 'Enter a code first.';
+  });
+
+  const voiceSelect = document.getElementById('voice-select');
+  const rateSlider = document.getElementById('rate-slider');
+  const rateValue = document.getElementById('rate-value');
+  const pitchSlider = document.getElementById('pitch-slider');
+  const pitchValue = document.getElementById('pitch-value');
+  const savedNote = document.getElementById('saved-note');
+  const customCyanInput = document.getElementById('custom-cyan-input');
+  const customVioletInput = document.getElementById('custom-violet-input');
+
+  function flashSaved() {
+    savedNote.textContent = 'Saved.';
+    clearTimeout(flashSaved._t);
+    flashSaved._t = setTimeout(() => { savedNote.textContent = ''; }, 1500);
+  }
+
+  function refreshUI() {
+    const s = NQSettings.get();
+    rateSlider.value = s.rate;
+    rateValue.textContent = s.rate.toFixed(2) + 'x';
+    pitchSlider.value = s.pitch;
+    pitchValue.textContent = s.pitch.toFixed(2);
+    document.querySelectorAll('#theme-swatches .swatch-btn').forEach((b) => {
+      const selected = b.dataset.theme === s.theme;
+      b.classList.toggle('is-selected', selected);
+      b.setAttribute('aria-pressed', String(selected));
+    });
+    document.getElementById('custom-color-row').hidden = s.theme !== 'custom';
+    customCyanInput.value = s.customCyan;
+    customVioletInput.value = s.customViolet;
+    document.getElementById('custom-swatch-dot').style.background =
+      'linear-gradient(90deg,' + s.customCyan + ',' + s.customViolet + ')';
+    document.querySelectorAll('#model-color-swatches .swatch-btn').forEach((b) => {
+      const selected = b.dataset.modelColor === s.modelColor;
+      b.classList.toggle('is-selected', selected);
+      b.setAttribute('aria-pressed', String(selected));
+    });
+    document.querySelectorAll('#font-toggle .toggle-btn').forEach((b) => {
+      const selected = b.dataset.font === (s.dyslexiaFont ? 'dyslexia' : 'standard');
+      b.classList.toggle('is-selected', selected);
+      b.setAttribute('aria-pressed', String(selected));
+    });
+    document.querySelectorAll('#textsize-toggle .toggle-btn').forEach((b) => {
+      const selected = b.dataset.size === s.textSize;
+      b.classList.toggle('is-selected', selected);
+      b.setAttribute('aria-pressed', String(selected));
+    });
+    document.querySelectorAll('#contrast-toggle .toggle-btn').forEach((b) => {
+      const selected = b.dataset.contrast === s.contrast;
+      b.classList.toggle('is-selected', selected);
+      b.setAttribute('aria-pressed', String(selected));
+    });
+    document.querySelectorAll('#motion-toggle .toggle-btn').forEach((b) => {
+      const selected = b.dataset.motion === (s.reducedMotion ? 'on' : 'off');
+      b.classList.toggle('is-selected', selected);
+      b.setAttribute('aria-pressed', String(selected));
+    });
+    document.querySelectorAll('#quality-toggle .toggle-btn').forEach((b) => {
+      const selected = b.dataset.quality === s.visualQuality;
+      b.classList.toggle('is-selected', selected);
+      b.setAttribute('aria-pressed', String(selected));
+    });
+    document.querySelectorAll('#sound-toggle .toggle-btn').forEach((b) => {
+      const selected = b.dataset.sound === (s.soundEnabled ? 'on' : 'off');
+      b.classList.toggle('is-selected', selected);
+      b.setAttribute('aria-pressed', String(selected));
+    });
+    if (voiceSelect.dataset.loaded === 'true') {
+      voiceSelect.value = s.voiceURI || '';
+    }
+  }
+
+  NQSettings.loadVoices((voices) => {
+    voiceSelect.innerHTML = '';
+    const defaultOpt = document.createElement('option');
+    defaultOpt.value = '';
+    defaultOpt.textContent = 'Browser default';
+    voiceSelect.appendChild(defaultOpt);
+    voices.forEach((v) => {
+      const opt = document.createElement('option');
+      opt.value = v.voiceURI;
+      opt.textContent = v.name + (v.lang ? ' (' + v.lang + ')' : '');
+      voiceSelect.appendChild(opt);
+    });
+    voiceSelect.dataset.loaded = 'true';
+    refreshUI();
+  });
+
+  voiceSelect.addEventListener('change', () => {
+    NQSettings.set({ voiceURI: voiceSelect.value || null });
+    flashSaved();
+  });
+  rateSlider.addEventListener('input', () => {
+    const rate = parseFloat(rateSlider.value);
+    rateValue.textContent = rate.toFixed(2) + 'x';
+    NQSettings.set({ rate });
+  });
+  rateSlider.addEventListener('change', flashSaved);
+  pitchSlider.addEventListener('input', () => {
+    const pitch = parseFloat(pitchSlider.value);
+    pitchValue.textContent = pitch.toFixed(2);
+    NQSettings.set({ pitch });
+  });
+  pitchSlider.addEventListener('change', flashSaved);
+
+  document.getElementById('test-voice-btn').addEventListener('click', () => {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance("Hi! This is what I'll sound like in your course.");
+    const s = NQSettings.get();
+    utterance.rate = s.rate;
+    utterance.pitch = s.pitch;
+    const voice = NQSettings.getSelectedVoice();
+    if (voice) utterance.voice = voice;
+    window.speechSynthesis.speak(utterance);
+  });
+
+  document.getElementById('check-devices-btn').addEventListener('click', async () => {
+    const statusEl = document.getElementById('device-status');
+    const listsEl = document.getElementById('device-lists');
+    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
+      statusEl.textContent = "This browser can't list audio devices.";
+      return;
+    }
+    statusEl.textContent = 'Asking for microphone permission so device names are visible…';
+    let stream = null;
+    try {
+      // Device labels are blank until permission is granted at least once —
+      // this is a browser privacy rule, not something this page can skip.
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (e) {
+      statusEl.textContent = 'Microphone permission was denied, so device names can\'t be shown — device IDs would be blank.';
+      return;
+    } finally {
+      if (stream) stream.getTracks().forEach((t) => t.stop());
+    }
+
+    let devices;
+    try {
+      devices = await navigator.mediaDevices.enumerateDevices();
+    } catch (e) {
+      statusEl.textContent = "Couldn't list devices: " + e.message;
+      return;
+    }
+
+    const mics = devices.filter((d) => d.kind === 'audioinput');
+    const speakers = devices.filter((d) => d.kind === 'audiooutput');
+
+    const renderList = (el, list, emptyText) => {
+      el.innerHTML = '';
+      if (!list.length) {
+        const li = document.createElement('li');
+        li.textContent = emptyText;
+        el.appendChild(li);
+        return;
+      }
+      list.forEach((d) => {
+        const li = document.createElement('li');
+        li.textContent = d.label || '(unnamed device)';
+        el.appendChild(li);
+      });
+    };
+    renderList(document.getElementById('mic-list'), mics, 'No microphone detected.');
+    renderList(document.getElementById('speaker-list'), speakers,
+      "This browser doesn't report speaker names — your OS default speaker is still what's used.");
+
+    listsEl.hidden = false;
+    statusEl.textContent = 'This is what your browser currently sees — the assistant always uses whichever one is your OS default.';
+  });
+
+  document.querySelectorAll('#theme-swatches .swatch-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      NQSettings.set({ theme: btn.dataset.theme });
+      refreshUI();
+      flashSaved();
+    });
+  });
+  customCyanInput.addEventListener('input', () => {
+    NQSettings.set({ theme: 'custom', customCyan: customCyanInput.value });
+    refreshUI();
+  });
+  customCyanInput.addEventListener('change', flashSaved);
+  customVioletInput.addEventListener('input', () => {
+    NQSettings.set({ theme: 'custom', customViolet: customVioletInput.value });
+    refreshUI();
+  });
+  customVioletInput.addEventListener('change', flashSaved);
+  document.querySelectorAll('#model-color-swatches .swatch-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      NQSettings.set({ modelColor: btn.dataset.modelColor });
+      refreshUI();
+      flashSaved();
+    });
+  });
+  document.querySelectorAll('#font-toggle .toggle-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      NQSettings.set({ dyslexiaFont: btn.dataset.font === 'dyslexia' });
+      refreshUI();
+      flashSaved();
+    });
+  });
+  document.querySelectorAll('#textsize-toggle .toggle-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      NQSettings.set({ textSize: btn.dataset.size });
+      refreshUI();
+      flashSaved();
+    });
+  });
+  document.querySelectorAll('#contrast-toggle .toggle-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      NQSettings.set({ contrast: btn.dataset.contrast });
+      refreshUI();
+      flashSaved();
+    });
+  });
+  document.querySelectorAll('#motion-toggle .toggle-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      NQSettings.set({ reducedMotion: btn.dataset.motion === 'on' });
+      refreshUI();
+      flashSaved();
+    });
+  });
+  document.querySelectorAll('#quality-toggle .toggle-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      NQSettings.set({ visualQuality: btn.dataset.quality });
+      refreshUI();
+      flashSaved();
+    });
+  });
+  document.querySelectorAll('#sound-toggle .toggle-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      NQSettings.set({ soundEnabled: btn.dataset.sound === 'on' });
+      refreshUI();
+      flashSaved();
+    });
+  });
+  document.getElementById('test-sound-btn').addEventListener('click', () => {
+    if (typeof NQSound !== 'undefined') NQSound.preview('complete');
+  });
+
+  refreshUI();
+
+  // Admin "Before You Submit" checklist — developer-only, no visible UI
+  // invites it; Ctrl+Shift+A toggles, state persists per-device via NQStorage.
+  const ADMIN_CHECKLIST_ITEMS = [
+    { id: 'gradient-check', label: 'Gradient check run (Lesson 3 "Verify the math")' },
+    { id: 'retrieval-eval', label: '30-question retrieval evaluation run (docs/retrieval-evaluation.md)' },
+    { id: 'balance-check', label: 'Random-assignment balance check run (10,000 synthetic codes)' },
+    { id: 'stats-fixture', label: 'Mann-Whitney statistical fixture check run' },
+    { id: 'cross-browser', label: 'Cross-browser/device smoke test of the full lesson flow' },
+    { id: 'accessibility-pass', label: 'Accessibility pass — automated audit + manual screen-reader check' },
+    { id: 'dry-run', label: 'Small dry run (2–3 students) completed' },
+    { id: 'aggregation-stress', label: 'Aggregation stress test (messy/duplicate exports) run' },
+  ];
+  const ADMIN_KEY = 'adminChecklist';
+  const adminPanel = document.getElementById('admin-checklist');
+  const adminItemsEl = document.getElementById('admin-checklist-items');
+
+  function renderAdminChecklist() {
+    const state = NQStorage.get(ADMIN_KEY, {});
+    adminItemsEl.innerHTML = ADMIN_CHECKLIST_ITEMS.map((item) => `
+      <label style="display:flex; align-items:center; gap:10px; padding:8px 0; font-size:0.92rem; color:var(--text-muted);">
+        <input type="checkbox" data-admin-item="${item.id}" ${state[item.id] ? 'checked' : ''}>
+        ${item.label}
+      </label>
+    `).join('');
+    adminItemsEl.querySelectorAll('input[data-admin-item]').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        const s = NQStorage.get(ADMIN_KEY, {});
+        s[cb.dataset.adminItem] = cb.checked;
+        NQStorage.set(ADMIN_KEY, s);
+      });
+    });
+  }
+
+  if (NQStorage.get('adminChecklistUnlocked', false)) {
+    adminPanel.hidden = false;
+    renderAdminChecklist();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+      const unlocked = !adminPanel.hidden;
+      adminPanel.hidden = unlocked;
+      NQStorage.set('adminChecklistUnlocked', !unlocked);
+      if (!unlocked) renderAdminChecklist();
+    }
+  });
+</script>
+</body>
+</html>

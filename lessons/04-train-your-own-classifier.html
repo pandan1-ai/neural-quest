@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4: Train Your Own Classifier — Neural Quest</title>
+<link rel="icon" type="image/svg+xml" href="../src/assets/icons/favicon.svg">
+<link rel="alternate icon" href="../src/assets/icons/favicon.ico">
+<link rel="apple-touch-icon" href="../src/assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../src/css/theme.css">
+<link rel="stylesheet" href="../src/css/course.css">
+<link rel="stylesheet" href="../src/css/robot.css">
+</head>
+<body>
+<div class="container" role="main">
+
+  <div id="lesson-nav-mount"></div>
+
+  <div class="lesson-header">
+    <div id="lesson-header-back-mount"></div>
+    <h1>Train Your Own Classifier</h1>
+    <span class="eyebrow">Concept</span>
+    <p id="lesson-intro-text">
+      Time to put it all together. A tiny network just trained itself, live in your browser, on
+      10 hand-drawn example shapes (a few X's and O's). Draw your own X or O on the grid below and
+      watch it classify your drawing in real time.
+    </p>
+    <div id="lesson-audio-controls-mount"></div>
+  </div>
+
+  <div class="sim-container">
+    <span class="eyebrow">Experiment</span>
+    <p class="sim-readout" id="training-status"></p>
+    <canvas id="digit-canvas" width="320" height="320" style="max-width:320px;" role="img" aria-label="Drawing grid — draw an X or O; the live prediction and confidence appear below"></canvas>
+    <div class="sim-controls">
+      <button class="btn btn-secondary" id="clear-btn" type="button">Clear</button>
+      <span id="result-label" style="font-weight:600;"></span>
+      <span class="sim-readout" id="confidence-readout"></span>
+    </div>
+
+    <div class="explain-toggle-row">
+      <button class="btn btn-secondary explain-btn" id="digit-explain-btn" type="button" aria-expanded="false">Explain this</button>
+      <p class="explain-text" id="digit-explain-text" hidden>The network here trained for real, in your browser, on the 10 example shapes the moment this page loaded — there's no pre-baked answer key. Every stroke you draw is flattened into 64 numbers and run through that same trained network live; the X/O percentages are its two raw output neurons, normalized only for display so they add up to 100%.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="eyebrow">Observe &amp; Explain</span>
+    <h2 class="card-title">An honest limitation</h2>
+    <p id="lesson-explainer-text">This classifier only knows two shapes (X and O) and learned from just 10 hand-drawn examples —
+    it's a small, honest toy, not a production-grade digit recognizer like the ones trained on
+    thousands of real handwriting samples. That's a deliberate, stated scope limit: it's enough to
+    <em>feel</em> a real network learn and generalize a little (try drawing your X or O slightly
+    off-center — it usually still gets it right), without pretending to be more than it is.</p>
+    <p class="sim-readout" style="margin-top:10px;">Try it: draw an X dead-center, then draw one shifted toward a corner. What changed in the confidence readout, and why do you think a network trained on only 10 examples still handles the shift reasonably well?</p>
+  </div>
+
+  <div class="check-block card">
+    <span class="eyebrow">Quick Check</span>
+    <h2 class="card-title">Quick check</h2>
+    <div id="check-container"></div>
+  </div>
+
+  <div class="card" id="next-card" hidden>
+    <p>You finished all 4 lessons.</p>
+    <p class="sim-readout">Next up: a 2-minute survey — your own pre/post scores and feedback become part of this project's actual data.</p>
+    <a class="btn btn-primary" href="../survey.html" data-nq-transition="converge">Take the 2-minute survey &rarr;</a>
+  </div>
+
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="../src/js/core/storage.js"></script>
+<script src="../src/js/core/error-handling.js"></script>
+<script src="../src/js/core/page-motion.js"></script>
+<script src="../src/js/core/page-transition.js"></script>
+<script src="../data/class-defaults.js"></script>
+<script src="../src/js/core/settings.js"></script>
+<script src="../src/js/content/lessons-meta.js"></script>
+<script src="../src/js/core/engagement-signals.js"></script>
+<script src="../src/js/core/progress.js"></script>
+<script src="../src/js/core/sound.js"></script>
+<script src="../src/js/sim/canvas-utils.js"></script>
+<script src="../src/js/sim/nn-engine.js"></script>
+<script src="../src/js/sim/training-data.js"></script>
+<script src="../src/js/sim/digit-canvas.js"></script>
+<script src="../src/js/core/icons.js"></script>
+<script src="../src/js/core/read-aloud.js"></script>
+<script src="../src/js/core/site-footer.js"></script>
+<script src="../src/js/core/nav-active.js"></script>
+<script src="../src/js/core/lesson-shell.js"></script>
+<script src="../src/js/core/explain-toggle.js"></script>
+<script src="../src/js/core/participant.js"></script>
+<script src="../data/qa-knowledge.js"></script>
+<script src="../data/synonyms.js"></script>
+<script src="../src/js/robot/retrieval.js"></script>
+<script src="../src/js/robot/tutor-modes.js"></script>
+<script src="../src/js/robot/voice-qa.js"></script>
+<script src="../src/js/robot/tutor-dock.js"></script>
+<script>
+  NQTutorDock.init();
+  NQLessonShell.init({ pillClass: 'pill-violet', pillLabel: 'Lesson 4 of 4 — Capstone' });
+  NQExplain.attach('digit-explain-btn', 'digit-explain-text');
+  NQFooter.init('Lesson 4 of 4.', '../');
+  NQNav.markActive();
+  NQProgress.recordStart('classifier');
+
+  NQReadAloud.init({
+    buttonId: 'read-aloud-btn',
+    statusId: 'read-aloud-status',
+    textIds: ['lesson-intro-text', 'digit-explain-text', 'lesson-explainer-text'],
+  });
+
+  const digitCanvasEl = document.getElementById('digit-canvas');
+  const digitSim = new NQDigitCanvas('digit-canvas', {
+    elements: {
+      status: document.getElementById('training-status'),
+      clearBtn: document.getElementById('clear-btn'),
+      resultLabel: document.getElementById('result-label'),
+      confidenceReadout: document.getElementById('confidence-readout'),
+    },
+  });
+  // Re-check the drawing as the student paints, not just after release.
+  digitCanvasEl.addEventListener('pointermove', () => digitSim._updateResult());
+
+  NQProgress.renderCheck('check-container', [
+    {
+      text: 'Why does this lesson call its classifier a "toy" rather than a full digit recognizer?',
+      options: ['It only learned from 10 hand-drawn examples of 2 shapes', 'It never trains at all', 'It only works on phones', 'It uses no neural network'],
+      correctIndex: 0,
+    },
+    {
+      text: 'What lets the classifier still work when you draw slightly off-center?',
+      options: ['Nothing — it always fails', 'Training on shifted variants of each shape gave it some translation tolerance', 'It memorizes exact pixels only', 'It guesses randomly'],
+      correctIndex: 1,
+    },
+  ], () => {
+    NQProgress.markComplete('classifier');
+    document.getElementById('next-card').hidden = false;
+  });
+</script>
+</body>
+</html>

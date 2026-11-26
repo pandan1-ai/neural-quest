@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher Dashboard — Neural Quest</title>
+<link rel="icon" type="image/svg+xml" href="src/assets/icons/favicon.svg">
+<link rel="alternate icon" href="src/assets/icons/favicon.ico">
+<link rel="apple-touch-icon" href="src/assets/icons/apple-touch-icon.png">
+<meta name="description" content="No-backend aggregation tool: paste each student's exported results here to compute real class-wide completion and satisfaction numbers.">
+<link rel="stylesheet" href="src/css/theme.css">
+<link rel="stylesheet" href="src/css/course.css">
+</head>
+<body>
+<div id="site-nav-mount"></div>
+<div class="container" role="main">
+  <div class="hero">
+    <h1>Teacher aggregation</h1>
+    <p class="lede">
+      There's no server here, on purpose — this project is a static site. Each student exports a
+      JSON file from the survey page after finishing; paste each one in below to build up the
+      real class-wide numbers used on the Research page.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>Add a student's export</h3>
+    <p>Open the exported <code>neural-quest-results.json</code> file, paste its full contents below, then click Add.</p>
+    <textarea id="paste-area" rows="6" placeholder="Paste one student's exported JSON here…"></textarea>
+    <div style="margin-top:12px;">
+      <button class="btn btn-primary" id="add-btn" type="button">Add Student</button>
+      <button class="btn btn-secondary" id="clear-btn" type="button">Clear All Data</button>
+    </div>
+    <p class="sim-readout" id="add-status" style="margin-top:10px;"></p>
+  </div>
+
+  <div class="card">
+    <h3>Class totals</h3>
+    <p id="totals-summary" class="sim-readout"></p>
+    <div id="results-chart"></div>
+  </div>
+
+  <div class="card">
+    <h3>Tutor experiment: Socratic vs. direct-answer</h3>
+    <p class="sim-readout">Each student was deterministically assigned one teaching style (by an anonymous participant code, stable across devices). This compares each student's own post-minus-pre quiz-score gain by group — the core Methodology result — plus a rank-based test comparing the two gain distributions, not just their averages.</p>
+    <div id="tutor-experiment-summary"></div>
+    <p id="tutor-experiment-gains" class="sim-readout" style="margin-top:8px;"></p>
+    <p id="tutor-experiment-medians" class="sim-readout" style="margin-top:4px;"></p>
+    <p id="tutor-experiment-mannwhitney" class="sim-readout" style="margin-top:4px;"></p>
+    <p id="tutor-experiment-ci" class="sim-readout" style="margin-top:4px;"></p>
+  </div>
+
+  <div class="card">
+    <h3>Usage &amp; engagement evidence</h3>
+    <p class="sim-readout">Whether students actually used the system, and where they dropped off — answers "why," not just "whether."</p>
+    <div id="usage-summary"></div>
+  </div>
+
+  <div class="card">
+    <h3>Accessibility feature usage (descriptive)</h3>
+    <p class="sim-readout">Comparing students who reported using an accessibility feature against those who didn't. Not a statistical impact analysis — a small subgroup, not a separately-powered sample.</p>
+    <div id="accessibility-subgroup-summary"></div>
+  </div>
+
+  <div class="card">
+    <h3>Students who may need a recap</h3>
+    <p class="sim-readout">Built from each student's wrong-answer streaks and repeated tutor questions — a plain-language flag, not a grade.</p>
+    <div id="struggling-summary"></div>
+  </div>
+
+  <div class="card">
+    <h3>Student feedback (open-ended)</h3>
+    <p class="sim-readout">Raw quotes, not averaged — read these yourself for ideas and issues numbers won't show you.</p>
+    <div id="feedback-highlights"></div>
+  </div>
+
+  <div class="card">
+    <h3>Generate results-data.js</h3>
+    <p>Once every student has been added, copy the block below and paste it in place of the
+    object in <code>src/js/research/results-data.js</code> to publish the real results on the
+    Research page.</p>
+    <textarea id="generated-code" rows="12" readonly style="font-family:var(--font-mono); font-size:0.82rem;"></textarea>
+    <div style="margin-top:12px;">
+      <button class="btn btn-secondary" id="generate-btn" type="button">Generate</button>
+    </div>
+  </div>
+
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="data/survey-questions.js"></script>
+<script src="src/js/content/lessons-meta.js"></script>
+<script src="src/js/core/storage.js"></script>
+<script src="src/js/core/error-handling.js"></script>
+<script src="src/js/core/page-motion.js"></script>
+<script src="src/js/core/page-transition.js"></script>
+<script src="src/js/core/settings.js"></script>
+<script src="src/js/research/charts.js"></script>
+<script src="src/js/research/stats.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="src/js/core/webgl-support.js"></script>
+<script src="src/js/core/network-background.js"></script>
+<script src="src/js/core/site-footer.js"></script>
+<script src="src/js/core/nav-active.js"></script>
+<script src="src/js/core/icons.js"></script>
+<script src="src/js/core/nav-shell.js"></script>
+<script>
+  NQNetworkBackground.init('body');
+  NQNavShell.init();
+  NQFooter.init('All aggregation happens locally in this browser tab — nothing is sent anywhere.');
+  NQNav.markActive();
+
+  const TOTAL_STUDENTS = 25;
+  const AGG_KEY = 'teacherAggregate';
+
+  function isPlainObject(v) {
+    return !!v && typeof v === 'object' && !Array.isArray(v);
+  }
+  function getRecords() {
+    // Tolerate anything that got into storage that isn't an export object
+    // (older pastes of arrays/nulls) rather than crashing the whole dashboard.
+    const raw = NQStorage.get(AGG_KEY, []);
+    return Array.isArray(raw) ? raw.filter(isPlainObject) : [];
+  }
+  function setRecords(records) {
+    NQStorage.set(AGG_KEY, records);
+  }
+
+  function isRecordComplete(record) {
+    const completed = record.progress && record.progress.completed ? record.progress.completed : {};
+    return NQ_LESSONS.every((l) => !!completed[l.id]);
+  }
+
+  function computeTutorExperiment(records) {
+    const groups = { socratic: [], direct: [] };
+    records.forEach((r) => {
+      const bucket = r.tutorQuizPre && r.tutorQuizPre.tutorBucket;
+      if (bucket === 'socratic' || bucket === 'direct') groups[bucket].push(r);
+    });
+    // A quiz record only counts when it is genuinely usable: an object with a
+    // finite score and a positive total (guards against exports edited by
+    // hand, string numbers, or a zero total that would divide by zero).
+    const validQuiz = (q) => isPlainObject(q) && Number.isFinite(Number(q.score)) && Number(q.total) > 0;
+    const frac = (q) => Number(q.score) / Number(q.total);
+    const summarize = (group) => {
+      const withBoth = group.filter((r) => validQuiz(r.tutorQuizPre) && validQuiz(r.tutorQuizPost));
+      if (!withBoth.length) return { count: group.length, avgPreScore: null, avgPostScore: null, avgGain: null, gains: [] };
+      const avg = (fn) => Math.round((withBoth.reduce((a, r) => a + fn(r), 0) / withBoth.length) * 100) / 100;
+      const preAvg = avg((r) => frac(r.tutorQuizPre));
+      const postAvg = avg((r) => frac(r.tutorQuizPost));
+      // Per-student gain (post minus pre), not just the group averages — lets
+      // the two groups' full distributions be compared, not only their means.
+      const gains = withBoth.map((r) => Math.round((frac(r.tutorQuizPost) - frac(r.tutorQuizPre)) * 100) / 100);
+      return { count: group.length, avgPreScore: preAvg, avgPostScore: postAvg, avgGain: Math.round((postAvg - preAvg) * 100) / 100, gains };
+    };
+    const socratic = summarize(groups.socratic);
+    const direct = summarize(groups.direct);
+
+    // Mann-Whitney U on the two gain distributions — see src/js/research/stats.js
+    // for why this is reported instead of (or alongside) a t-test/p-value at
+    // this sample size.
+    let mannWhitney = null;
+    let medianDiffCI = null;
+    if (socratic.gains.length >= 2 && direct.gains.length >= 2) {
+      mannWhitney = NQStats.mannWhitneyU(socratic.gains, direct.gains);
+      // The p-value alone isn't the whole story — a bootstrap interval on the
+      // median difference is reported alongside it, per methodology review.
+      medianDiffCI = NQStats.bootstrapMedianDiffCI(socratic.gains, direct.gains);
+    }
+
+    return { socratic, direct, mannWhitney, medianDiffCI };
+  }
+
+  /** Evidence students actually used the system, and where — not just whether
+   *  they finished. Answers "why," per the methodology review that flagged
+   *  completion-only tracking as too thin. */
+  function computeUsageEvidence(records) {
+    const perLesson = {};
+    NQ_LESSONS.forEach((l) => { perLesson[l.id] = { started: 0, completed: 0, timeSamples: [] }; });
+    let totalTutorQuestions = 0;
+    let recordsWithEngagement = 0;
+
+    records.forEach((r) => {
+      const started = (r.progress && r.progress.started) || {};
+      const completed = (r.progress && r.progress.completed) || {};
+      NQ_LESSONS.forEach((l) => {
+        if (started[l.id]) perLesson[l.id].started += 1;
+        if (completed[l.id]) {
+          perLesson[l.id].completed += 1;
+          if (started[l.id]) {
+            const seconds = Math.round((new Date(completed[l.id].at) - new Date(started[l.id].at)) / 1000);
+            if (Number.isFinite(seconds) && seconds >= 0) perLesson[l.id].timeSamples.push(seconds);
+          }
+        }
+      });
+      if (isPlainObject(r.engagement)) {
+        recordsWithEngagement += 1;
+        totalTutorQuestions += Number(r.engagement.totalTutorQuestions) || 0;
+      }
+    });
+
+    const lessonSummaries = NQ_LESSONS.map((l) => {
+      const d = perLesson[l.id];
+      const avgSeconds = d.timeSamples.length
+        ? Math.round(d.timeSamples.reduce((a, b) => a + b, 0) / d.timeSamples.length)
+        : null;
+      return { id: l.id, title: l.title, started: d.started, completed: d.completed, abandoned: d.started - d.completed, avgSeconds };
+    });
+
+    return {
+      lessonSummaries,
+      totalTutorQuestions,
+      avgTutorQuestionsPerStudent: recordsWithEngagement
+        ? Math.round((totalTutorQuestions / recordsWithEngagement) * 10) / 10
+        : null,
+    };
+  }
+
+  function computeAccessibilitySubgroup(records) {
+    const withSurvey = records.filter((r) => r.survey && r.survey.answers);
+    const used = withSurvey.filter((r) => r.survey.answers.accessibility_used >= 4);
+    const notUsed = withSurvey.filter((r) => !(r.survey.answers.accessibility_used >= 4));
+    const summarize = (group) => {
+      if (!group.length) return { count: 0, completionRate: null, avgEnjoyed: null };
+      const completionRate = Math.round((group.filter(isRecordComplete).length / group.length) * 100);
+      const enjoyedValues = group.map((r) => r.survey.answers.enjoyed).filter((v) => typeof v === 'number');
+      const avgEnjoyed = enjoyedValues.length ? Math.round((enjoyedValues.reduce((a, b) => a + b, 0) / enjoyedValues.length) * 100) / 100 : null;
+      return { count: group.length, completionRate, avgEnjoyed };
+    };
+    const usedS = summarize(used);
+    const notUsedS = summarize(notUsed);
+    return {
+      usedCount: usedS.count, usedCompletionRate: usedS.completionRate, usedAvgEnjoyed: usedS.avgEnjoyed,
+      notUsedCount: notUsedS.count, notUsedCompletionRate: notUsedS.completionRate, notUsedAvgEnjoyed: notUsedS.avgEnjoyed,
+    };
+  }
+
+  function computeStrugglingStudents(records) {
+    return records
+      .map((r, i) => ({ index: i + 1, engagement: r.engagement }))
+      .filter((r) => r.engagement && (
+        r.engagement.quizWrongStreak >= 3 || r.engagement.tutorRepeatCount >= 2
+      ));
+  }
+
+  function computeAndRender() {
+    const records = getRecords();
+    const completedCount = records.filter(isRecordComplete).length;
+    const completionRate = TOTAL_STUDENTS ? Math.round((completedCount / TOTAL_STUDENTS) * 100) : 0;
+
+    const withSurvey = records.filter((r) => r.survey && r.survey.answers);
+    const likertQuestions = NQ_SURVEY_QUESTIONS.filter((q) => q.type === 'likert');
+    const textQuestions = NQ_SURVEY_QUESTIONS.filter((q) => q.type === 'text');
+
+    const perQuestionAverages = {};
+    likertQuestions.forEach((q) => {
+      const values = withSurvey.map((r) => r.survey.answers[q.id]).filter((v) => typeof v === 'number');
+      perQuestionAverages[q.id] = values.length
+        ? Math.round((values.reduce((a, b) => a + b, 0) / values.length) * 100) / 100
+        : null;
+    });
+
+    const feedbackHighlights = {};
+    textQuestions.forEach((q) => {
+      feedbackHighlights[q.id] = withSurvey
+        .map((r) => String(r.survey.answers[q.id] == null ? '' : r.survey.answers[q.id]).trim())
+        .filter((v) => v.length > 0);
+    });
+
+    document.getElementById('totals-summary').textContent =
+      `${records.length} exports added · ${completedCount}/${TOTAL_STUDENTS} completed all 4 lessons (${completionRate}%) · ${withSurvey.length} surveys received`;
+
+    const chartItems = [
+      { label: 'Completion rate', value: completionRate, max: 100, display: `${completedCount}/${TOTAL_STUDENTS}` },
+    ];
+    likertQuestions.forEach((q) => {
+      const avg = perQuestionAverages[q.id];
+      chartItems.push({ label: q.text.slice(0, 26) + (q.text.length > 26 ? '…' : ''), value: avg || 0, max: 5, display: avg === null ? '—' : avg.toFixed(2) });
+    });
+    NQCharts.renderBarChart('results-chart', chartItems);
+
+    const feedbackEl = document.getElementById('feedback-highlights');
+    feedbackEl.innerHTML = '';
+    textQuestions.forEach((q) => {
+      const quotes = feedbackHighlights[q.id];
+      const block = document.createElement('div');
+      block.style.marginBottom = '16px';
+      block.innerHTML = `<p style="font-weight:600; margin-bottom:8px;">${q.text}</p>` +
+        (quotes.length
+          ? '<ul style="margin:0; padding-left:20px;">' + quotes.map((v) => `<li style="margin-bottom:6px; color:var(--text-muted);">"${String(v == null ? '' : v).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}"</li>`).join('') + '</ul>'
+          : '<p class="sim-readout">No responses yet.</p>');
+      feedbackEl.appendChild(block);
+    });
+
+    const tutorExperiment = computeTutorExperiment(records);
+    const fmtPct = (v) => (v === null ? '—' : Math.round(v * 100) + '%');
+    const fmtGain = (v) => (v === null ? '—' : (v >= 0 ? '+' : '') + Math.round(v * 100) + 'pp');
+    document.getElementById('tutor-experiment-summary').innerHTML = `
+      <div class="chart-bar-row"><div class="chart-bar-label">Socratic (n=${tutorExperiment.socratic.count})</div>
+        <div style="color:var(--text-muted); font-size:0.85rem;">pre ${fmtPct(tutorExperiment.socratic.avgPreScore)} → post ${fmtPct(tutorExperiment.socratic.avgPostScore)} (gain ${fmtGain(tutorExperiment.socratic.avgGain)})</div></div>
+      <div class="chart-bar-row"><div class="chart-bar-label">Direct (n=${tutorExperiment.direct.count})</div>
+        <div style="color:var(--text-muted); font-size:0.85rem;">pre ${fmtPct(tutorExperiment.direct.avgPreScore)} → post ${fmtPct(tutorExperiment.direct.avgPostScore)} (gain ${fmtGain(tutorExperiment.direct.avgGain)})</div></div>
+    `;
+    document.getElementById('tutor-experiment-gains').textContent =
+      `Per-student gains — Socratic: [${tutorExperiment.socratic.gains.map((g) => fmtGain(g)).join(', ') || '—'}] · `
+      + `Direct: [${tutorExperiment.direct.gains.map((g) => fmtGain(g)).join(', ') || '—'}]`;
+    const mw = tutorExperiment.mannWhitney;
+    document.getElementById('tutor-experiment-medians').textContent = mw
+      ? `Median gain — Socratic: ${fmtGain(mw.medianA)} · Direct: ${fmtGain(mw.medianB)} · difference: ${fmtGain(mw.medianA - mw.medianB)}`
+      : '';
+    document.getElementById('tutor-experiment-mannwhitney').textContent = mw
+      ? `Mann-Whitney U = ${mw.u} (n1=${mw.n1}, n2=${mw.n2}), p = ${mw.pValue.toFixed(4)} (${mw.pValueMethod}), rank-biserial r = ${mw.rankBiserial.toFixed(2)} — exploratory at this sample size; interpret cautiously rather than as confirmatory.`
+      : 'Need at least 2 students with both pre and post scores in each group to run the rank test.';
+    const ci = tutorExperiment.medianDiffCI;
+    document.getElementById('tutor-experiment-ci').textContent = ci && ci.observedDiff !== null
+      ? `95% bootstrap CI on median gain difference (Socratic − Direct): [${fmtGain(ci.ciLow)}, ${fmtGain(ci.ciHigh)}] (${ci.iterations.toLocaleString()} resamples). A non-significant p-value does not mean "no difference" — it can mean this sample was too small to detect one; a significant result only shows what this class's data demonstrated, not that Socratic tutoring works for high-schoolers in general.`
+      : '';
+
+    const accessibilitySubgroup = computeAccessibilitySubgroup(records);
+    document.getElementById('accessibility-subgroup-summary').innerHTML = `
+      <div class="chart-bar-row"><div class="chart-bar-label">Used a feature (n=${accessibilitySubgroup.usedCount})</div>
+        <div style="color:var(--text-muted); font-size:0.85rem;">completion ${accessibilitySubgroup.usedCompletionRate === null ? '—' : accessibilitySubgroup.usedCompletionRate + '%'} · enjoyment ${accessibilitySubgroup.usedAvgEnjoyed === null ? '—' : accessibilitySubgroup.usedAvgEnjoyed}/5</div></div>
+      <div class="chart-bar-row"><div class="chart-bar-label">Didn't use one (n=${accessibilitySubgroup.notUsedCount})</div>
+        <div style="color:var(--text-muted); font-size:0.85rem;">completion ${accessibilitySubgroup.notUsedCompletionRate === null ? '—' : accessibilitySubgroup.notUsedCompletionRate + '%'} · enjoyment ${accessibilitySubgroup.notUsedAvgEnjoyed === null ? '—' : accessibilitySubgroup.notUsedAvgEnjoyed}/5</div></div>
+    `;
+
+    const struggling = computeStrugglingStudents(records);
+    document.getElementById('struggling-summary').textContent = struggling.length
+      ? `${struggling.length} of ${records.length} students show a struggle signal (student #${struggling.map((s) => s.index).join(', #')}) — consider a quick recap.`
+      : 'No struggle signals yet.';
+
+    const usageEvidence = computeUsageEvidence(records);
+    document.getElementById('usage-summary').innerHTML = usageEvidence.lessonSummaries.map((l) => `
+      <div class="chart-bar-row"><div class="chart-bar-label">${l.title}</div>
+        <div style="color:var(--text-muted); font-size:0.85rem;">started ${l.started} · completed ${l.completed} · abandoned ${l.abandoned}${l.avgSeconds !== null ? ` · avg time ${Math.round(l.avgSeconds / 60 * 10) / 10} min` : ''}</div></div>
+    `).join('') + `<p class="sim-readout" style="margin-top:8px;">Tutor questions asked: ${usageEvidence.totalTutorQuestions} total`
+      + (usageEvidence.avgTutorQuestionsPerStudent !== null ? ` (avg ${usageEvidence.avgTutorQuestionsPerStudent} per student)` : '') + '</p>';
+
+    return { completedCount, completionRate, perQuestionAverages, feedbackHighlights, accessibilitySubgroup, tutorExperiment, usageEvidence };
+  }
+
+  document.getElementById('add-btn').addEventListener('click', () => {
+    const raw = document.getElementById('paste-area').value.trim();
+    const statusEl = document.getElementById('add-status');
+    if (!raw) { statusEl.textContent = 'Paste a student export first.'; return; }
+    let parsed;
+    try {
+      parsed = JSON.parse(raw);
+    } catch (e) {
+      statusEl.textContent = 'That doesn\'t look like valid JSON — check you copied the whole file.';
+      return;
+    }
+    if (!isPlainObject(parsed)) {
+      statusEl.textContent = 'That JSON isn\'t a Neural Quest export — expected one student\'s exported object, not a list or a bare value.';
+      return;
+    }
+    const records = getRecords();
+    // The same student's export pasted twice must not count twice: the
+    // anonymous participant code identifies the record, so a repeat replaces it.
+    const code = typeof parsed.participantId === 'string' ? parsed.participantId : null;
+    const existing = code ? records.findIndex((r) => r.participantId === code) : -1;
+    if (existing >= 0) {
+      records[existing] = parsed;
+      statusEl.textContent = `Replaced the earlier export for participant ${code}. ${records.length} students recorded so far.`;
+    } else {
+      records.push(parsed);
+      statusEl.textContent = `Added. ${records.length} students recorded so far.`;
+    }
+    setRecords(records);
+    document.getElementById('paste-area').value = '';
+    computeAndRender();
+  });
+
+  document.getElementById('clear-btn').addEventListener('click', () => {
+    if (!confirm('Clear all aggregated student data from this browser? This cannot be undone.')) return;
+    NQStorage.remove(AGG_KEY);
+    computeAndRender();
+    document.getElementById('add-status').textContent = 'Cleared.';
+  });
+
+  document.getElementById('generate-btn').addEventListener('click', () => {
+    const { completedCount, completionRate, perQuestionAverages, feedbackHighlights, accessibilitySubgroup, tutorExperiment, usageEvidence } = computeAndRender();
+    const code = `const NQ_RESULTS = {
+  hasRealData: true,
+  collectedAt: ${JSON.stringify(new Date().toISOString())},
+  totalStudents: ${TOTAL_STUDENTS},
+  completedCount: ${completedCount},
+  completionRate: ${completionRate},
+  perQuestionAverages: ${JSON.stringify(perQuestionAverages, null, 4).replace(/\n/g, '\n  ')},
+  feedbackHighlights: ${JSON.stringify(feedbackHighlights, null, 4).replace(/\n/g, '\n  ')},
+  accessibilitySubgroup: ${JSON.stringify(accessibilitySubgroup, null, 4).replace(/\n/g, '\n  ')},
+  tutorExperiment: ${JSON.stringify(tutorExperiment, null, 4).replace(/\n/g, '\n  ')},
+  usageEvidence: ${JSON.stringify(usageEvidence, null, 4).replace(/\n/g, '\n  ')},
+};`;
+    document.getElementById('generated-code').value = code;
+  });
+
+  computeAndRender();
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation — Neural Quest</title>
+<link rel="icon" type="image/svg+xml" href="src/assets/icons/favicon.svg">
+<link rel="alternate icon" href="src/assets/icons/favicon.ico">
+<link rel="apple-touch-icon" href="src/assets/icons/apple-touch-icon.png">
+<meta name="description" content="Every engineering claim Neural Quest makes, checked against a real measurement — not just asserted.">
+<link rel="stylesheet" href="src/css/theme.css">
+<link rel="stylesheet" href="src/css/course.css">
+</head>
+<body>
+<div id="site-nav-mount"></div>
+<div class="container" role="main">
+  <div class="hero">
+    <span class="pill pill-violet">Validation</span>
+    <h1>Validation.</h1>
+    <p class="lede">Every technical claim on this site is checked against a real measurement, not
+    just asserted. This page collects that evidence in one place — what was tested, why it
+    matters, and the actual result. Anything not yet run is labeled that way, not hidden.</p>
+  </div>
+
+  <div class="card">
+    <h2>Engineering validation</h2>
+    <p class="lede-sm">Six checks have actually been run and passed; three more are planned but
+    haven't happened yet. Both kinds are listed here — nothing "planned" is dressed up as
+    "passed."</p>
+    <div class="table-scroll">
+      <table class="validation-table">
+        <thead>
+          <tr><th>Test</th><th>Purpose</th><th>Method</th><th>Result</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="v-test">Gradient check</td>
+            <td>Confirms backprop's math is actually correct, not just visually plausible — a
+            network can look like it's learning while its gradient computation is subtly wrong.</td>
+            <td>Analytic gradient vs. a numerically-estimated (finite-difference) gradient,
+            compared for weights spread across every layer, live in the browser
+            (<code>NQNetwork.gradientCheck()</code> in <code>src/js/sim/nn-engine.js</code>).</td>
+            <td class="v-result">Matches to six decimal places</td>
+            <td><span class="status-badge status-passed">PASSED</span></td>
+          </tr>
+          <tr>
+            <td class="v-test">Retrieval evaluation</td>
+            <td>A scored evaluation set is evidence; "I tested my chatbot" is a claim — this is
+            the only way to find a systematic failure mode instead of hoping one doesn't exist.</td>
+            <td>30-question set (7 genuine, 7 paraphrase, 8 unrelated, 8 wrong-intent-but-shared-
+            vocabulary) run against the live matcher, <code>NQRetrieval.match()</code>, at the same
+            0.10 confidence threshold production uses.</td>
+            <td class="v-result">Genuine 100% (7/7) · Paraphrase 100% (7/7) · Unrelated rejection
+            87.5% (7/8) · Wrong-intent decline 0% (0/8) — a known, documented limitation</td>
+            <td><span class="status-badge status-passed">PASSED</span></td>
+          </tr>
+          <tr>
+            <td class="v-test">Randomization balance</td>
+            <td>The Socratic-vs-direct comparison depends on the two groups being roughly balanced
+            by chance, not skewed by a hashing bug.</td>
+            <td>10,000 synthetic participant codes run through the same hash function that assigns
+            the real tutor condition (<code>NQTutorModes._verifyAssignmentBalance()</code>).</td>
+            <td class="v-result">50.17% Socratic in one 10k-code run</td>
+            <td><span class="status-badge status-passed">PASSED</span></td>
+          </tr>
+          <tr>
+            <td class="v-test">Statistics fixture</td>
+            <td>A from-scratch statistics implementation with no external library to check it
+            against needs its own verification before it's trusted on real class data.</td>
+            <td>Hand-written Mann-Whitney U (<code>src/js/research/stats.js</code>) run against a
+            hand-worked textbook reference case (<code>NQStats._verifyFixture()</code>).</td>
+            <td class="v-result">Exact match: n1=n2=3, U1=0, U2=9, U=0, rank-biserial=−1, p=0.1</td>
+            <td><span class="status-badge status-passed">PASSED</span></td>
+          </tr>
+          <tr>
+            <td class="v-test">Cross-browser/device smoke test</td>
+            <td>Confirms the full lesson flow, including read-aloud, actually works on the mix of
+            devices/browsers the class uses — not just the author's own machine.</td>
+            <td>Manual walkthrough of every lesson and the tutor on the class's actual
+            device/browser mix.</td>
+            <td class="v-result">—</td>
+            <td><span class="status-badge status-planned">PLANNED</span></td>
+          </tr>
+          <tr>
+            <td class="v-test">Automated accessibility audit</td>
+            <td>Hand-built accessibility features (contrast modes, text size, keyboard nav) need
+            checking against an independent auditor, not just the author's eye.</td>
+            <td>axe-core 4.10.2 (WCAG 2.x A/AA + best-practice rules) run in-browser on the
+            homepage, Lessons 1 and 3, the Judge Mode dashboard, and Settings.</td>
+            <td class="v-result">0 violations after fixing what the first run found: three
+            contrast failures (4.12:1, 2.99:1, 4.41:1), a missing main landmark, in-text links
+            distinguishable only by color, and lesson heading order</td>
+            <td><span class="status-badge status-passed">PASSED</span></td>
+          </tr>
+          <tr>
+            <td class="v-test">Manual screen-reader pass</td>
+            <td>Automated tools can't judge whether the simulations actually make sense when
+            heard rather than seen.</td>
+            <td>Walk every lesson and the tutor with a real screen reader (e.g. NVDA).</td>
+            <td class="v-result">—</td>
+            <td><span class="status-badge status-planned">PLANNED</span></td>
+          </tr>
+          <tr>
+            <td class="v-test">Student dry run</td>
+            <td>Catches confusing instructions or broken flows before spending the full class's
+            time on the real pilot.</td>
+            <td>2–3 students complete the course first; issues get fixed before the 25-student
+            pilot.</td>
+            <td class="v-result">—</td>
+            <td><span class="status-badge status-planned">PLANNED</span></td>
+          </tr>
+          <tr>
+            <td class="v-test">Aggregation stress test</td>
+            <td>Confirms the teacher's results tool never crashes or silently drops data on messy
+            real-world input.</td>
+            <td>Fed <code>teacher.html</code> 15 deliberately messy exports in one batch — an exact
+            duplicate, empty objects, nulls, arrays, bare numbers, string scores, a zero quiz total,
+            wrong-type survey/engagement fields — plus invalid JSON and an array through the paste
+            box.</td>
+            <td class="v-result">First run crashed on a null entry and showed "0 exports" (a real
+            silent-failure bug). After fixes: no exception, all 12 usable records counted, junk
+            entries skipped, invalid pastes rejected with a message, and a re-pasted export
+            replaces its earlier copy by participant code instead of double-counting.</td>
+            <td><span class="status-badge status-passed">PASSED</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lede-sm" style="margin-top:14px;">
+      <a class="btn btn-secondary" href="lessons/03-backpropagation-intuition.html">Run the gradient check yourself — Lesson 3 →</a>
+      &nbsp;
+      <a class="btn btn-secondary" href="docs/retrieval-evaluation.md">Full 30-row retrieval test data →</a>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Class pilot results</h2>
+    <div id="results-placeholder"></div>
+  </div>
+
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="src/js/core/storage.js"></script>
+<script src="src/js/core/error-handling.js"></script>
+<script src="src/js/core/page-motion.js"></script>
+<script src="src/js/core/page-transition.js"></script>
+<script src="data/class-defaults.js"></script>
+<script src="src/js/core/settings.js"></script>
+<script src="src/js/research/results-data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="src/js/core/webgl-support.js"></script>
+<script src="src/js/core/network-background.js"></script>
+<script src="src/js/core/site-footer.js"></script>
+<script src="src/js/core/nav-active.js"></script>
+<script src="src/js/core/icons.js"></script>
+<script src="src/js/core/nav-shell.js"></script>
+<script src="src/js/core/judge-mode.js"></script>
+<script>
+  NQNetworkBackground.init('body');
+  NQNavShell.init();
+  NQFooter.init('Validation — every claim on this page traces to a measurement in docs/ or the app itself.');
+  NQNav.markActive();
+  NQJudgeMode.init();
+
+  if (!NQ_RESULTS.hasRealData) {
+    document.getElementById('results-placeholder').innerHTML =
+      '<div class="placeholder-note">Data collection in progress — this section will show the real completion rate and satisfaction scores from the author\'s class of 25 students once they complete the course. No numbers are fabricated here. See <a href="research.html">Research Findings</a> for the full results page.</div>';
+  } else {
+    document.getElementById('results-placeholder').innerHTML =
+      '<p>Real class-pilot results are published — see the full breakdown on <a href="research.html">Research Findings</a>.</p>';
+  }
+</script>
+</body>
+</html>

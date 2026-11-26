@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey — Neural Quest</title>
+<link rel="icon" type="image/svg+xml" href="src/assets/icons/favicon.svg">
+<link rel="alternate icon" href="src/assets/icons/favicon.ico">
+<link rel="apple-touch-icon" href="src/assets/icons/apple-touch-icon.png">
+<meta name="description" content="A short satisfaction survey — your real answers become this project's research results.">
+<link rel="stylesheet" href="src/css/theme.css">
+<link rel="stylesheet" href="src/css/course.css">
+<link rel="stylesheet" href="src/css/robot.css">
+</head>
+<body>
+<div id="site-nav-mount"></div>
+<div class="container" role="main">
+  <div class="hero">
+    <h1>How was the course?</h1>
+    <p class="lede">A few minutes, a handful of questions — including a couple about the AI voice
+    assistant specifically. Your honest answers become real data in this project's research
+    submission — there's no wrong answer here.</p>
+  </div>
+
+  <div class="card" id="posttest-card" hidden>
+    <h3>One more quick check</h3>
+    <p class="lede-sm">Same 10 concepts as the check you took before you started, asked a different way — this is what actually measures whether the course (and the way the tutor explained things) helped.</p>
+    <div id="posttest-container"></div>
+  </div>
+
+  <div class="card" id="survey-card" hidden>
+    <div id="survey-questions"></div>
+    <div style="margin-top:20px;">
+      <button class="btn btn-primary" id="submit-btn" type="button">Submit</button>
+    </div>
+  </div>
+
+  <div class="card" id="thanks-card" hidden>
+    <h3>Thanks — you're part of the data now.</h3>
+    <p>Export your results below and send the downloaded file to your teacher — that's how all 25
+    classmates' answers get combined into the project's real results.</p>
+    <button class="btn btn-secondary" id="export-btn" type="button">Export My Results</button>
+  </div>
+
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="data/survey-questions.js"></script>
+<script src="data/tutor-quiz-questions.js"></script>
+<script src="src/js/core/storage.js"></script>
+<script src="src/js/core/error-handling.js"></script>
+<script src="src/js/core/page-motion.js"></script>
+<script src="src/js/core/page-transition.js"></script>
+<script src="data/class-defaults.js"></script>
+<script src="src/js/core/settings.js"></script>
+<script src="src/js/core/engagement-signals.js"></script>
+<script src="src/js/core/progress.js"></script>
+<script src="src/js/core/sound.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="src/js/core/webgl-support.js"></script>
+<script src="src/js/core/network-background.js"></script>
+<script src="src/js/core/site-footer.js"></script>
+<script src="src/js/core/nav-active.js"></script>
+<script src="src/js/core/icons.js"></script>
+<script src="src/js/core/nav-shell.js"></script>
+<script src="src/js/core/participant.js"></script>
+<script src="data/qa-knowledge.js"></script>
+<script src="data/synonyms.js"></script>
+<script src="src/js/robot/retrieval.js"></script>
+<script src="src/js/robot/tutor-modes.js"></script>
+<script src="src/js/robot/voice-qa.js"></script>
+<script src="src/js/robot/tutor-dock.js"></script>
+<script>
+  NQTutorDock.init();
+  NQNetworkBackground.init('body');
+  NQNavShell.init();
+  NQFooter.init('Responses are stored only in your browser until exported.');
+  NQNav.markActive();
+
+  function showSurveyCard() {
+    document.getElementById('survey-card').hidden = false;
+  }
+
+  if (NQStorage.get('tutorQuizPost', null)) {
+    showSurveyCard();
+  } else {
+    document.getElementById('posttest-card').hidden = false;
+    NQProgress.renderCheck('posttest-container', NQ_TUTOR_QUIZ_FORM_B, null, (correctFirstTry, total) => {
+      NQStorage.set('tutorQuizPost', {
+        score: correctFirstTry,
+        total,
+        at: new Date().toISOString(),
+      });
+      document.getElementById('posttest-card').hidden = true;
+      showSurveyCard();
+    });
+  }
+
+  const answers = {};
+  const questionsEl = document.getElementById('survey-questions');
+
+  NQ_SURVEY_QUESTIONS.forEach((q) => {
+    if (q.type === 'text') {
+      const block = document.createElement('div');
+      block.style.margin = '18px 0';
+      block.innerHTML = `
+        <label style="display:block; margin-bottom:8px; color:var(--text-muted); font-size:0.9rem;">${q.text}</label>
+        <textarea data-question="${q.id}" rows="3" placeholder="Your answer…"></textarea>
+      `;
+      block.querySelector('textarea').addEventListener('input', (e) => {
+        answers[q.id] = e.target.value;
+      });
+      questionsEl.appendChild(block);
+      return;
+    }
+
+    const row = document.createElement('div');
+    row.className = 'likert-row';
+    row.innerHTML = `
+      <div class="q-text" id="qtext-${q.id}">${q.text}</div>
+      <div class="likert-scale" data-question="${q.id}" role="radiogroup" aria-labelledby="qtext-${q.id}"></div>
+    `;
+    const scale = row.querySelector('.likert-scale');
+    NQ_SURVEY_SCALE.forEach((opt) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = opt.value;
+      btn.title = opt.label;
+      btn.setAttribute('aria-label', opt.label);
+      btn.setAttribute('aria-pressed', 'false');
+      btn.addEventListener('click', () => {
+        answers[q.id] = opt.value;
+        Array.from(scale.children).forEach((b) => {
+          b.classList.remove('is-selected');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('is-selected');
+        btn.setAttribute('aria-pressed', 'true');
+      });
+      scale.appendChild(btn);
+    });
+    questionsEl.appendChild(row);
+  });
+
+  document.getElementById('submit-btn').addEventListener('click', () => {
+    const unanswered = NQ_SURVEY_QUESTIONS.filter((q) => q.type === 'likert' && !q.optional && !(q.id in answers));
+    if (unanswered.length) {
+      alert('Please answer every rating question before submitting: ' + unanswered.map((q) => q.text).join(' / '));
+      return;
+    }
+    const submission = {
+      answers,
+      submittedAt: new Date().toISOString(),
+    };
+    NQStorage.set('survey', submission);
+    document.getElementById('survey-card').hidden = true;
+    document.getElementById('thanks-card').hidden = false;
+  });
+
+  document.getElementById('export-btn').addEventListener('click', () => {
+    const bundle = NQStorage.exportAll();
+    NQStorage.downloadJSON('neural-quest-results.json', bundle);
+  });
+</script>
+</body>
+</html>

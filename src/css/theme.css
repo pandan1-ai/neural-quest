@@ -1,0 +1,678 @@
+/* Neural Quest — design tokens.
+   Fresh identity: deep-space dark surface + electric cyan/violet signal colors,
+   standing apart from the ATS Seniors 2027 sepia/navy site theme by design. */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lexend:wght@400;500;600&display=swap');
+
+:root {
+  /* Surfaces */
+  --bg: #0A0E17;
+  --bg-soft: #10151F;
+  --bg-soft-2: #161C2A;
+  --surface: #1B2233;
+  --surface-hover: #222B40;
+
+  /* Text (checked for WCAG AA against --bg / --surface) */
+  --text: #E8ECF4;
+  --text-muted: rgba(232, 236, 244, 0.72);
+  --text-dim: rgba(232, 236, 244, 0.56); /* 0.50 measured 4.41:1 on --surface; 0.56 clears WCAG AA 4.5:1 at small sizes */
+
+  /* Signal colors */
+  --cyan: #4FD8E8;
+  --cyan-soft: rgba(79, 216, 232, 0.14);
+  --cyan-strong: rgba(79, 216, 232, 0.55);
+  /* #9B7BFF measured 4.12:1 as small pill text on its own tinted background;
+     #A98CFF with a lighter tint clears 4.5:1 while staying the same hue. */
+  --violet: #A98CFF;
+  --violet-soft: rgba(169, 140, 255, 0.10);
+  --violet-strong: rgba(169, 140, 255, 0.55);
+  --amber: #F5B94D;
+  --amber-soft: rgba(245, 185, 77, 0.14);
+  --success: #4ADE80;
+  --danger: #FF6B6B;
+
+  /* Borders / shadows */
+  --border: rgba(139, 157, 195, 0.16);
+  --border-strong: rgba(139, 157, 195, 0.32);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 1px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-glow-cyan: 0 0 16px rgba(79, 216, 232, 0.18);
+  --shadow-glow-violet: 0 0 16px rgba(169, 140, 255, 0.18);
+
+  /* Type */
+  --font-display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --ease: cubic-bezier(.2, .7, .3, 1);
+}
+
+/* Alternate color themes (Settings page). Each remaps only the signal-color
+   tokens; surfaces/text/borders stay identical so contrast stays checked. */
+html.theme-green {
+  --cyan: #34D399;
+  --cyan-soft: rgba(52, 211, 153, 0.14);
+  --cyan-strong: rgba(52, 211, 153, 0.55);
+  --violet: #FBBF24;
+  --violet-soft: rgba(251, 191, 36, 0.14);
+  --violet-strong: rgba(251, 191, 36, 0.55);
+  --shadow-glow-cyan: 0 0 16px rgba(52, 211, 153, 0.18);
+  --shadow-glow-violet: 0 0 16px rgba(251, 191, 36, 0.18);
+}
+html.theme-pink {
+  --cyan: #F472B6;
+  --cyan-soft: rgba(244, 114, 182, 0.14);
+  --cyan-strong: rgba(244, 114, 182, 0.55);
+  --violet: #A78BFA;
+  --violet-soft: rgba(167, 139, 250, 0.14);
+  --violet-strong: rgba(167, 139, 250, 0.55);
+  --shadow-glow-cyan: 0 0 16px rgba(244, 114, 182, 0.18);
+  --shadow-glow-violet: 0 0 16px rgba(167, 139, 250, 0.18);
+}
+html.theme-sunset {
+  --cyan: #FB923C;
+  --cyan-soft: rgba(251, 146, 60, 0.14);
+  --cyan-strong: rgba(251, 146, 60, 0.55);
+  --violet: #F87171;
+  --violet-soft: rgba(248, 113, 113, 0.14);
+  --violet-strong: rgba(248, 113, 113, 0.55);
+  --shadow-glow-cyan: 0 0 16px rgba(251, 146, 60, 0.18);
+  --shadow-glow-violet: 0 0 16px rgba(248, 113, 113, 0.18);
+}
+html.theme-sky {
+  --cyan: #38BDF8;
+  --cyan-soft: rgba(56, 189, 248, 0.14);
+  --cyan-strong: rgba(56, 189, 248, 0.55);
+  --violet: #2DD4BF;
+  --violet-soft: rgba(45, 212, 191, 0.14);
+  --violet-strong: rgba(45, 212, 191, 0.55);
+  --shadow-glow-cyan: 0 0 16px rgba(56, 189, 248, 0.18);
+  --shadow-glow-violet: 0 0 16px rgba(45, 212, 191, 0.18);
+}
+html.theme-violet {
+  --cyan: #A78BFA;
+  --cyan-soft: rgba(167, 139, 250, 0.14);
+  --cyan-strong: rgba(167, 139, 250, 0.55);
+  --violet: #818CF8;
+  --violet-soft: rgba(129, 140, 248, 0.14);
+  --violet-strong: rgba(129, 140, 248, 0.55);
+  --shadow-glow-cyan: 0 0 16px rgba(167, 139, 250, 0.18);
+  --shadow-glow-violet: 0 0 16px rgba(129, 140, 248, 0.18);
+}
+html.theme-mono {
+  --cyan: #CBD5E1;
+  --cyan-soft: rgba(203, 213, 225, 0.14);
+  --cyan-strong: rgba(203, 213, 225, 0.55);
+  --violet: #94A3B8;
+  --violet-soft: rgba(148, 163, 184, 0.14);
+  --violet-strong: rgba(148, 163, 184, 0.55);
+  --shadow-glow-cyan: 0 0 16px rgba(203, 213, 225, 0.18);
+  --shadow-glow-violet: 0 0 16px rgba(148, 163, 184, 0.18);
+}
+
+/* Text size (Settings page) */
+html.text-large { font-size: 118%; }
+html.text-xlarge { font-size: 132%; }
+
+/* High contrast (Settings page manual override). Strengthens muted/dim text
+   and borders toward solid — a glow alone doesn't meet WCAG's 3:1 non-text
+   contrast requirement for UI-component boundaries, so this also backs
+   focus rings and secondary buttons with a solid, higher-contrast outline
+   rather than relying on the glow-shadow tokens. */
+html.contrast-high {
+  --text-muted: rgba(232, 236, 244, 0.94);
+  --text-dim: rgba(232, 236, 244, 0.80);
+  --border: rgba(232, 236, 244, 0.38);
+  --border-strong: rgba(232, 236, 244, 0.6);
+}
+html.contrast-high :focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+html.contrast-high .btn-secondary,
+html.contrast-high .check-option,
+html.contrast-high .card {
+  border-color: var(--border-strong);
+}
+
+/* Dyslexia-friendly font (Settings page). Lexend was designed with a reading
+   researcher specifically to improve reading proficiency; only --font-body is
+   remapped so headings and numeric readouts keep their existing type. */
+html.font-dyslexia { --font-body: 'Lexend', 'Inter', system-ui, -apple-system, sans-serif; }
+
+/* Reduced motion (Settings page manual override, in addition to the OS setting) */
+html.force-reduced-motion *,
+html.force-reduced-motion *::before,
+html.force-reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background:
+    radial-gradient(60% 45% at 15% 0%, rgba(79, 216, 232, 0.05), transparent 60%),
+    radial-gradient(55% 45% at 90% 100%, rgba(155, 123, 255, 0.06), transparent 60%),
+    var(--bg);
+  min-height: 100vh;
+}
+
+/* Per-lesson "station" atmosphere (lesson-shell.js adds one of these to
+   <body>, matching that lesson's own pill color) — a faint wash behind the
+   header so each lesson opens with a distinct atmosphere instead of an
+   identical dark page for all four. Same soft two-corner treatment as the
+   base body background, just recolored; CSS-only, no added render cost. */
+body.lesson-theme-cyan {
+  background:
+    radial-gradient(50% 40% at 20% 0%, color-mix(in srgb, var(--cyan) 10%, transparent), transparent 60%),
+    radial-gradient(55% 45% at 90% 100%, rgba(155, 123, 255, 0.05), transparent 60%),
+    var(--bg);
+}
+body.lesson-theme-amber {
+  background:
+    radial-gradient(50% 40% at 20% 0%, color-mix(in srgb, var(--amber) 9%, transparent), transparent 60%),
+    radial-gradient(55% 45% at 90% 100%, rgba(155, 123, 255, 0.05), transparent 60%),
+    var(--bg);
+}
+body.lesson-theme-violet {
+  background:
+    radial-gradient(50% 40% at 20% 0%, color-mix(in srgb, var(--violet) 11%, transparent), transparent 60%),
+    radial-gradient(55% 45% at 90% 100%, rgba(79, 216, 232, 0.04), transparent 60%),
+    var(--bg);
+}
+
+/* Type hierarchy: DISPLAY (h1) / HEADING (h2, h3) / BODY (p, Inter) /
+   TECHNICAL DATA (code, .mono, .sim-readout — JetBrains Mono) / LABEL
+   (.eyebrow — small uppercase mono). h3/h4 get an explicit size here so
+   the hierarchy holds even where a page doesn't set one inline. */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  color: var(--text);
+}
+h3 { font-size: 1.05rem; }
+h4 { font-size: 0.92rem; }
+
+p { line-height: 1.6; color: var(--text-muted); margin: 0 0 1em; }
+
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Links inside running text must be distinguishable without relying on
+   color alone (WCAG 1.4.1) — buttons/pills are visually distinct already. */
+p a:not(.btn):not(.pill), li a:not(.btn):not(.pill), td a:not(.btn):not(.pill) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: var(--cyan-strong);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+code, pre, .mono { font-family: var(--font-mono); overflow-wrap: break-word; }
+
+.nq-icon {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: -0.15em;
+  flex-shrink: 0;
+}
+
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 20px;
+  /* Stacks above the fixed background canvas (network-background.js), which
+     sits at z-index 0 — a WebGL canvas with a NEGATIVE z-index doesn't
+     composite behind normal content reliably in Chromium (it appears to get
+     promoted to its own GPU layer and ignore stacking order), confirmed by
+     testing; non-negative z-index on both sides is the robust fix. */
+  position: relative;
+  z-index: 1;
+}
+
+/* Layer 2 of the background: a very faint coordinate grid over the 3D scene,
+   under the content. Fixed and inert; contrast is unaffected (3% lines). */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(139, 157, 195, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 157, 195, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+}
+
+.card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0)) , var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+/* A small, purposeful depth cue on hover/focus-within — not decoration for
+   its own sake, it's the same affordance a physical instrument panel gives
+   when you reach for a control. Pointer-only, and off entirely under
+   reduced motion. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover, .card:focus-within {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+  }
+}
+/* A hairline of light along the top edge — the one place a card catches the key light. */
+.card::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--cyan-strong) 30%, var(--violet-strong) 70%, transparent 100%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.card > * { position: relative; }
+
+/* Site-wide scroll reveal (nav-shell.js adds .nq-reveal to top-level blocks and
+   .is-visible when they enter the viewport, with a small stagger). */
+.nq-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  will-change: opacity, transform;
+}
+.nq-reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .nq-reveal { opacity: 1; transform: none; transition: none; }
+}
+html.force-reduced-motion .nq-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+/* Reading-progress hairline (nav-shell.js) */
+.nq-scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan-strong);
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* Themed exit transitions (page-transition.js) — a brief full-viewport cover
+   played just before navigating away from a handful of deliberately chosen
+   links, so the jump between sections reads as connected to what they're
+   about rather than a flat page load. Never shown under reduced motion
+   (page-transition.js skips its own init in that case). */
+.nq-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+  overflow: hidden;
+}
+.nq-transition.is-active { opacity: 1; }
+
+.nq-transition-converge::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 160px; height: 160px;
+  margin: -80px 0 0 -80px;
+  border-radius: 50%;
+  border: 2px solid var(--cyan);
+  box-shadow: 0 0 44px var(--cyan-strong), inset 0 0 24px var(--cyan-strong);
+  opacity: 0;
+  transform: scale(8);
+}
+.nq-transition-converge.is-active::before {
+  animation: nq-transition-converge 0.42s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes nq-transition-converge {
+  0% { transform: scale(8); opacity: 0; }
+  45% { opacity: 1; }
+  100% { transform: scale(0.15); opacity: 1; }
+}
+
+.nq-transition-signal::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: -8%;
+  width: 3px;
+  background: linear-gradient(180deg, transparent, var(--cyan-strong) 45%, var(--violet-strong) 55%, transparent);
+  box-shadow: 0 0 32px var(--cyan-strong);
+  opacity: 0;
+}
+.nq-transition-signal.is-active::before {
+  animation: nq-transition-signal 0.4s linear forwards;
+}
+@keyframes nq-transition-signal {
+  0% { left: -8%; opacity: 1; }
+  100% { left: 106%; opacity: 1; }
+}
+
+.nq-transition-bar {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: var(--violet-strong);
+  box-shadow: 0 0 22px var(--violet-strong);
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: top center;
+}
+.nq-transition-layers.is-active .nq-transition-bar {
+  animation: nq-transition-layer 0.34s ease forwards;
+}
+@keyframes nq-transition-layer {
+  0% { transform: scaleY(0); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease), background 0.15s var(--ease);
+}
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0)), var(--cyan);
+  color: #06222A;
+  box-shadow: 0 6px 18px rgba(79, 216, 232, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(79, 216, 232, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  text-decoration: none;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.02);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.btn-secondary:hover {
+  background: var(--surface-hover);
+  border-color: var(--cyan-strong);
+  text-decoration: none;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.pill-cyan { background: var(--cyan-soft); color: var(--cyan); }
+.pill-violet { background: var(--violet-soft); color: var(--violet); }
+.pill-amber { background: var(--amber-soft); color: var(--amber); }
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px clamp(20px, 5vw, 64px);
+  padding-top: calc(24px + env(safe-area-inset-top, 0px));
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(10, 14, 23, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  /* Full-bleed by construction: the nav mount sits before .container in the
+     DOM (a direct child of <body>, same pattern as the footer sitting after
+     it), so this is naturally the full viewport width with its own
+     generous, fluid gutter (the clamp() above) instead of being pinched to
+     the page's narrower 920px text column. */
+}
+.site-nav .brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.site-nav .brand .dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+.site-nav::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan-strong) 40%, var(--violet-strong) 60%, transparent);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.site-nav .links { display: flex; align-items: center; flex-wrap: nowrap; white-space: nowrap; }
+.site-nav .links a {
+  color: var(--text-muted);
+  margin-left: 18px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  padding-bottom: 2px;
+}
+.site-nav .links a:hover { color: var(--text); }
+.site-nav .links a[aria-current="page"] {
+  color: var(--text);
+}
+.site-nav .links a[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: var(--cyan);
+  border-radius: 2px;
+}
+.site-nav .links .nav-divider {
+  display: inline-block;
+  width: 1px;
+  height: 16px;
+  background: var(--border);
+  margin-left: 18px;
+  vertical-align: middle;
+}
+.site-nav .links .nav-divider ~ a { font-size: 0.82rem; color: var(--text-dim); }
+.site-nav .links .nav-divider ~ a:hover { color: var(--text-muted); }
+.site-nav .links .nav-divider ~ a[aria-current="page"] { color: var(--text); }
+
+footer.site-footer {
+  /* Sits outside the role="main" container (a contentinfo landmark must be
+     top-level), so it carries the container's own width/centering/stacking. */
+  max-width: 920px;
+  margin: 64px auto 0;
+  padding: 28px 20px 48px;
+  padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+.site-footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.site-footer-brand {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+.site-footer-brand .dot {
+  display: inline-block;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--cyan);
+  margin-right: 6px;
+}
+.site-footer-brand p {
+  margin: 4px 0 0;
+  font-weight: 400;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.site-footer-links a { color: var(--text-dim); font-size: 0.85rem; }
+.site-footer-links a:hover { color: var(--text-muted); }
+.site-footer-bottom { padding-top: 16px; }
+.site-footer-bottom p { margin: 0 0 4px; }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+}
+.nav-toggle span {
+  display: block;
+  width: 16px;
+  height: 2px;
+  margin: 0 auto;
+  background: var(--text-muted);
+  border-radius: 1px;
+}
+
+/* The full 10-link nav (6 primary + 4 utility) genuinely does not fit next
+   to the logo below roughly this width — rather than let it squeeze and
+   wrap (the logo splitting onto two lines, links crowding together), it
+   collapses cleanly to the hamburger menu instead. */
+@media (max-width: 1080px) {
+  .nav-toggle { display: flex; }
+  .site-nav .links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px clamp(20px, 5vw, 64px) 20px;
+    background: var(--bg-soft);
+    border-bottom: 1px solid var(--border);
+  }
+  .site-nav .links.is-open { display: flex; }
+  .site-nav .links a { margin-left: 0; padding: 8px 0; font-size: 0.95rem; }
+  .site-nav .links .nav-divider {
+    display: block;
+    width: 100%;
+    height: 1px;
+    margin: 6px 0;
+  }
+}
+
+.judge-mode-pill {
+  position: fixed;
+  bottom: env(safe-area-inset-bottom, 16px);
+  right: 16px;
+  z-index: 50;
+  background: var(--violet-soft);
+  border: 1px solid var(--violet-strong);
+  color: var(--violet);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* Homepage compact judge view (?judge=1): everything marked .judge-hide
+   collapses, leaving the hero, the exhibition overview, and the final CTA. */
+html.judge-mode .judge-hide { display: none; }
+
+.nq-error-note {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.judge-mode-pill button {
+  background: none;
+  border: none;
+  color: var(--violet);
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  font-size: 0.8rem;
+}

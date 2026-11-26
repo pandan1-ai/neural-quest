@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neural Quest — Learn AI by Watching It Learn</title>
+<link rel="icon" type="image/svg+xml" href="src/assets/icons/favicon.svg">
+<link rel="alternate icon" href="src/assets/icons/favicon.ico">
+<link rel="apple-touch-icon" href="src/assets/icons/apple-touch-icon.png">
+<meta name="description" content="An interactive AI/neural-network course built around live simulations you can drag, train, and draw on — and a research study, embedded in the course, that tests whether it works.">
+<link rel="stylesheet" href="src/css/theme.css">
+<link rel="stylesheet" href="src/css/course.css">
+<link rel="stylesheet" href="src/css/robot.css">
+</head>
+<body>
+<div id="site-nav-mount"></div>
+<div class="container" role="main">
+  <!-- 01 — Hero -->
+  <section class="hero hero-with-status">
+    <div class="hero-copy">
+      <span class="pill pill-cyan">AI &amp; Neural Networks · EYSC 2026</span>
+      <h1>Learn AI by watching it learn.</h1>
+      <p class="lede">
+        An interactive course where every concept is paired with a live simulation running a real
+        neural network in your browser — and a research study, embedded in the course, that tests
+        whether that approach actually helps students learn.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="lessons/01-what-is-a-neuron.html" data-nq-transition="converge">Start Learning</a>
+        <a class="btn btn-secondary" href="research.html" data-nq-transition="signal">Explore the Research</a>
+      </div>
+    </div>
+    <div class="hero-status" role="status" aria-live="polite">
+      <span class="hero-status-title">Neural engine</span>
+      <span class="hero-status-state" id="hero-status-state">Training</span>
+      <span class="sim-readout" id="hero-epoch">Epoch 0</span>
+      <span class="sim-readout" id="hero-loss">Loss: —</span>
+      <span class="sim-readout" id="hero-acc">Accuracy: —</span>
+      <span class="hero-status-note">Live values from this course's own engine
+      (<code>nn-engine.js</code>) training the network just below — not demonstration numbers.</span>
+    </div>
+    <p class="hero-neuron-hint" id="hero-neuron-hint" aria-hidden="true">Click a glowing neuron in
+    the 3D network to inspect its real weights and activation, live.</p>
+  </section>
+
+  <!-- 02 — Live neural network demo -->
+  <section class="home-section judge-hide" id="live-demo">
+    <span class="eyebrow">02 — Live neural network</span>
+    <div class="hero-network-wrap" aria-hidden="true">
+      <canvas id="hero-network-canvas"></canvas>
+      <p class="hero-network-caption">A real 2-4-1 network learning XOR right now, from this course's own engine. The status panel above reads from this exact training run; it stops on its own once the loss drops below 0.01.</p>
+    </div>
+    <div class="explain-toggle-row">
+      <button class="btn btn-secondary explain-btn" id="hero-retrain" type="button">Retrain from scratch</button>
+    </div>
+  </section>
+
+  <!-- 03 — What you will learn -->
+  <section class="home-section judge-hide" id="what-you-learn">
+    <span class="eyebrow">03 — What you will learn</span>
+    <h2>Four ideas, each one you can touch.</h2>
+    <ol class="concept-list">
+      <li><span class="concept-num">01</span><div><strong>The neuron</strong><p>Inputs, weights, bias, activation, output — the single building block.</p></div></li>
+      <li><span class="concept-num">02</span><div><strong>The network</strong><p>Layers and forward propagation — how stacking neurons solves what one neuron can't.</p></div></li>
+      <li><span class="concept-num">03</span><div><strong>Learning</strong><p>Loss, gradients, backpropagation and gradient descent — traced step by step on real numbers.</p></div></li>
+      <li><span class="concept-num">04</span><div><strong>Generalization</strong><p>Classification, training, and unseen examples — a tiny classifier you train and test yourself.</p></div></li>
+    </ol>
+    <div class="reveal-section">
+      <div class="reveal-block">
+        <span class="eyebrow">Why it matters — it's already deciding things</span>
+        <p>AI already shapes what you see online, how photos get sorted, and which route your maps app picks. Most people use it every day without ever seeing how it actually works underneath.</p>
+      </div>
+      <div class="reveal-block">
+        <span class="eyebrow">It's a national priority here</span>
+        <p>The UAE's National AI Strategy 2031 aims to make artificial intelligence a core part of government, education, and industry across the country — this isn't a niche skill, it's becoming infrastructure.</p>
+      </div>
+      <div class="reveal-block">
+        <span class="eyebrow">Using it vs. building it</span>
+        <p>Anyone can type into a chatbot. Understanding how a neural network actually learns — weights, bias, backpropagation — is what turns you from a user of AI into someone who could build the next one.</p>
+      </div>
+      <div class="reveal-block">
+        <span class="eyebrow">This course tests it</span>
+        <p>Neural Quest isn't just a demo — it's designed as a real experiment for a real class of 25 students, built to generate real completion and satisfaction data once the pilot runs. Scroll down and try it yourself.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 — Interactive experiments -->
+  <section class="home-section judge-hide" id="experiments">
+    <span class="eyebrow">04 — Interactive experiments</span>
+    <h2>Change something. Watch what happens.</h2>
+    <div class="home-cards">
+      <div class="card home-card">
+        <span class="pill pill-cyan">Learn</span>
+        <h3>Interactive lessons that reveal how neural networks work.</h3>
+        <p>Four short lessons, each pairing one concept with one live simulation you can actually touch.</p>
+        <a class="btn btn-secondary" href="lessons/01-what-is-a-neuron.html">Start with Lesson 1 →</a>
+      </div>
+      <div class="card home-card">
+        <span class="pill pill-violet">Experiment</span>
+        <h3>Change weights, train networks, and observe what happens.</h3>
+        <p>Drag sliders, watch a network reorganize itself as it trains, and step through backpropagation one epoch at a time.</p>
+        <a class="btn btn-secondary" href="lessons/02-how-a-network-learns.html">Try Lesson 2 →</a>
+      </div>
+      <div class="card home-card">
+        <span class="pill pill-amber">Question</span>
+        <h3>Use the built-in tutor to explore concepts through guided explanations.</h3>
+        <p>Ask the course tutor a question — it answers from a teacher-reviewed knowledge base, and says so honestly when it doesn't know.</p>
+        <a class="btn btn-secondary" href="#robot-viewport">Meet the tutor →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 — What I built -->
+  <section class="home-section judge-hide" id="what-i-built">
+    <span class="eyebrow">05 — What I built</span>
+    <h2>Six engineering modules, all working live on this site.</h2>
+    <p class="lede-sm">Every module below is real and running right now — none of this is a mockup
+    or a slide. Click through to see the source and, where it applies, the validation evidence.</p>
+    <div class="home-cards" style="margin-top:14px;">
+      <div class="card home-card">
+        <span class="pill pill-cyan">01</span>
+        <h3>Neural-network engine</h3>
+        <p>A feedforward network written from first principles: forward propagation, sigmoid
+        activation, backpropagation, gradient descent — no ML library.</p>
+        <a class="btn btn-secondary" href="about.html#first-principles">Source &amp; pipeline →</a>
+      </div>
+      <div class="card home-card">
+        <span class="pill pill-violet">02</span>
+        <h3>Interactive simulations</h3>
+        <p>Four canvas-based simulations — a draggable neuron, a live-training XOR network, a
+        step-through backprop trainer, and a draw-and-classify capstone — all driven by the engine
+        above, not scripted animations.</p>
+        <a class="btn btn-secondary" href="#experiments">See them →</a>
+      </div>
+      <div class="card home-card">
+        <span class="pill pill-amber">03</span>
+        <h3>Four-lesson learning environment</h3>
+        <p>A self-paced course shell with progress tracking, badges, and comprehension checks
+        gating completion — no login, no backend, state kept in the browser.</p>
+        <a class="btn btn-secondary" href="#lessons">Open the course →</a>
+      </div>
+      <div class="card home-card">
+        <span class="pill pill-cyan">04</span>
+        <h3>Retrieval-based course tutor</h3>
+        <p>TF-IDF and cosine similarity over a teacher-reviewed knowledge base, taught in a
+        randomly assigned Socratic or direct-answer style, designed to decline rather than guess.</p>
+        <a class="btn btn-secondary" href="#tutor">Meet the tutor →</a>
+      </div>
+      <div class="card home-card">
+        <span class="pill pill-violet">05</span>
+        <h3>Research / assessment system</h3>
+        <p>Anonymous participant codes, a hashed tutor-condition split, parallel-form pre/post
+        quizzes, and a client-side aggregation and statistics tool the teacher runs after the pilot.</p>
+        <a class="btn btn-secondary" href="research.html">Research design →</a>
+      </div>
+      <div class="card home-card">
+        <span class="pill pill-amber">06</span>
+        <h3>Technical validation framework</h3>
+        <p>A gradient checker, a 30-question retrieval evaluation, a randomization-balance test, a
+        statistics fixture check, an accessibility audit, and an aggregation stress test.</p>
+        <a class="btn btn-secondary" href="validation.html">Full results →</a>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:22px;">
+      <h3 style="margin-top:0;">How to read the evidence on this site.</h3>
+      <p class="lede-sm">Three different kinds of claim get made below — this site keeps them
+      visually and verbally separate, on purpose.</p>
+      <div class="home-cards" style="margin-top:14px;">
+        <div class="card home-card">
+          <span class="pill pill-cyan">Engineered</span>
+          <h3>What was actually built.</h3>
+          <p>The six modules above — real, running code, not a mockup. See it for yourself in
+          any lesson or in the tutor.</p>
+        </div>
+        <div class="card home-card">
+          <span class="pill pill-violet">Validated</span>
+          <h3>What was tested technically.</h3>
+          <p>Gradient checks, retrieval evaluation, randomization balance, and more — engineering
+          checks with a measured result, not a claim about learning.</p>
+          <a class="btn btn-secondary" href="validation.html">See Validation →</a>
+        </div>
+        <div class="card home-card">
+          <span class="pill pill-amber">Investigated</span>
+          <h3>What the human study is designed to measure.</h3>
+          <p>Whether the course changes quiz performance, and whether tutor style matters —
+          pending the class pilot, not yet concluded.</p>
+          <a class="btn btn-secondary" href="research.html">See the research design →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 — The four lessons (the actual course dashboard) -->
+  <section class="home-section" id="lessons">
+    <span class="eyebrow judge-hide">06 — The four lessons</span>
+    <h2 class="judge-hide">Your course.</h2>
+
+    <div class="card judge-hide" id="participant-code-card" hidden>
+      <h3>Your participant code</h3>
+      <p class="lede-sm">No name or email needed — just this code. <strong>Write it down.</strong> If
+      you ever switch devices, open Settings and enter this same code so your tutor assignment and
+      progress stay linked to you as one participant, not a new one.</p>
+      <p class="participant-code-display" id="participant-code-display"></p>
+    </div>
+
+    <div class="card judge-hide" id="pretest-card" hidden>
+      <h3>Before you start: a quick 10-question check</h3>
+      <p class="lede-sm">No pressure — this just measures what you already know, so we can see how much the course actually helped. It won't affect your progress.</p>
+      <div id="pretest-container"></div>
+    </div>
+
+    <div class="card judge-hide" id="progress-card">
+      <div class="progress-label">
+        <span id="progress-label">0 / 4 modules complete</span>
+        <span id="progress-pct-label"></span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <div class="badge-row" id="badge-row"></div>
+    </div>
+
+    <div class="lesson-grid judge-hide" id="lesson-grid"></div>
+
+    <div class="card judge-hide" id="survey-cta" hidden>
+      <h3>You finished the course.</h3>
+      <p>Take two minutes to tell us how it went — your answers directly shape this project's research results.</p>
+      <a class="btn btn-primary" href="survey.html">Take the survey</a>
+    </div>
+  </section>
+
+  <!-- 07 — How the network learns -->
+  <section class="home-section judge-hide" id="how-it-learns">
+    <span class="eyebrow">07 — How the network learns</span>
+    <h2>Built from first principles.</h2>
+    <p class="lede-sm">No machine-learning or AI libraries anywhere in this project — the engine
+    behind every simulation is hand-written, and this is the whole loop it runs:</p>
+    <div class="pipeline-row" aria-hidden="true">
+      <span class="pill pill-cyan">Forward propagation</span>
+      <span class="pipeline-arrow">→</span>
+      <span class="pill pill-violet">Loss</span>
+      <span class="pipeline-arrow">→</span>
+      <span class="pill pill-violet">Backpropagation</span>
+      <span class="pipeline-arrow">→</span>
+      <span class="pill pill-amber">Gradient descent</span>
+    </div>
+    <p class="lede-sm" style="margin-top:12px;"><a href="lessons/03-backpropagation-intuition.html">Trace one real training step through all four stages in Lesson 3 →</a></p>
+    <div class="model-figure">
+      <div class="model-viewport" id="gradient-model"></div>
+      <p>Gradient descent as an object: the bowl is a loss surface over two weights, the rings
+      are contour lines of equal loss, and the amber trail is the path a network walks downhill
+      one update at a time — the white marker is where it currently is. Built in Blender for this
+      project as a visual metaphor; the real numbers are in Lesson 3.</p>
+    </div>
+    <div class="fp-cards">
+      <div class="card fp-card">
+        <button class="fp-toggle" type="button" aria-expanded="false" aria-controls="fp-detail-nn">Neural network engine</button>
+        <div class="fp-detail" id="fp-detail-nn" hidden>
+          <p>Forward propagation, backpropagation, and gradient descent — written from scratch in
+          <code>src/js/sim/nn-engine.js</code>, with no ML library involved. It powers every
+          simulation in the course. Its correctness is checked with a live gradient check, not
+          just assumed — see <a href="validation.html">Validation</a>.</p>
+        </div>
+      </div>
+      <div class="card fp-card">
+        <button class="fp-toggle" type="button" aria-expanded="false" aria-controls="fp-detail-tutor">AI tutor retrieval</button>
+        <div class="fp-detail" id="fp-detail-tutor" hidden>
+          <p>The course tutor uses TF-IDF and cosine similarity — <code>src/js/robot/retrieval.js</code>
+          — to match a question to a teacher-reviewed answer, with no external AI API call and no
+          generative model. Every possible answer is a specific, human-reviewed string. Measured
+          performance and a known limitation: see <a href="validation.html">Validation</a>.</p>
+        </div>
+      </div>
+      <div class="card fp-card">
+        <button class="fp-toggle" type="button" aria-expanded="false" aria-controls="fp-detail-stats">Statistics</button>
+        <div class="fp-detail" id="fp-detail-stats" hidden>
+          <p>The Socratic-vs-direct comparison uses a hand-written Mann-Whitney U test with exact
+          permutation p-values and a bootstrap confidence interval — <code>src/js/research/stats.js</code>
+          — verified against a hand-worked textbook reference case before being trusted on real
+          class data.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 — AI tutor -->
+  <section class="home-section judge-hide" id="tutor">
+    <span class="eyebrow">08 — AI tutor</span>
+    <div class="robot-section">
+      <div class="robot-viewport" id="robot-viewport"></div>
+      <div class="robot-panel">
+        <h2>Course AI Tutor</h2>
+        <p class="sim-readout" style="margin-top:-6px;">Retrieval-based — trained on this course's own knowledge base, not a general-purpose AI.</p>
+        <p>Press the button and ask it something — "what is a neuron?", "why should I learn AI?",
+        or "what is backpropagation?". It's a small scripted voice assistant, not a full AI itself —
+        built that way on purpose, the same honest-about-its-limits spirit as the rest of this course.</p>
+        <button class="talk-btn" id="robot-talk-btn" type="button">
+          <svg class="nq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7.5" y="2.5" width="5" height="9" rx="2.5"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0"/><path d="M10 15v2.5"/><path d="M7 17.5h6"/></svg> Press to talk
+        </button>
+        <p class="robot-status" id="robot-status"></p>
+        <p class="robot-answer" id="robot-answer"></p>
+        <p class="sim-readout" id="robot-confidence" aria-live="polite"></p>
+        <form class="robot-fallback-form" id="robot-fallback-form" hidden>
+          <input type="text" id="robot-fallback-input" placeholder="Type a question instead…">
+          <button class="btn btn-secondary" type="submit">Ask</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card tutor-trust-card" id="tutor-trust-card">
+      <button class="fp-toggle" type="button" aria-expanded="false" aria-controls="tutor-trust-detail">How does this tutor work?</button>
+      <div class="fp-detail" id="tutor-trust-detail" hidden>
+        <h3>Teacher-reviewed knowledge base</h3>
+        <p>The tutor answers only from a small, teacher-reviewable knowledge base — it cannot browse
+        the internet or call an external AI service; there is no network call anywhere in its answer
+        path. It is designed to restrict its responses to that reviewed material, and to return an
+        explicit uncertainty response when a question doesn't match anything verified closely
+        enough (checked against a confidence threshold of 0.10), rather than guess.</p>
+
+        <h3>"I don't know yet" is a feature, not a bug</h3>
+        <p>When it can't find a close enough match, it says so plainly: <em>"I don't have a verified
+        answer for that yet — I only answer from a fixed, checked list of questions, so I won't
+        guess."</em> That's intentional design — a tutor for a course about how AI works should be
+        honest about its own limits, not pretend to know something it doesn't.</p>
+
+        <h3>A known limitation, measured not hidden</h3>
+        <p>The tutor matches questions by shared vocabulary (TF-IDF and cosine similarity), not by
+        understanding intent. If your question reuses the same words as a topic it knows but asks
+        something different — for example, "is backpropagation conscious?" — it may still give a
+        real but off-target answer instead of declining. Testing found this happens specifically for
+        that kind of question, not for genuinely unrelated ones, which it correctly declines most of
+        the time. Full measured numbers: <a href="validation.html">Validation</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 — Research question -->
+  <section class="home-section judge-hide" id="research-question">
+    <span class="eyebrow">09 — Research question</span>
+    <div class="card">
+      <h2>What this study can honestly answer.</h2>
+      <p><strong>Primary:</strong> To what extent does a simulation-driven interactive course improve
+      high-school students' understanding of fundamental neural-network concepts?</p>
+      <p><strong>Secondary:</strong> Does Socratic AI tutoring (a guiding question first) produce
+      greater learning gains than direct-answer tutoring?</p>
+      <p class="lede-sm">H1: post-course concept-quiz scores rise relative to pre-course scores.
+      H2: the Socratic-tutor group shows a larger pre-to-post gain than the direct-answer group.
+      Full hypotheses and the reasoning behind the narrowed primary question:
+      <a href="research.html#research-questions">Research Findings</a>.</p>
+    </div>
+  </section>
+
+  <!-- 10 — Experimental design -->
+  <section class="home-section judge-hide" id="experimental-design">
+    <span class="eyebrow">10 — Experimental design</span>
+    <div class="card">
+      <h2>The experiment, in one picture.</h2>
+      <p class="lede-sm">Every student follows the same path; the one thing randomized along the way
+      is which tutor style they get — that's what H2 measures.</p>
+      <div class="pipeline-row" aria-hidden="true">
+        <span class="pill pill-violet">Question</span>
+        <span class="pipeline-arrow">→</span>
+        <span class="pill pill-cyan">Pre-test</span>
+        <span class="pipeline-arrow">→</span>
+        <span class="pill pill-cyan">4 Lessons</span>
+        <span class="pipeline-arrow">→</span>
+        <span class="pill pill-amber">Tutor Condition</span>
+        <span class="pipeline-arrow">→</span>
+        <span class="pill pill-cyan">Post-test</span>
+        <span class="pipeline-arrow">→</span>
+        <span class="pill pill-violet">Learning Gain</span>
+        <span class="pipeline-arrow">→</span>
+        <span class="pill pill-amber">Analysis</span>
+      </div>
+      <div class="pipeline-row pipeline-vs" aria-hidden="true">
+        <span class="pill pill-cyan">Socratic — guiding question first</span>
+        <span class="pipeline-vs-divider">vs.</span
+        ><span class="pill pill-violet">Direct-answer</span>
+      </div>
+      <p class="lede-sm" style="margin-top:14px;">25 students, one class, anonymous participant codes,
+      parallel-form pre/post quizzes, tutor style assigned by a stable hash of the code. This is an
+      experiment evaluated through a student pilot — <a href="eysc.html">exploratory, not a claim of
+      proof</a>.</p>
+      <div class="pipeline-row">
+        <a class="pill pill-cyan" href="research.html#research-questions">Hypothesis</a>
+        <span class="pipeline-arrow">→</span>
+        <a class="pill pill-violet" href="docs/methodology.md">Design</a>
+        <span class="pipeline-arrow">→</span>
+        <a class="pill pill-amber" href="about.html">Build</a>
+        <span class="pipeline-arrow">→</span>
+        <a class="pill pill-cyan" href="validation.html">Measure</a>
+        <span class="pipeline-arrow">→</span>
+        <a class="pill pill-violet" href="research.html">Report</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 — Validation -->
+  <section class="home-section judge-hide" id="validation">
+    <span class="eyebrow">11 — Validation</span>
+    <div class="card">
+      <h2>Checked, not asserted.</h2>
+      <p class="lede-sm">Six checks have actually been run and passed; three more need real devices or
+      real students and haven't happened yet.</p>
+      <ul class="check-list">
+        <li><span class="status-badge status-passed">PASSED</span> Gradient check — analytic vs. numerical gradients match to six decimal places, runnable live in Lesson 3.</li>
+        <li><span class="status-badge status-passed">PASSED</span> Retrieval evaluation — 30-question set: 100% genuine and paraphrase recall, 87.5% unrelated rejection, a documented 0% wrong-intent decline rate.</li>
+        <li><span class="status-badge status-passed">PASSED</span> Randomization balance — 10,000 synthetic codes split 50.17% / 49.83%.</li>
+        <li><span class="status-badge status-passed">PASSED</span> Statistics fixture — the hand-written Mann-Whitney U matches a textbook reference case exactly.</li>
+        <li><span class="status-badge status-passed">PASSED</span> Automated accessibility audit — axe-core, 0 violations after fixing 3 contrast failures, a missing main landmark, color-only links, and lesson heading order.</li>
+        <li><span class="status-badge status-passed">PASSED</span> Aggregation stress test — 15 deliberately malformed exports; found and fixed a silent null-crash bug.</li>
+        <li><span class="status-badge status-planned">PLANNED</span> Cross-browser/device smoke test, manual screen-reader pass, and a small student dry run — not yet run, and labeled that way.</li>
+      </ul>
+      <p class="lede-sm"><a href="validation.html">Full test / purpose / method / result table →</a></p>
+    </div>
+  </section>
+
+  <!-- 12 — Technical architecture -->
+  <section class="home-section judge-hide" id="architecture">
+    <span class="eyebrow">12 — Technical architecture</span>
+    <div class="card">
+      <h2>Click a step to see what it actually does.</h2>
+      <div id="architecture-diagram" style="margin-top:14px;"></div>
+      <div class="model-figure">
+        <div class="model-viewport" id="lab-model"></div>
+        <p>Everything above runs on the student's own device — there is no server. This abstract
+        "lab module" (Blender, built for the project) stands in for that: one processing unit, one
+        display, and the cables between them, and nothing leaving the machine.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 — Limitations -->
+  <section class="home-section judge-hide" id="limitations">
+    <span class="eyebrow">13 — Limitations</span>
+    <div class="card">
+      <h2>What this project cannot show.</h2>
+      <ul>
+        <li>One class of 25 students — not generalizable beyond this setting.</li>
+        <li>H1 has no untreated control group: it measures this course's own before/after effect, not a comparison against another teaching method.</li>
+        <li>The Socratic-vs-direct comparison is exploratory at 12–13 students per group, not confirmatory.</li>
+        <li>The tutor matches vocabulary, not intent — it declines most unrelated questions but can answer a wrong-intent question that shares words with a known topic.</li>
+        <li>The Lesson 4 classifier is a deliberately tiny two-class toy trained on ten examples — a teaching device, not a production system.</li>
+      </ul>
+      <p class="lede-sm"><a href="research.html">Full limitations and future work →</a></p>
+    </div>
+  </section>
+
+  <!-- 14 — Judge mode -->
+  <div class="card judge-overview" id="judge-overview">
+    <span class="eyebrow">14 — For judges</span>
+    <h2>Exhibition overview</h2>
+    <p class="lede-sm">A 2-minute read for judges, teachers, and exhibition visitors: what this
+    project is, what's already built and tested, and what's still pending the class pilot.</p>
+
+    <h3>Problem</h3>
+    <p>Students often learn about AI without directly observing how a neural network actually
+    learns — this course lets them experiment with the real thing instead of just reading about it.</p>
+
+    <h3>Solution</h3>
+    <p>Four short lessons, each pairing one concept with a hand-built, live simulation, plus a
+    retrieval-grounded AI tutor taught in one of two randomized styles (Socratic or direct-answer)
+    — so the project doubles as a real experiment on the author's own class of 25 students.</p>
+
+    <h3>Built and tested</h3>
+    <p>Neural network gradient check (matches to 6 decimal places, runnable live in Lesson 3),
+    a 30-question AI tutor retrieval evaluation, a 10,000-code randomization balance check, and a
+    Mann-Whitney statistical fixture check — see <a href="validation.html">Validation</a> for
+    the full detail and live demo links.</p>
+
+    <h3>Pending the class pilot</h3>
+    <p>Completion rate, satisfaction scores, and the H1/H2 statistical result — data collection is
+    in progress; no numbers are fabricated in the meantime.</p>
+
+    <h3>Limitations</h3>
+    <p>Single class, no untreated control group, and a documented retrieval-matching limitation
+    (declines most unrelated questions, but can answer a wrong-intent question that shares
+    vocabulary with a known topic) — full detail on <a href="research.html">Research Findings</a>.</p>
+
+    <p style="margin-top:16px;"><a class="btn btn-secondary" href="eysc.html">Open the full Judge Mode dashboard →</a></p>
+  </div>
+
+  <!-- 15 — Start learning -->
+  <section class="home-section" id="start">
+    <div class="card final-cta">
+      <span class="eyebrow">15 — Start learning</span>
+      <h2>Watch it learn. Then learn it yourself.</h2>
+      <div class="hero-ctas" style="justify-content:center;">
+        <a class="btn btn-primary" href="lessons/01-what-is-a-neuron.html">Start Lesson 1</a>
+        <a class="btn btn-secondary" href="research.html">Explore the Research</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Fixed to the viewport, not the document flow — deliberately placed outside
+     .container so it never inherits a `will-change`/transform containing block
+     from the scroll-reveal system further up the page. -->
+<div class="hero-neuron-panel" id="hero-neuron-panel" role="dialog" aria-label="Neuron inspector" hidden>
+  <button class="hero-neuron-panel-close" id="hero-neuron-panel-close" type="button" aria-label="Close neuron inspector">&times;</button>
+  <span class="hero-neuron-panel-title" id="hero-neuron-title">NEURON</span>
+  <dl class="hero-neuron-panel-grid" id="hero-neuron-grid"></dl>
+  <p class="hero-neuron-panel-note" id="hero-neuron-note">Live values from a small always-on
+  demonstration network in the background — not course lesson data or the class pilot.</p>
+</div>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="src/js/core/storage.js"></script>
+<script src="src/js/core/error-handling.js"></script>
+<script src="src/js/core/page-motion.js"></script>
+<script src="src/js/core/page-transition.js"></script>
+<script src="data/class-defaults.js"></script>
+<script src="src/js/core/settings.js"></script>
+<script src="src/js/content/lessons-meta.js"></script>
+<script src="src/js/core/engagement-signals.js"></script>
+<script src="src/js/core/progress.js"></script>
+<script src="src/js/core/sound.js"></script>
+<script src="src/js/core/participant.js"></script>
+<script src="src/js/core/icons.js"></script>
+<script src="src/js/core/scroll-reveal.js"></script>
+<script src="src/js/sim/canvas-utils.js"></script>
+<script src="src/js/sim/nn-engine.js"></script>
+<script src="src/js/core/hero-interactive.js"></script>
+<script src="src/js/sim/training-data.js"></script>
+<script src="src/js/sim/network-viz.js"></script>
+<script src="data/qa-knowledge.js"></script>
+<script src="data/tutor-quiz-questions.js"></script>
+<script src="data/synonyms.js"></script>
+<script src="src/js/robot/retrieval.js"></script>
+<script src="src/js/robot/tutor-modes.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="src/js/robot/particle-head.js"></script>
+<script src="src/js/robot/voice-qa.js"></script>
+<script src="src/js/core/webgl-support.js"></script>
+<script src="src/js/core/model-viewer.js"></script>
+<script src="src/js/core/network-background.js"></script>
+<script src="src/js/core/loading-screen.js"></script>
+<script src="src/js/content/architecture-diagram.js"></script>
+<script src="src/js/core/site-footer.js"></script>
+<script src="src/js/core/nav-active.js"></script>
+<script src="src/js/core/nav-shell.js"></script>
+<script src="src/js/core/judge-mode.js"></script>
+<script>
+  NQNavShell.init();
+  NQFooter.init('');
+  NQNav.markActive();
+  NQJudgeMode.init();
+  NQArchitectureDiagram.init('architecture-diagram');
+  NQModelViewer.mount('gradient-model', {
+    src: 'src/assets/3d/neural-network/gradient-descent.glb',
+    fallbackSrc: 'src/assets/3d/neural-network/gradient-descent-preview.jpg',
+    alt: 'A bowl-shaped loss surface with contour rings, an amber trail of descent steps, and a white marker for the current weights',
+    scale: 0.42,
+    cameraDistance: 3.4,
+  });
+  NQModelViewer.mount('lab-model', {
+    src: 'src/assets/3d/laboratory/lab-module.glb',
+    fallbackSrc: 'src/assets/3d/laboratory/lab-module-preview.jpg',
+    alt: 'An abstract lab module: a metallic slab with a processing unit, glowing slots, a tilted display panel, vents and cables',
+    scale: 1.0,
+    cameraDistance: 3.2,
+  });
+
+  if (NQParticipant.isFirstVisit()) {
+    document.getElementById('participant-code-card').hidden = false;
+    document.getElementById('participant-code-display').textContent = NQParticipant.getOrCreate();
+  } else {
+    NQParticipant.getOrCreate(); // no-op if one already exists; keeps the call symmetric
+  }
+
+  if (!NQStorage.get('tutorQuizPre', null)) {
+    document.getElementById('pretest-card').hidden = false;
+    NQProgress.renderCheck('pretest-container', NQ_TUTOR_QUIZ_FORM_A, null, (correctFirstTry, total) => {
+      NQStorage.set('tutorQuizPre', {
+        score: correctFirstTry,
+        total,
+        at: new Date().toISOString(),
+        tutorBucket: NQTutorModes.getBucket(),
+      });
+      document.getElementById('pretest-card').hidden = true;
+    });
+  }
+
+  NQProgress.renderDashboard({
+    progressBarId: 'progress-fill',
+    progressLabelId: 'progress-label',
+    lessonGridId: 'lesson-grid',
+    badgeRowId: 'badge-row',
+  });
+  if (NQProgress.allComplete()) {
+    document.getElementById('survey-cta').hidden = false;
+  }
+
+  NQScrollReveal.init('.reveal-block', 'p');
+
+  // Hero neuron inspector: clicking a neuron in the 3D hero network (real
+  // meshes, raycast in network-background.js) opens this panel with that
+  // neuron's actual live numbers from hero-interactive.js's own NQNetwork
+  // instance — never scripted or fabricated.
+  const heroPanel = document.getElementById('hero-neuron-panel');
+  const heroPanelTitle = document.getElementById('hero-neuron-title');
+  const heroPanelGrid = document.getElementById('hero-neuron-grid');
+  const heroPanelNote = document.getElementById('hero-neuron-note');
+  const heroPanelClose = document.getElementById('hero-neuron-panel-close');
+  const heroHint = document.getElementById('hero-neuron-hint');
+  const HERO_NOTE_DEFAULT = heroPanelNote ? heroPanelNote.textContent : '';
+  function fmtVec(arr) { return arr.map((v) => v.toFixed(2)).join(', '); }
+  function showHeroNeuronPanel(info) {
+    if (heroHint) heroHint.hidden = true;
+    heroPanelTitle.textContent = `NEURON — ${info.layerLabel} #${info.index}`;
+    let rows;
+    if (info.isInput) {
+      rows = [
+        ['Input', info.activation.toFixed(2)],
+        ['Activation', info.activation.toFixed(2)],
+        ['Output', info.activation.toFixed(2)],
+      ];
+      if (heroPanelNote) heroPanelNote.textContent = 'Input neurons have no weights or bias of their own — they pass this value straight into the next layer.';
+    } else {
+      rows = [
+        ['Input', fmtVec(info.input)],
+        ['Weights', fmtVec(info.weights)],
+        ['Bias', info.bias.toFixed(2)],
+        ['Activation', info.activation.toFixed(2)],
+        ['Output', info.activation.toFixed(2)],
+      ];
+      if (heroPanelNote) heroPanelNote.textContent = HERO_NOTE_DEFAULT;
+    }
+    heroPanelGrid.innerHTML = rows.map(([label, value]) =>
+      `<dt>${label}</dt><dd>${value}</dd>`).join('');
+    heroPanel.hidden = false;
+  }
+  function hideHeroNeuronPanel() { heroPanel.hidden = true; }
+  if (heroPanelClose) heroPanelClose.addEventListener('click', hideHeroNeuronPanel);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !heroPanel.hidden) hideHeroNeuronPanel(); });
+
+  NQNetworkBackground.init('body', {
+    heroModel: 'src/assets/3d/neural-network/hero-network.glb',
+    interactive: true,
+    onNeuronClick: showHeroNeuronPanel,
+  });
+  NQLoadingScreen.init({ heroModelReady: NQNetworkBackground.heroModelReady });
+
+  // Hero network + status panel: a real, tiny network training live from this
+  // project's own engine — the panel's Epoch/Loss/Accuracy are NQNetworkViz's
+  // own readouts, not separate numbers. Respects reduced motion the same way
+  // network-background.js does: one static (untrained) frame instead of animating.
+  const heroReducedMotion = (typeof NQSettings !== 'undefined' && NQSettings.get().reducedMotion)
+    || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const heroNetwork = new NQNetworkViz('hero-network-canvas', {
+    layerSizes: [2, 4, 1],
+    learningRate: 0.5,
+    elements: {
+      epochReadout: document.getElementById('hero-epoch'),
+      lossReadout: document.getElementById('hero-loss'),
+      accuracyReadout: document.getElementById('hero-acc'),
+    },
+  });
+  if (!heroReducedMotion) heroNetwork.start();
+
+  const heroState = document.getElementById('hero-status-state');
+  function updateHeroState() {
+    if (heroReducedMotion) { heroState.textContent = 'Static (reduced motion)'; return; }
+    if (heroNetwork.running) heroState.textContent = 'Training';
+    else if (heroNetwork.lastLoss !== null && heroNetwork.lastLoss < 0.01) heroState.textContent = 'Converged';
+    else heroState.textContent = 'Idle';
+  }
+  updateHeroState();
+  setInterval(updateHeroState, 500);
+  document.getElementById('hero-retrain').addEventListener('click', () => {
+    heroNetwork.reset();
+    if (!heroReducedMotion) heroNetwork.start();
+    updateHeroState();
+  });
+
+  document.querySelectorAll('.fp-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const detail = document.getElementById(btn.getAttribute('aria-controls'));
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      detail.hidden = expanded;
+    });
+  });
+
+  NQRobot.init('robot-viewport');
+  NQVoiceQA.init({
+    buttonId: 'robot-talk-btn',
+    statusId: 'robot-status',
+    answerId: 'robot-answer',
+    fallbackFormId: 'robot-fallback-form',
+    fallbackInputId: 'robot-fallback-input',
+    confidenceId: 'robot-confidence',
+  });
+</script>
+</body>
+</html>

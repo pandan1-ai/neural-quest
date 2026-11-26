@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safety &amp; Privacy — Neural Quest</title>
+<link rel="icon" type="image/svg+xml" href="src/assets/icons/favicon.svg">
+<link rel="alternate icon" href="src/assets/icons/favicon.ico">
+<link rel="apple-touch-icon" href="src/assets/icons/apple-touch-icon.png">
+<meta name="description" content="What Neural Quest is and isn't, what data it collects, and what this means if you're a research participant.">
+<link rel="stylesheet" href="src/css/theme.css">
+<link rel="stylesheet" href="src/css/course.css">
+</head>
+<body>
+<div id="site-nav-mount"></div>
+<div class="container" role="main">
+  <div class="hero">
+    <span class="pill pill-cyan">Safety &amp; Privacy</span>
+    <h1>Safety &amp; Privacy.</h1>
+    <p class="lede">What this project is and isn't, what data it collects, and — since this
+    doubles as a research study — what that means if you're a participant.</p>
+  </div>
+
+  <div class="card">
+    <h2>Responsible use</h2>
+    <p>Neural Quest is a student science-fair project (an EYSC 2026 submission), not a certified
+    educational product or a commercial service. It's built and maintained by one high-school
+    student, tested carefully, but not professionally audited or legally certified.</p>
+    <p>The built-in AI tutor is a small, retrieval-grounded assistant — it only answers from a
+    fixed, checked list of questions, so it won't guess. It is not a general-purpose chatbot, it
+    cannot browse the internet, and it does not call any external AI service. It can occasionally
+    give an unhelpful or off-target answer — this is measured, not hidden; see
+    <a href="validation.html">Validation</a> for the actual rate. It is designed to decline a
+    question it isn't confident about rather than make something up, but that design goal is
+    checked with real test cases, not just claimed to be true.</p>
+    <p>This project is not a substitute for professional instruction or advice of any kind.</p>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; privacy</h2>
+    <p>The course collects no student names, emails, or other identifying information — each
+    student generates their own random, anonymous participant code on first use, and the
+    satisfaction survey never asks for a name. All data (progress, quiz scores, survey answers) is
+    stored only in the student's own browser (<code>localStorage</code>); nothing is transmitted
+    to a server, because the project has no backend at all — no server exists to be breached, the
+    way there would be for a site with a database. Results reach the teacher only when a student
+    chooses to export their own file and hand it over — there is no automatic collection.</p>
+    <p>The only external network requests the app makes anywhere are two standard public-CDN
+    library loads (a 3D graphics library and a web font — see <a href="about.html">About</a> for
+    the full list), the same kind of request almost every website makes; neither receives any
+    student data.</p>
+    <p>This design minimizes what could go wrong with the data — it does not claim to be
+    unbreakable or "100% secure," since no software honestly can.</p>
+  </div>
+
+  <div class="card">
+    <h2>Research participant notice</h2>
+    <p>Neural Quest is also a research study: participation in the course itself is part of
+    normal class activity, while participation in the optional satisfaction survey is voluntary.
+    Each student is identified only by their anonymous participant code — never by name — in any
+    aggregated or reported result.</p>
+    <p>Consent and approval for this research is obtained by the class teacher and school,
+    following their own approved procedures — this page explains what the project collects and
+    why; it does not itself constitute or replace that approval. Please follow your school's or
+    teacher's approved research and consent procedures before participating.</p>
+    <p class="lede-sm" style="color:var(--text-dim);">Internal note: human-participant research
+    must not begin until all required school/EYSC/supervisor approvals and consent procedures
+    have been completed. See <a href="docs/methodology.md">docs/methodology.md</a> for the full
+    study design.</p>
+  </div>
+
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="src/js/core/storage.js"></script>
+<script src="src/js/core/error-handling.js"></script>
+<script src="src/js/core/page-motion.js"></script>
+<script src="src/js/core/page-transition.js"></script>
+<script src="data/class-defaults.js"></script>
+<script src="src/js/core/settings.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="src/js/core/webgl-support.js"></script>
+<script src="src/js/core/network-background.js"></script>
+<script src="src/js/core/site-footer.js"></script>
+<script src="src/js/core/nav-active.js"></script>
+<script src="src/js/core/icons.js"></script>
+<script src="src/js/core/nav-shell.js"></script>
+<script>
+  NQNetworkBackground.init('body');
+  NQNavShell.init();
+  NQFooter.init('Safety & Privacy — responsible use, data handling, and the research participant notice.');
+  NQNav.markActive();
+</script>
+</body>
+</html>

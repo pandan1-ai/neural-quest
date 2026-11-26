@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Neural Quest</title>
+<link rel="icon" type="image/svg+xml" href="src/assets/icons/favicon.svg">
+<link rel="alternate icon" href="src/assets/icons/favicon.ico">
+<link rel="apple-touch-icon" href="src/assets/icons/apple-touch-icon.png">
+<meta name="description" content="Who built Neural Quest, why it exists, how it's built, and the third-party assets and licenses it uses.">
+<link rel="stylesheet" href="src/css/theme.css">
+<link rel="stylesheet" href="src/css/course.css">
+</head>
+<body>
+<div id="site-nav-mount"></div>
+<div class="container" role="main">
+  <div class="hero">
+    <span class="pill pill-cyan">About</span>
+    <h1>About Neural Quest.</h1>
+    <p class="lede">Neural Quest: Engineering and Experimental Evaluation of an Interactive AI
+    Learning Environment for High-School Students — Emirates Young Scientist Competition
+    2026, Technology category, Senior Level (Grades 9–12).</p>
+    <p class="lede-sm" style="color:var(--text-dim);">Student: Hamdan Alkindi · School: Applied
+    Technology School (ATS) · Solo submission.</p>
+  </div>
+
+  <div class="card">
+    <h2>The project</h2>
+    <p>Neural Quest is a browser-based course that teaches high-school students how neural
+    networks work through hands-on simulations — dragging weight sliders on a single neuron,
+    watching a whole network reorganize itself live as it trains on a toy problem, and drawing
+    shapes for a tiny self-trained classifier to recognize. It's paired with a retrieval-based
+    AI course tutor: a retrieval-grounded assistant designed to restrict its responses to a
+    teacher-reviewed knowledge base and return an uncertainty response rather than guess when no
+    sufficiently similar verified entry is found, taught in one of two randomly assigned styles —
+    Socratic or direct-answer — so the project can measure which teaching style actually produces
+    better learning gains, not just which one students say they liked. The project doubles as a
+    genuine scientific experiment on the author's own class of 25 students: real completion,
+    satisfaction, descriptive accessibility-usage, and tutor-style-comparison data become its
+    results.</p>
+  </div>
+
+  <div class="card">
+    <h2>Why this exists</h2>
+    <p>Understanding how AI systems actually work — not just using AI tools — is a stated goal of
+    the UAE National AI Strategy 2031. Neural Quest gives high-school students a genuine,
+    hands-on mental model of neural networks, at an age where that understanding can shape
+    future study and career choices in a country actively building an AI-driven economy.
+    Separately, the tutor's accessibility features (read-aloud, a dyslexia-friendly font, large
+    text) put real technology behind the UAE National Policy for Empowering People of
+    Determination's Education-pillar commitment to "appropriate supportive technologies"
+    (Ministerial Resolution No. 647, 2020).</p>
+  </div>
+
+  <div class="card" id="architecture">
+    <h2>Technical architecture</h2>
+    <p class="lede-sm">Click a step to see what it actually does, and which file implements it.</p>
+    <div id="architecture-diagram" style="margin-top:14px;"></div>
+  </div>
+
+  <div class="card">
+    <h2 id="first-principles">How it's built</h2>
+    <p>A dependency-free, client-side web application — plain HTML/CSS/JavaScript, no backend, no
+    build step. Two hand-written engines power the project, built specifically for it rather than
+    borrowed from any library: a feedforward neural network engine (forward propagation and
+    backpropagation via gradient descent) that powers every simulation, and a TF-IDF/cosine-similarity
+    retrieval matcher that lets the AI tutor find the right verified answer to a
+    differently-worded question while still being able to say "I don't know" instead of guessing.
+    Standard browser/graphics utilities — a 3D graphics library and a web font — are used only for
+    presentation and interface functionality, not for any learning or language capability. See
+    <a href="validation.html">Validation</a> for how the engineering claims above are checked, not
+    just asserted.</p>
+
+    <h3 style="font-size:0.95rem; margin-top:24px;">Neural network engine</h3>
+    <div class="pipeline-row" aria-hidden="true">
+      <span class="pill pill-cyan">Forward propagation</span>
+      <span class="pipeline-arrow">&rarr;</span>
+      <span class="pill pill-violet">Loss</span>
+      <span class="pipeline-arrow">&rarr;</span>
+      <span class="pill pill-violet">Backpropagation</span>
+      <span class="pipeline-arrow">&rarr;</span>
+      <span class="pill pill-amber">Gradient descent</span>
+    </div>
+    <p class="lede-sm" style="margin-top:8px;">Source: <code>src/js/sim/nn-engine.js</code>. See it
+    stepped through stage by stage in <a href="lessons/03-backpropagation-intuition.html">Lesson
+    3</a>.</p>
+
+    <div class="model-figure">
+      <div class="model-viewport" id="neuron-model"></div>
+      <p>The unit every one of those stages runs on, as a physical object: a neuron modelled in
+      Blender for this project — soma, a glowing nucleus (the activation), a halo, and dendrites
+      carrying weighted inputs in. Source: <code>src/assets/3d/neural-network/neuron.blend</code>;
+      exported as glTF for the browser.</p>
+    </div>
+
+    <h3 style="font-size:0.95rem; margin-top:24px;">AI tutor (retrieval, not a language model)</h3>
+    <div class="pipeline-row" aria-hidden="true">
+      <span class="pill pill-cyan">Knowledge base</span>
+      <span class="pipeline-arrow">&rarr;</span>
+      <span class="pill pill-violet">TF-IDF</span>
+      <span class="pipeline-arrow">&rarr;</span>
+      <span class="pill pill-violet">Cosine similarity</span>
+      <span class="pipeline-arrow">&rarr;</span>
+      <span class="pill pill-amber">Confidence threshold</span>
+      <span class="pipeline-arrow">&rarr;</span>
+      <span class="pill pill-cyan">Answer / uncertainty</span>
+    </div>
+    <p class="lede-sm" style="margin-top:8px;">Source: <code>src/js/robot/retrieval.js</code>. Never
+    calls an external AI service — every answer comes from the teacher-reviewed knowledge base in
+    <code>data/qa-knowledge.js</code>, or an honest "I don't know" below the confidence threshold.</p>
+  </div>
+
+  <div class="card">
+    <h2>Credits &amp; licenses</h2>
+    <p class="lede-sm">Every external asset this project loads, and nothing else — the app makes
+    no other outbound network requests.</p>
+    <div style="overflow-x:auto; margin-top:10px;">
+    <table style="width:100%; min-width:480px; border-collapse:collapse;">
+      <thead>
+        <tr style="text-align:left; border-bottom:1px solid var(--border);">
+          <th style="padding:8px 10px 8px 0; font-size:0.85rem; color:var(--text-dim);">Asset</th>
+          <th style="padding:8px 10px; font-size:0.85rem; color:var(--text-dim);">Used for</th>
+          <th style="padding:8px 0 8px 10px; font-size:0.85rem; color:var(--text-dim);">License</th>
+        </tr>
+      </thead>
+      <tbody style="font-size:0.92rem; color:var(--text-muted);">
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:10px 10px 10px 0;">Three.js r128 (cdnjs)</td>
+          <td style="padding:10px;">3D rendering for the homepage assistant and decorative network background</td>
+          <td style="padding:10px 0 10px 10px;">MIT</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:10px 10px 10px 0;">Space Grotesk, Inter, JetBrains Mono, Lexend (Google Fonts)</td>
+          <td style="padding:10px;">Display, body, monospace, and dyslexia-friendly typefaces</td>
+          <td style="padding:10px 0 10px 10px;">SIL Open Font License 1.1</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 10px 10px 0;">RobotExpressive.glb</td>
+          <td style="padding:10px;">Homepage 3D course-assistant model, recolored</td>
+          <td style="padding:10px 0 10px 10px;">CC0 1.0 (public domain) — model by Tomás Laulhé, modifications by Don McCurdy; attribution not required, credited as a courtesy</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="src/js/core/storage.js"></script>
+<script src="src/js/core/error-handling.js"></script>
+<script src="src/js/core/page-motion.js"></script>
+<script src="src/js/core/page-transition.js"></script>
+<script src="data/class-defaults.js"></script>
+<script src="src/js/core/settings.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="src/js/core/webgl-support.js"></script>
+<script src="src/js/core/model-viewer.js"></script>
+<script src="src/js/core/network-background.js"></script>
+<script src="src/js/core/site-footer.js"></script>
+<script src="src/js/core/nav-active.js"></script>
+<script src="src/js/core/icons.js"></script>
+<script src="src/js/core/nav-shell.js"></script>
+<script src="src/js/core/judge-mode.js"></script>
+<script src="src/js/content/architecture-diagram.js"></script>
+<script>
+  NQNetworkBackground.init('body');
+  NQNavShell.init();
+  NQFooter.init('About Neural Quest — student, project, and third-party credits.');
+  NQNav.markActive();
+  NQJudgeMode.init();
+  NQArchitectureDiagram.init('architecture-diagram');
+  NQModelViewer.mount('neuron-model', {
+    src: 'src/assets/3d/neural-network/neuron.glb',
+    fallbackSrc: 'src/assets/3d/neural-network/neuron-preview.jpg',
+    alt: 'A stylised 3D neuron: translucent cell body with a glowing nucleus, a halo ring, and five dendrites',
+    scale: 1.1,
+  });
+</script>
+</body>
+</html>

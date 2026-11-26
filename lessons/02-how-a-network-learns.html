@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2: How a Network Learns — Neural Quest</title>
+<link rel="icon" type="image/svg+xml" href="../src/assets/icons/favicon.svg">
+<link rel="alternate icon" href="../src/assets/icons/favicon.ico">
+<link rel="apple-touch-icon" href="../src/assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../src/css/theme.css">
+<link rel="stylesheet" href="../src/css/course.css">
+<link rel="stylesheet" href="../src/css/robot.css">
+</head>
+<body>
+<div class="container" role="main">
+
+  <div id="lesson-nav-mount"></div>
+
+  <div class="lesson-header">
+    <div id="lesson-header-back-mount"></div>
+    <h1>How a Network Learns</h1>
+    <span class="eyebrow">Concept</span>
+    <p id="lesson-intro-text">
+      A single neuron can only draw a straight line between "yes" and "no." Stack neurons into
+      layers, though, and the network can learn much stranger patterns — like <strong>XOR</strong>
+      (output 1 only when the two inputs disagree), which no single neuron can ever solve alone.
+      Hit <strong>Train</strong> and watch the whole network's connections light up and rearrange
+      themselves as it learns, epoch by epoch.
+    </p>
+    <div id="lesson-audio-controls-mount"></div>
+  </div>
+
+  <div class="sim-container">
+    <span class="eyebrow">Experiment</span>
+    <canvas id="network-canvas" width="640" height="320"></canvas>
+    <div class="sim-controls">
+      <button class="btn btn-primary" id="play-btn" type="button">Train</button>
+      <button class="btn btn-secondary" id="reset-btn" type="button">Reset</button>
+      <span class="sim-readout" id="epoch-readout">Epoch 0</span>
+      <span class="sim-readout" id="loss-readout">Loss: —</span>
+      <span class="sim-readout" id="accuracy-readout">Accuracy: —</span>
+      <span class="sim-readout" id="lr-readout">Learning rate: 0.5</span>
+    </div>
+
+    <div class="sim-boundary-row">
+      <canvas id="boundary-canvas" width="200" height="200" role="img" aria-label="Heatmap of the network's current classification across the input plane, with the four XOR training points marked"></canvas>
+      <p class="sim-boundary-caption">The network's real classification of <em>every</em> point in the input plane — not just the four XOR corners it trains on. Cyan dots are the "1" examples, violet dots are the "0" examples. Watch this reshape as training runs.</p>
+    </div>
+
+    <div class="explain-toggle-row">
+      <button class="btn btn-secondary explain-btn" id="network-explain-btn" type="button" aria-expanded="false">Explain this</button>
+      <p class="explain-text" id="network-explain-text" hidden>The diagram above draws this network's real weight matrices — cyan/violet line color is the sign of each weight, thickness is its magnitude, and circle brightness is each neuron's actual activation for whichever input it last saw. The heatmap below is that same network's output swept across the full input plane, not a separate model — when Accuracy climbs, you're watching that surface actually fold itself around the four XOR points.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="eyebrow">Observe &amp; Explain</span>
+    <h2 class="card-title">What am I looking at?</h2>
+    <p id="lesson-explainer-text"><span style="color:var(--cyan)">Cyan lines</span> are positive weights, <span style="color:var(--violet)">violet lines</span> are negative weights — thicker and more solid means a stronger connection. Bright circles are neurons currently "firing" strongly. As training runs, watch specific connections grow bold as the network discovers which ones matter for solving XOR.</p>
+    <p class="sim-readout" style="margin-top:10px;">Try it: hit Reset, then Train, and watch the loss readout. What changed between epoch 0 and the point where loss drops below 0.1 — and why do you think the network needs a hidden layer to get there, when Lesson 1's single neuron couldn't?</p>
+  </div>
+
+  <div class="check-block card">
+    <span class="eyebrow">Quick Check</span>
+    <h2 class="card-title">Quick check</h2>
+    <div id="check-container"></div>
+  </div>
+
+  <div class="card" id="next-card" hidden>
+    <p>Nice work — Lesson 2 complete.</p>
+    <p class="sim-readout">Next up: see how the error signal flows backward to fix the right weights.</p>
+    <a class="btn btn-primary" href="03-backpropagation-intuition.html" data-nq-transition="signal">Next: Backpropagation Intuition &rarr;</a>
+  </div>
+
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="../src/js/core/storage.js"></script>
+<script src="../src/js/core/error-handling.js"></script>
+<script src="../src/js/core/page-motion.js"></script>
+<script src="../src/js/core/page-transition.js"></script>
+<script src="../data/class-defaults.js"></script>
+<script src="../src/js/core/settings.js"></script>
+<script src="../src/js/content/lessons-meta.js"></script>
+<script src="../src/js/core/engagement-signals.js"></script>
+<script src="../src/js/core/progress.js"></script>
+<script src="../src/js/core/sound.js"></script>
+<script src="../src/js/sim/canvas-utils.js"></script>
+<script src="../src/js/sim/nn-engine.js"></script>
+<script src="../src/js/sim/training-data.js"></script>
+<script src="../src/js/sim/network-viz.js"></script>
+<script src="../src/js/core/icons.js"></script>
+<script src="../src/js/core/read-aloud.js"></script>
+<script src="../src/js/core/site-footer.js"></script>
+<script src="../src/js/core/nav-active.js"></script>
+<script src="../src/js/core/lesson-shell.js"></script>
+<script src="../src/js/core/explain-toggle.js"></script>
+<script src="../src/js/core/participant.js"></script>
+<script src="../data/qa-knowledge.js"></script>
+<script src="../data/synonyms.js"></script>
+<script src="../src/js/robot/retrieval.js"></script>
+<script src="../src/js/robot/tutor-modes.js"></script>
+<script src="../src/js/robot/voice-qa.js"></script>
+<script src="../src/js/robot/tutor-dock.js"></script>
+<script>
+  NQTutorDock.init();
+  NQLessonShell.init({ pillClass: 'pill-cyan', pillLabel: 'Lesson 2 of 4' });
+  NQExplain.attach('network-explain-btn', 'network-explain-text');
+  NQFooter.init('Lesson 2 of 4.', '../');
+  NQNav.markActive();
+  NQProgress.recordStart('learning');
+
+  NQReadAloud.init({
+    buttonId: 'read-aloud-btn',
+    statusId: 'read-aloud-status',
+    textIds: ['lesson-intro-text', 'network-explain-text', 'lesson-explainer-text'],
+  });
+
+  const viz = new NQNetworkViz('network-canvas', {
+    layerSizes: [2, 4, 1],
+    dataset: NQ_XOR_DATA,
+    learningRate: 0.5,
+    elements: {
+      playBtn: document.getElementById('play-btn'),
+      resetBtn: document.getElementById('reset-btn'),
+      epochReadout: document.getElementById('epoch-readout'),
+      lossReadout: document.getElementById('loss-readout'),
+      accuracyReadout: document.getElementById('accuracy-readout'),
+      lrReadout: document.getElementById('lr-readout'),
+      boundaryCanvas: document.getElementById('boundary-canvas'),
+    },
+  });
+
+  NQProgress.renderCheck('check-container', [
+    {
+      text: 'Why can\'t a single neuron solve XOR?',
+      options: ['A single neuron can only separate data with one straight line', 'XOR has too many inputs', 'Sigmoid doesn\'t work on XOR', 'It needs a bias'],
+      correctIndex: 0,
+    },
+    {
+      text: 'As the network trains, what does a thick, solid cyan line mean?',
+      options: ['A weak, unused connection', 'A strong positive weight', 'A strong negative weight', 'An error'],
+      correctIndex: 1,
+    },
+  ], () => {
+    NQProgress.markComplete('learning');
+    document.getElementById('next-card').hidden = false;
+  });
+</script>
+</body>
+</html>

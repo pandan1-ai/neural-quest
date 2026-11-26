@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EYSC 2026 Submission — Neural Quest</title>
+<link rel="icon" type="image/svg+xml" href="src/assets/icons/favicon.svg">
+<link rel="alternate icon" href="src/assets/icons/favicon.ico">
+<link rel="apple-touch-icon" href="src/assets/icons/apple-touch-icon.png">
+<meta name="description" content="A judge-friendly, two-minute summary of the Neural Quest EYSC 2026 submission — what it is, what's built and tested, and what's still pending the class pilot.">
+<link rel="stylesheet" href="src/css/theme.css">
+<link rel="stylesheet" href="src/css/course.css">
+</head>
+<body>
+<div id="site-nav-mount"></div>
+<div class="container" role="main">
+  <div class="hero">
+    <span class="pill pill-violet">EYSC 2026 · Technology Category</span>
+    <h1>EYSC 2026 Submission.</h1>
+    <p class="lede-sm" style="color:var(--text-dim);">Full formal title: <em>Neural Quest —
+    Engineering and Experimental Evaluation of an Interactive AI Learning Environment for
+    High-School Students.</em> Senior Level (Grades 9–12) · Hamdan Alkindi · Applied Technology
+    School.</p>
+    <p class="lede">This page is a summary for reviewers. The full experimental record — methods,
+    variables, and results as they come in — lives on <a href="research.html">Research
+    Findings</a>; the submitted document is <a href="docs/proposal-draft.md">docs/proposal-draft.md</a>.</p>
+    <p><a class="btn btn-primary" href="#live-demo">Run live demo &rarr;</a></p>
+  </div>
+
+  <div class="card judge-status-strip" aria-label="Project status">
+    <div class="judge-status-item">
+      <span class="status-badge status-passed">Built</span>
+      <p>Both engines (neural network + retrieval tutor) and every lesson simulation are
+      implemented from first principles and running live on this site.</p>
+    </div>
+    <div class="judge-status-item">
+      <span class="status-badge status-passed">Validated</span>
+      <p>Six of nine engineering checks have actually been run and passed — gradient check,
+      retrieval evaluation, randomization balance, statistics fixture, accessibility audit,
+      aggregation stress test. Full detail on <a href="validation.html">Validation</a>.</p>
+    </div>
+    <div class="judge-status-item">
+      <span class="status-badge status-planned">Pilot in progress</span>
+      <p>The 25-student class pilot has not yet run. No completion rate, satisfaction score, or
+      H1/H2 result is reported anywhere on this site — every such field says so explicitly rather
+      than showing a placeholder chart.</p>
+    </div>
+    <div class="judge-status-item">
+      <span class="status-badge status-passed">Fabricated results: none</span>
+      <p>Technical validation (above) is reported separately from the human learning study.
+      Educational conclusions — whether the course works, whether tutor style matters — will only
+      be drawn after real participant data are collected and analyzed.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>60-second summary</h2>
+    <p>Neural Quest is a browser-based course that teaches high-school students how neural
+    networks work through hands-on simulations — dragging weight sliders on a single neuron,
+    watching a whole network reorganize itself live as it trains, and drawing shapes for a tiny
+    self-trained classifier to recognize. It's paired with a retrieval-based AI course tutor: a
+    retrieval-grounded assistant designed to restrict its responses to a teacher-reviewed
+    knowledge base and return an uncertainty response rather than guess, taught in one of two
+    randomly assigned styles — Socratic or direct-answer — so the project can measure which
+    teaching style actually produces better learning gains, not just which one students say they
+    liked. It doubles as a genuine scientific experiment on the author's own class of 25 students:
+    real completion, satisfaction, descriptive accessibility-usage, and tutor-style-comparison
+    data become its results. The neural-network and retrieval components were implemented from
+    first principles, without external machine-learning or AI libraries.</p>
+  </div>
+
+  <div class="card">
+    <h2>Research question &amp; hypotheses</h2>
+    <p><strong>Primary:</strong> To what extent does a simulation-driven interactive course
+    improve high-school students' understanding of fundamental neural-network concepts?</p>
+    <p><strong>Secondary:</strong> Does Socratic AI tutoring (a guiding question first) produce
+    greater learning gains than direct-answer tutoring?</p>
+    <p><strong>H1:</strong> Students will demonstrate an increase in their mean post-course
+    concept-quiz score relative to their mean pre-course score.<br>
+    <strong>H2:</strong> Students assigned the Socratic tutor style will show a larger pre-to-post
+    quiz-score gain than students assigned the direct-answer style.</p>
+  </div>
+
+  <div class="card">
+    <h2>Engineering &amp; technology</h2>
+    <p>Two systems were built from first principles for this project, with no external
+    machine-learning or AI library: a feedforward neural-network engine (forward propagation, loss,
+    backpropagation, gradient descent) and a TF-IDF/cosine-similarity retrieval tutor. Full pipeline
+    diagrams and source files: <a href="about.html#first-principles">About — Built From First
+    Principles</a>.</p>
+    <p class="lede-sm">Plain HTML/CSS/JS, no build step, no framework. Three.js (via CDN) drives
+    only decorative 3D — the background particles and the homepage tutor avatar — never the
+    learning math itself, which runs entirely in <code>src/js/sim/nn-engine.js</code> and
+    <code>src/js/robot/retrieval.js</code>.</p>
+    <div class="model-figure">
+      <div class="model-viewport" id="hero-model"></div>
+      <p>The custom neural-network model built in Blender for the homepage — 13 neurons in three
+      layers (violet input → white hidden → cyan output), 42 connections, ~5,300 triangles, exported
+      as glTF. The <code>.blend</code> sources ship with the project; see <code>CREDITS.md</code>.</p>
+    </div>
+  </div>
+
+  <div class="card" id="live-demo">
+    <h2>Live demo</h2>
+    <p class="lede-sm">The fastest way to see the real engine working, not just read about it:</p>
+    <p>
+      <a class="btn btn-secondary" href="lessons/01-what-is-a-neuron.html">Lesson 1 — a live neuron →</a>
+      &nbsp;
+      <a class="btn btn-secondary" href="lessons/03-backpropagation-intuition.html">Lesson 3 — step-by-step backprop →</a>
+      &nbsp;
+      <a class="btn btn-secondary" href="index.html#robot-viewport">The tutor →</a>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Test the system</h2>
+    <p class="lede-sm">Five short, hands-on checks against the real running engine — not staged
+    screenshots. Each one takes under a minute.</p>
+    <div class="home-cards" style="margin-top:14px;">
+      <div class="card home-card">
+        <span class="pill pill-cyan">Challenge 01</span>
+        <h3>Make the neuron fire.</h3>
+        <p>Drag the weight and bias sliders on Lesson 1's single neuron until its output crosses
+        0.5 — watch the real sigmoid activation respond as you move them.</p>
+        <a class="btn btn-secondary" href="lessons/01-what-is-a-neuron.html">Open Lesson 1 →</a>
+      </div>
+      <div class="card home-card">
+        <span class="pill pill-violet">Challenge 02</span>
+        <h3>Reduce the loss.</h3>
+        <p>Start or reset training on Lesson 2's XOR network and watch the loss readout actually
+        fall, epoch by epoch, as the real gradient-descent loop runs.</p>
+        <a class="btn btn-secondary" href="lessons/02-how-a-network-learns.html">Open Lesson 2 →</a>
+      </div>
+      <div class="card home-card">
+        <span class="pill pill-amber">Challenge 03</span>
+        <h3>Follow a gradient.</h3>
+        <p>On Lesson 3, click "Verify the math" — it runs a live numerical gradient check against
+        the network currently training in your browser, right there on screen.</p>
+        <a class="btn btn-secondary" href="lessons/03-backpropagation-intuition.html">Open Lesson 3 →</a>
+      </div>
+      <div class="card home-card">
+        <span class="pill pill-cyan">Challenge 04</span>
+        <h3>Test the tutor.</h3>
+        <p>Ask it something genuine ("what is a neuron?"), then ask a wrong-intent question that
+        shares vocabulary with a real topic ("is backpropagation conscious?") — you should be able
+        to see the documented retrieval limitation from Section 18/Validation happen live.</p>
+        <a class="btn btn-secondary" href="index.html#robot-viewport">Open the tutor →</a>
+      </div>
+      <div class="card home-card">
+        <span class="pill pill-violet">Challenge 05</span>
+        <h3>Test generalization.</h3>
+        <p>On Lesson 4, train the classifier on the provided examples, then draw an X or O it has
+        never seen — slightly off-center or a different size — and see whether it still classifies
+        correctly.</p>
+        <a class="btn btn-secondary" href="lessons/04-train-your-own-classifier.html">Open Lesson 4 →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Built and tested vs. pending pilot</h2>
+    <p class="lede-sm">This is the section most worth reading carefully — it's the honest line
+    between what's already verified and what still needs the real class run.</p>
+    <div style="display:grid; gap:20px; grid-template-columns:1fr; margin-top:14px;">
+      <div>
+        <h3 style="color:var(--success); font-size:1rem;">Built and tested</h3>
+        <ul>
+          <li>Neural network gradient check — analytic vs. numerical gradients match to six
+          decimal places, runnable live in Lesson 3.</li>
+          <li>AI tutor retrieval evaluation — 100% genuine/paraphrase recall, 87.5% unrelated
+          rejection, a documented 0% wrong-intent decline rate (30-question set).</li>
+          <li>Random-assignment balance check — 10,000 synthetic codes split close to 50/50.</li>
+          <li>Mann-Whitney statistical fixture check — matches a hand-worked textbook reference.</li>
+        </ul>
+        <p class="lede-sm"><a href="validation.html">Full detail on Validation →</a></p>
+      </div>
+      <div>
+        <h3 style="color:var(--amber); font-size:1rem;">Pending pilot</h3>
+        <div class="placeholder-note">Data collection in progress — completion rate, satisfaction
+        scores, and the H1/H2 statistical result will be added once the author's class of 25
+        students completes the course. No numbers are fabricated here.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Data &amp; analysis</h2>
+    <p class="lede-sm">Full results, once the pilot runs, live on <a href="research.html">Research
+    Findings</a> — pre/post scores, the Socratic-vs-direct Mann-Whitney comparison, usage evidence,
+    and student feedback. That page currently shows the same "pending pilot" state described above,
+    not placeholder charts.</p>
+  </div>
+
+  <div class="card">
+    <h2>Links</h2>
+    <p><a href="validation.html">Validation</a> · <a href="research.html">Research Findings</a> ·
+    <a href="docs/methodology.md">Methodology</a> · <a href="docs/proposal-draft.md">Proposal
+    draft</a> · <a href="docs/retrieval-evaluation.md">Retrieval evaluation</a> ·
+    <a href="docs/demo-script.md">Demo script</a></p>
+  </div>
+
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="src/js/core/storage.js"></script>
+<script src="src/js/core/error-handling.js"></script>
+<script src="src/js/core/page-motion.js"></script>
+<script src="src/js/core/page-transition.js"></script>
+<script src="data/class-defaults.js"></script>
+<script src="src/js/core/settings.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="src/js/core/webgl-support.js"></script>
+<script src="src/js/core/model-viewer.js"></script>
+<script src="src/js/core/network-background.js"></script>
+<script src="src/js/core/site-footer.js"></script>
+<script src="src/js/core/nav-active.js"></script>
+<script src="src/js/core/icons.js"></script>
+<script src="src/js/core/nav-shell.js"></script>
+<script src="src/js/core/judge-mode.js"></script>
+<script>
+  NQNetworkBackground.init('body');
+  NQNavShell.init();
+  NQFooter.init('EYSC 2026 Submission — judge-facing summary of the Neural Quest project.');
+  NQNav.markActive();
+  NQJudgeMode.init();
+  NQModelViewer.mount('hero-model', {
+    src: 'src/assets/3d/neural-network/hero-network.glb',
+    fallbackSrc: 'src/assets/3d/neural-network/hero-network-fallback.jpg',
+    alt: 'The Blender-built hero neural network: three layers of glowing neurons joined by connections',
+    scale: 0.29,
+    cameraDistance: 3.2,
+  });
+</script>
+</body>
+</html>

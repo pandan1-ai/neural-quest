@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Findings — Neural Quest</title>
+<link rel="icon" type="image/svg+xml" href="src/assets/icons/favicon.svg">
+<link rel="alternate icon" href="src/assets/icons/favicon.ico">
+<link rel="apple-touch-icon" href="src/assets/icons/apple-touch-icon.png">
+<meta name="description" content="The scientific methodology and results behind Neural Quest, submitted to the Emirates Young Scientist Competition 2026 (NSTI Festival), Technology category.">
+<link rel="stylesheet" href="src/css/theme.css">
+<link rel="stylesheet" href="src/css/course.css">
+</head>
+<body>
+<div id="site-nav-mount"></div>
+<div class="container" role="main">
+  <div class="hero">
+    <span class="pill pill-violet">EYSC 2026 · Technology Category</span>
+    <h1>Research Findings</h1>
+    <p class="lede-sm" style="margin-top:-8px; margin-bottom:10px; color:var(--text-dim);">Full formal title: <em>Neural Quest — Engineering and Experimental Evaluation of an Interactive AI Learning Environment for High-School Students.</em></p>
+    <p class="lede">Neural Quest is two things at once: an educational product (an interactive AI/neural-network
+    course) and a scientific experiment embedded inside it (a randomized comparison of two AI-tutoring
+    styles). This page reports both honestly, including what the design can and cannot prove.</p>
+  </div>
+
+  <div class="card">
+    <h2>The experiment, in one picture</h2>
+    <p class="lede-sm">Every student follows the same path; the one thing that's randomized along the
+    way is which tutor style they get — that's what Hypothesis 2 measures. Full detail on each step is
+    below.</p>
+    <div class="pipeline-row" aria-hidden="true" style="margin-top:14px;">
+      <span class="pill pill-violet">Question</span>
+      <span class="pipeline-arrow">&rarr;</span>
+      <span class="pill pill-cyan">Pre-test</span>
+      <span class="pipeline-arrow">&rarr;</span>
+      <span class="pill pill-cyan">4 Lessons</span>
+      <span class="pipeline-arrow">&rarr;</span>
+      <span class="pill pill-amber">Tutor Condition</span>
+      <span class="pipeline-arrow">&rarr;</span>
+      <span class="pill pill-cyan">Post-test</span>
+      <span class="pipeline-arrow">&rarr;</span>
+      <span class="pill pill-violet">Learning Gain</span>
+      <span class="pipeline-arrow">&rarr;</span>
+      <span class="pill pill-amber">Analysis</span>
+    </div>
+  </div>
+
+  <div class="card" id="research-questions">
+    <h2>Research questions</h2>
+    <p><strong>Primary:</strong> To what extent does a simulation-driven interactive course improve
+    high-school students' understanding of fundamental neural-network concepts?</p>
+    <p><strong>Secondary:</strong> Does Socratic AI tutoring (a guiding question first) produce greater
+    learning gains than direct-answer tutoring?</p>
+    <p class="lede-sm" style="color:var(--text-dim);">Earlier drafts of the primary question asked whether
+    this course beats "lecture-based instruction" — but no lecture-taught control group exists, so that
+    comparison can't actually be supported by this design. The question above is the one this study can
+    honestly answer: a pre/post measurement of this course's own effect, not a claim of superiority over
+    an untested alternative.</p>
+
+    <h2>Hypotheses</h2>
+    <p><strong>H1 (primary):</strong> Students will demonstrate an increase in their mean post-course
+    concept-quiz score relative to their mean pre-course score.</p>
+    <p><strong>H2 (secondary):</strong> Students assigned the Socratic tutor style will show a larger
+    pre-to-post quiz-score gain than students assigned the direct-answer style.</p>
+  </div>
+
+  <div class="card">
+    <h2>Participants</h2>
+    <p>25 students in the author's own high-school class (Senior Level, Grades 9–12), Applied Technology
+    School, UAE. Participation in the course was part of normal class activity; participation in the
+    optional satisfaction survey was voluntary. Each student is identified only by a short, anonymous
+    participant code they generate themselves on first use (see Experimental Design) — no name or email
+    is collected anywhere in this project.</p>
+  </div>
+
+  <div class="card">
+    <h2>Experimental design</h2>
+    <p><strong>For H1:</strong> a single-group pre-test/post-test design — every student takes a
+    10-question concept quiz (Form A) before Lesson 1, and a parallel 10-question quiz covering the same
+    concepts at matched difficulty but different wording (Form B) after Lesson 4, so a score change
+    reflects understanding rather than memorizing the exact question text. There is no untreated
+    comparison group, so H1 measures this course's own before/after effect, not a comparison against
+    another teaching method.</p>
+    <div class="pipeline-row" aria-hidden="true">
+      <span class="pill pill-cyan">Pre-test</span>
+      <span class="pipeline-arrow">&rarr;</span>
+      <span class="pill pill-violet">4 lessons</span>
+      <span class="pipeline-arrow">&rarr;</span>
+      <span class="pill pill-cyan">Post-test</span>
+      <span class="pipeline-arrow">&rarr;</span>
+      <span class="pill pill-amber">Learning gain</span>
+    </div>
+    <p><strong>For H2:</strong> a randomized, between-subjects comparison — each student is assigned to
+    exactly one of two tutor styles (Socratic or direct-answer) for the entire course, deterministically
+    derived from their anonymous participant code (a hash, not a coin-flip each time, so it's stable and
+    reproducible without a server). Because the code — not the device — is what determines the group, a
+    student who switches devices mid-course keeps the same assignment, fixing a gap in an earlier version
+    of this study where assignment was tied to the device instead.</p>
+    <div class="pipeline-row pipeline-vs" aria-hidden="true">
+      <span class="pill pill-cyan">Socratic — guiding question first</span>
+      <span class="pipeline-vs-divider">vs.</span
+      ><span class="pill pill-violet">Direct-answer</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Variables</h2>
+    <p><strong>Independent variable (H2):</strong> tutor teaching style — Socratic vs. direct-answer.</p>
+    <p><strong>Dependent variables:</strong> concept-quiz score (pre and post, 0–4), per-student gain
+    (post minus pre), course completion (per lesson and overall), satisfaction (ten 1–5 Likert items),
+    and usage evidence — per-lesson time-to-complete, lessons started but not finished, and number of
+    tutor questions asked.</p>
+    <p><strong>Controlled/held constant:</strong> lesson content and simulations are identical for every
+    student regardless of tutor group; only the tutor's response style differs.</p>
+  </div>
+
+  <div class="card">
+    <h2>Results</h2>
+    <div id="results-placeholder"></div>
+    <div id="results-chart" style="margin-top:14px;"></div>
+    <p id="results-summary" class="sim-readout" style="margin-top:10px;"></p>
+    <div class="model-figure">
+      <div class="model-viewport" id="data-model"></div>
+      <p><strong>Planned analysis structure, not data.</strong> The three bars stand for pre-test,
+      post-test and learning gain; the disc stack for the per-student exports the teacher
+      aggregates; the gauge for the descriptive usage and satisfaction measures. Real values
+      replace the placeholder above only once the class pilot has run — nothing here is a result.</p>
+    </div>
+  </div>
+
+  <div class="card" id="tutor-experiment-card" hidden>
+    <h2>Statistical analysis: Socratic vs. direct-answer</h2>
+    <p>The core Methodology result. Each student took the 10-question pre/post quiz (parallel forms —
+    see Experimental Design) before and after the course; scores are compared by assigned group, both as
+    group averages and as full per-student gain
+    distributions, using a Mann-Whitney U test as an <strong>exploratory</strong> comparison (U statistic,
+    exact p-value, and rank-biserial effect size), since 12–13 students per group is too small for the
+    result to be treated as confirmatory — interpreted cautiously either way.</p>
+    <div id="tutor-experiment-stats"></div>
+    <p id="tutor-experiment-gains" class="sim-readout" style="margin-top:8px;"></p>
+    <p id="tutor-experiment-medians" class="sim-readout" style="margin-top:4px;"></p>
+    <p id="tutor-experiment-mannwhitney" class="sim-readout" style="margin-top:4px;"></p>
+    <p id="tutor-experiment-ci" class="sim-readout" style="margin-top:4px;"></p>
+  </div>
+
+  <div class="card" id="usage-evidence-card" hidden>
+    <h2>Usage evidence</h2>
+    <p>Whether students actually engaged with the system, and where they dropped off — this is what lets
+    the Results above be explained, not just reported.</p>
+    <div id="usage-evidence-stats"></div>
+  </div>
+
+  <div class="card" id="accessibility-impact-card" hidden>
+    <h2>Accessibility feature usage (descriptive)</h2>
+    <p>Accessibility-feature usage (read-aloud, dyslexia-friendly font, or large text) and
+    student-reported experience are summarized descriptively below, comparing students who
+    reported using a feature against those who didn't. This is not a statistical impact
+    analysis — with 25 students, the subgroup that uses these features is expected to be small,
+    and any difference shown here is not treated as an independently-powered conclusion.</p>
+    <div id="accessibility-impact-stats"></div>
+  </div>
+
+  <div class="card" id="voice-impact-card" hidden>
+    <h2>AI voice assistant: reported experience</h2>
+    <p>The course's homepage includes a retrieval-grounded AI tutor (see the homepage). It is designed to
+    restrict its responses to a teacher-reviewed knowledge base and return an uncertainty response when no
+    sufficiently similar verified entry is found, rather than a general-purpose conversational AI — see
+    the Testing section of <a href="docs/methodology.md">docs/methodology.md</a> for how that's checked.
+    Two survey questions asked students to self-report their experience with it:</p>
+    <div id="voice-impact-stats"></div>
+  </div>
+
+  <div class="card" id="feedback-card" hidden>
+    <h2>Student feedback (open-ended)</h2>
+    <div id="feedback-highlights-display"></div>
+  </div>
+
+  <div class="card">
+    <h2>Limitations</h2>
+    <ul>
+      <li>Single class of 25 students — not statistically generalizable beyond this setting.</li>
+      <li>H1 has no untreated control group; it measures this course's own pre/post effect, which is why
+      the primary research question was narrowed to that claim rather than a comparison against
+      lecture-based teaching (see Research Questions above).</li>
+      <li>The capstone classifier (Lesson 4) is a deliberately small, two-class toy model trained on
+      ten hand-authored examples — a pedagogical device, not a production system.</li>
+      <li>Self-reported satisfaction is subject to social-desirability bias, since students knew the
+      course was built by their own classmate.</li>
+      <li>The accessibility-feature subgroup comparison is descriptive, not a separately-powered
+      study — only some students are expected to use or need these features.</li>
+      <li>The Mann-Whitney U comparison (U, exact p-value, and rank-biserial effect size) is an
+      exploratory test at 12–13 students per group, not a confirmatory one — it is reported and
+      interpreted cautiously, not treated as proof either way (see src/js/research/stats.js).</li>
+      <li>This project cannot establish that Neural Quest is better than traditional teaching,
+      that Socratic tutoring works for high-school students in general, or that its
+      accessibility features improve outcomes for students with disabilities — only that this
+      specific class showed a measured change under this specific design.</li>
+      <li>The tutor's retrieval matching is a hand-rolled TF-IDF/cosine-similarity matcher, not a
+      semantic embedding model — it is designed to decline an unrelated question rather than guess, but
+      it can also miss a genuine paraphrase that shares little vocabulary with the curated entries.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Conclusion</h2>
+    <div id="conclusion-placeholder">
+      <p class="placeholder-note">To be written once the class completes the course and real pre/post,
+      completion, and satisfaction data exist — a conclusion drafted before the data would risk fitting
+      the story to a result that hasn't happened yet. This section will directly answer H1 and H2 using
+      the Results and Statistical Analysis above, including if a result runs counter to the hypothesis:
+      a well-measured null or reversed finding is still a genuine scientific result.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Future work</h2>
+    <ul>
+      <li>Recruit a second class or cooperating teacher to run one tutor style as an independent group,
+      turning H2's within-class split into a true independent-groups comparison and removing same-room
+      contamination risk.</li>
+      <li>Extend the Arabic bilingual glossary from the 4 core tutor entries to the full knowledge base
+      and topic library.</li>
+      <li>Add word-highlighting to read-aloud for a stronger accessibility story.</li>
+      <li>If the retrieval matcher's paraphrase coverage turns out to be too narrow in real use, expand
+      the synonym dictionary against real logged student questions rather than guessed cases.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Documentation</h2>
+    <p>Full research design: <a href="docs/methodology.md">docs/methodology.md</a> ·
+    EYSC proposal draft: <a href="docs/proposal-draft.md">docs/proposal-draft.md</a> ·
+    Retrieval evaluation: <a href="docs/retrieval-evaluation.md">docs/retrieval-evaluation.md</a> ·
+    Live demo script: <a href="docs/demo-script.md">docs/demo-script.md</a></p>
+  </div>
+
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="src/js/core/storage.js"></script>
+<script src="src/js/core/error-handling.js"></script>
+<script src="src/js/core/page-motion.js"></script>
+<script src="src/js/core/page-transition.js"></script>
+<script src="src/js/core/settings.js"></script>
+<script src="data/survey-questions.js"></script>
+<script src="src/js/content/lessons-meta.js"></script>
+<script src="src/js/research/charts.js"></script>
+<script src="src/js/research/stats.js"></script>
+<script src="src/js/research/results-data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="src/js/core/webgl-support.js"></script>
+<script src="src/js/core/model-viewer.js"></script>
+<script src="src/js/core/network-background.js"></script>
+<script src="src/js/core/site-footer.js"></script>
+<script src="src/js/core/nav-active.js"></script>
+<script src="src/js/core/icons.js"></script>
+<script src="src/js/core/nav-shell.js"></script>
+<script src="src/js/core/judge-mode.js"></script>
+<script>
+  NQNetworkBackground.init('body');
+  NQNavShell.init();
+  NQFooter.init('Emirates Young Scientist Competition 2026 submission.');
+  NQNav.markActive();
+  NQJudgeMode.init();
+  NQModelViewer.mount('data-model', {
+    src: 'src/assets/3d/research/data-objects.glb',
+    fallbackSrc: 'src/assets/3d/research/data-objects-preview.jpg',
+    alt: 'Illustrative research objects: a stack of glowing data discs, three bars of different heights, and a gauge ring with a needle',
+    scale: 0.8,
+    cameraDistance: 3.4,
+  });
+
+  if (!NQ_RESULTS.hasRealData) {
+    document.getElementById('results-placeholder').innerHTML =
+      '<div class="placeholder-note">Data collection in progress — this section will show the real completion rate and satisfaction scores from the author\'s class of 25 students once they complete the course. No numbers are fabricated here.</div>';
+  } else {
+    const likertQuestions = NQ_SURVEY_QUESTIONS.filter((q) => q.type === 'likert');
+    const textQuestions = NQ_SURVEY_QUESTIONS.filter((q) => q.type === 'text');
+
+    const items = [
+      { label: 'Completion rate', value: NQ_RESULTS.completionRate, max: 100, display: `${NQ_RESULTS.completedCount}/${NQ_RESULTS.totalStudents}` },
+    ];
+    likertQuestions.forEach((q) => {
+      const avg = NQ_RESULTS.perQuestionAverages[q.id];
+      items.push({ label: q.text, value: avg || 0, max: 5, display: avg === null ? '—' : avg.toFixed(2) });
+    });
+    NQCharts.renderBarChart('results-chart', items);
+    document.getElementById('results-summary').textContent =
+      `Collected ${new Date(NQ_RESULTS.collectedAt).toLocaleDateString()} · ${NQ_RESULTS.totalStudents} students`;
+
+    if (NQ_RESULTS.tutorExperiment) {
+      const te = NQ_RESULTS.tutorExperiment;
+      const hasData = te.socratic.count || te.direct.count;
+      if (hasData) {
+        document.getElementById('tutor-experiment-card').hidden = false;
+        const fmtPct = (v) => (v === null ? '—' : Math.round(v * 100) + '%');
+        const fmtGain = (v) => (v === null ? '—' : (v >= 0 ? '+' : '') + Math.round(v * 100) + 'pp');
+        document.getElementById('tutor-experiment-stats').innerHTML = `
+          <div class="chart-bar-row"><div class="chart-bar-label">Socratic (n=${te.socratic.count})</div>
+            <div style="color:var(--text-muted); font-size:0.85rem;">pre ${fmtPct(te.socratic.avgPreScore)} → post ${fmtPct(te.socratic.avgPostScore)} (gain ${fmtGain(te.socratic.avgGain)})</div></div>
+          <div class="chart-bar-row"><div class="chart-bar-label">Direct (n=${te.direct.count})</div>
+            <div style="color:var(--text-muted); font-size:0.85rem;">pre ${fmtPct(te.direct.avgPreScore)} → post ${fmtPct(te.direct.avgPostScore)} (gain ${fmtGain(te.direct.avgGain)})</div></div>
+        `;
+        document.getElementById('tutor-experiment-gains').textContent =
+          `Per-student gains — Socratic: [${(te.socratic.gains || []).map((g) => fmtGain(g)).join(', ') || '—'}] · `
+          + `Direct: [${(te.direct.gains || []).map((g) => fmtGain(g)).join(', ') || '—'}]`;
+        const mw = te.mannWhitney;
+        document.getElementById('tutor-experiment-medians').textContent = mw
+          ? `Median gain — Socratic: ${fmtGain(mw.medianA)} · Direct: ${fmtGain(mw.medianB)} · difference: ${fmtGain(mw.medianA - mw.medianB)}`
+          : '';
+        document.getElementById('tutor-experiment-mannwhitney').textContent = mw
+          ? `Mann-Whitney U = ${mw.u} (n1=${mw.n1}, n2=${mw.n2}), p = ${mw.pValue.toFixed(4)} (${mw.pValueMethod}), rank-biserial r = ${mw.rankBiserial.toFixed(2)} — exploratory at this sample size; interpreted cautiously, not as a confirmatory result.`
+          : 'Not enough students with both pre and post scores in each group yet to run the rank test.';
+        const ci = te.medianDiffCI;
+        document.getElementById('tutor-experiment-ci').textContent = ci && ci.observedDiff !== null
+          ? `95% bootstrap CI on median gain difference (Socratic − Direct): [${fmtGain(ci.ciLow)}, ${fmtGain(ci.ciHigh)}] (${ci.iterations.toLocaleString()} resamples). A non-significant p-value doesn't mean "no difference" — it can mean this sample was too small to detect one; a significant result only shows what this class's data demonstrated, not that Socratic tutoring works for high-schoolers in general.`
+          : '';
+      }
+    }
+
+    if (NQ_RESULTS.usageEvidence && NQ_RESULTS.usageEvidence.lessonSummaries && NQ_RESULTS.usageEvidence.lessonSummaries.length) {
+      document.getElementById('usage-evidence-card').hidden = false;
+      const ue = NQ_RESULTS.usageEvidence;
+      document.getElementById('usage-evidence-stats').innerHTML = ue.lessonSummaries.map((l) => `
+        <div class="chart-bar-row"><div class="chart-bar-label">${l.title}</div>
+          <div style="color:var(--text-muted); font-size:0.85rem;">started ${l.started} · completed ${l.completed} · abandoned ${l.abandoned}${l.avgSeconds !== null ? ` · avg time ${Math.round(l.avgSeconds / 60 * 10) / 10} min` : ''}</div></div>
+      `).join('') + `<p class="sim-readout" style="margin-top:8px;">Tutor questions asked: ${ue.totalTutorQuestions} total`
+        + (ue.avgTutorQuestionsPerStudent !== null ? ` (avg ${ue.avgTutorQuestionsPerStudent} per student)` : '') + '</p>';
+    }
+
+    if (NQ_RESULTS.accessibilitySubgroup) {
+      const acc = NQ_RESULTS.accessibilitySubgroup;
+      if (acc.usedCount || acc.notUsedCount) {
+        document.getElementById('accessibility-impact-card').hidden = false;
+        document.getElementById('accessibility-impact-stats').innerHTML = `
+          <div class="chart-bar-row"><div class="chart-bar-label">Used a feature (n=${acc.usedCount})</div>
+            <div style="color:var(--text-muted); font-size:0.85rem;">completion ${acc.usedCompletionRate === null ? '—' : acc.usedCompletionRate + '%'} · enjoyment ${acc.usedAvgEnjoyed === null ? '—' : acc.usedAvgEnjoyed}/5</div></div>
+          <div class="chart-bar-row"><div class="chart-bar-label">Didn't use one (n=${acc.notUsedCount})</div>
+            <div style="color:var(--text-muted); font-size:0.85rem;">completion ${acc.notUsedCompletionRate === null ? '—' : acc.notUsedCompletionRate + '%'} · enjoyment ${acc.notUsedAvgEnjoyed === null ? '—' : acc.notUsedAvgEnjoyed}/5</div></div>
+        `;
+      }
+    }
+
+    const voiceIds = ['voice_helped', 'voice_personal_teacher'];
+    const voiceQuestions = likertQuestions.filter((q) => voiceIds.includes(q.id));
+    if (voiceQuestions.length) {
+      document.getElementById('voice-impact-card').hidden = false;
+      NQCharts.renderBarChart('voice-impact-stats', voiceQuestions.map((q) => {
+        const avg = NQ_RESULTS.perQuestionAverages[q.id];
+        return { label: q.text, value: avg || 0, max: 5, display: avg === null ? '—' : avg.toFixed(2) };
+      }));
+    }
+
+    if (NQ_RESULTS.feedbackHighlights && textQuestions.length) {
+      document.getElementById('feedback-card').hidden = false;
+      const el = document.getElementById('feedback-highlights-display');
+      textQuestions.forEach((q) => {
+        const quotes = NQ_RESULTS.feedbackHighlights[q.id] || [];
+        const block = document.createElement('div');
+        block.style.marginBottom = '16px';
+        block.innerHTML = `<p style="font-weight:600; margin-bottom:8px;">${q.text}</p>` +
+          (quotes.length
+            ? '<ul style="margin:0; padding-left:20px;">' + quotes.map((v) => `<li style="margin-bottom:6px; color:var(--text-muted);">"${String(v == null ? '' : v).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}"</li>`).join('') + '</ul>'
+            : '<p class="sim-readout">No responses.</p>');
+        el.appendChild(block);
+      });
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3: Backpropagation Intuition — Neural Quest</title>
+<link rel="icon" type="image/svg+xml" href="../src/assets/icons/favicon.svg">
+<link rel="alternate icon" href="../src/assets/icons/favicon.ico">
+<link rel="apple-touch-icon" href="../src/assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../src/css/theme.css">
+<link rel="stylesheet" href="../src/css/course.css">
+<link rel="stylesheet" href="../src/css/robot.css">
+</head>
+<body>
+<div class="container" role="main">
+
+  <div id="lesson-nav-mount"></div>
+
+  <div class="lesson-header">
+    <div id="lesson-header-back-mount"></div>
+    <h1>Backpropagation Intuition</h1>
+    <span class="eyebrow">Concept</span>
+    <p id="lesson-intro-text">
+      When the network is wrong, it needs to know <em>which</em> weights to nudge, and by how much.
+      Backpropagation sends the error signal backward through the network, layer by layer, so each
+      weight gets blamed in proportion to how much it actually contributed to the mistake. Click
+      <strong>Step 1 Epoch</strong> below — each click trains for exactly one epoch and highlights,
+      in amber, the connections that changed the most.
+    </p>
+    <div id="lesson-audio-controls-mount"></div>
+  </div>
+
+  <div class="sim-container">
+    <span class="eyebrow">Experiment</span>
+    <canvas id="network-canvas" width="640" height="320"></canvas>
+    <div class="sim-controls">
+      <button class="btn btn-primary" id="step-btn" type="button">Step 1 Epoch</button>
+      <button class="btn btn-secondary" id="reset-btn" type="button">Reset</button>
+      <span class="sim-readout" id="epoch-readout">Epoch 0</span>
+      <span class="sim-readout" id="loss-readout">Loss: —</span>
+      <span class="sim-readout" id="accuracy-readout">Accuracy: —</span>
+      <span class="sim-readout" id="lr-readout">Learning rate: 0.5</span>
+    </div>
+
+    <div class="sim-boundary-row">
+      <canvas id="boundary-canvas" width="200" height="200" role="img" aria-label="Heatmap of the network's current classification across the input plane, with the four XOR training points marked"></canvas>
+      <p class="sim-boundary-caption">The network's real classification of <em>every</em> point in the input plane. Cyan dots are the "1" examples, violet dots are the "0" examples. Step through training and watch this surface fold itself around XOR's diagonal pattern.</p>
+    </div>
+
+    <div class="explain-toggle-row">
+      <button class="btn btn-secondary explain-btn" id="network-explain-btn" type="button" aria-expanded="false">Explain this</button>
+      <p class="explain-text" id="network-explain-text" hidden>Each "Step 1 Epoch" click runs one real forward pass and one real backward pass over all four XOR examples, then applies the actual weight update — the amber lines are literally the connections with the largest <code>|before − after|</code> change from that update, not a scripted highlight. The heatmap below is the same trained network's output swept across the input plane.</p>
+    </div>
+  </div>
+
+  <div class="card" id="backprop-stages-card">
+    <span class="eyebrow">Trace it</span>
+    <h2 class="card-title">Backprop, step by step</h2>
+    <p class="lede-sm">One real "Step 1 Epoch" click, broken into the six textbook stages — forward pass, prediction, loss, gradient, weight update, new prediction — using this network's own numbers, not a scripted animation.</p>
+    <p class="sim-readout stage-label" style="margin-top:12px; font-weight:600;"></p>
+    <p class="stage-text" style="margin-top:6px;"></p>
+    <div class="sim-controls" style="margin-top:12px;">
+      <button class="btn btn-secondary stage-prev" type="button">&larr; Step Back</button>
+      <button class="btn btn-secondary stage-play" type="button">Play</button>
+      <button class="btn btn-secondary stage-next" type="button">Step Forward &rarr;</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="eyebrow">Observe &amp; Explain</span>
+    <h2 class="card-title">What am I looking at?</h2>
+    <p id="lesson-explainer-text">The <span style="color:var(--amber)">amber-highlighted, glowing lines</span> are the connections whose weight changed the most in the epoch you just stepped through. Early on, big changes tend to happen near the output; as training goes on, watch changes ripple further back into earlier layers — that ripple <em>is</em> backpropagation.</p>
+    <p class="sim-readout" style="margin-top:10px;">Try it: click "Step 1 Epoch" five times in a row. What changed about which connections light up amber as you go — do the same ones keep glowing, or does the highlight move? Why might that shift happen as the network gets closer to solving XOR?</p>
+  </div>
+
+  <div class="card">
+    <span class="eyebrow">Validate</span>
+    <h2 class="card-title">Verify the math</h2>
+    <p class="lede-sm">Backpropagation is only trustworthy if the gradient it computes actually
+    matches the true slope of the error. Click below to compare this network's live
+    backpropagation gradient against a numerically-estimated one (finite differences) for a few
+    weights, right now, on the current network.</p>
+    <button class="btn btn-secondary" id="gradient-check-btn" type="button">Run gradient check</button>
+    <div id="gradient-check-results" style="margin-top:12px;"></div>
+  </div>
+
+  <div class="check-block card">
+    <span class="eyebrow">Quick Check</span>
+    <h2 class="card-title">Quick check</h2>
+    <div id="check-container"></div>
+  </div>
+
+  <div class="card" id="next-card" hidden>
+    <p>Nice work — Lesson 3 complete.</p>
+    <p class="sim-readout">Next up: draw shapes, train a tiny network live, and watch it classify your own drawing.</p>
+    <a class="btn btn-primary" href="04-train-your-own-classifier.html" data-nq-transition="signal">Next: Train Your Own Classifier &rarr;</a>
+  </div>
+
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="../src/js/core/storage.js"></script>
+<script src="../src/js/core/error-handling.js"></script>
+<script src="../src/js/core/page-motion.js"></script>
+<script src="../src/js/core/page-transition.js"></script>
+<script src="../data/class-defaults.js"></script>
+<script src="../src/js/core/settings.js"></script>
+<script src="../src/js/content/lessons-meta.js"></script>
+<script src="../src/js/core/engagement-signals.js"></script>
+<script src="../src/js/core/progress.js"></script>
+<script src="../src/js/core/sound.js"></script>
+<script src="../src/js/sim/canvas-utils.js"></script>
+<script src="../src/js/sim/nn-engine.js"></script>
+<script src="../src/js/sim/training-data.js"></script>
+<script src="../src/js/sim/network-viz.js"></script>
+<script src="../src/js/sim/backprop-stages.js"></script>
+<script src="../src/js/core/icons.js"></script>
+<script src="../src/js/core/read-aloud.js"></script>
+<script src="../src/js/core/site-footer.js"></script>
+<script src="../src/js/core/nav-active.js"></script>
+<script src="../src/js/core/lesson-shell.js"></script>
+<script src="../src/js/core/explain-toggle.js"></script>
+<script src="../src/js/core/participant.js"></script>
+<script src="../data/qa-knowledge.js"></script>
+<script src="../data/synonyms.js"></script>
+<script src="../src/js/robot/retrieval.js"></script>
+<script src="../src/js/robot/tutor-modes.js"></script>
+<script src="../src/js/robot/voice-qa.js"></script>
+<script src="../src/js/robot/tutor-dock.js"></script>
+<script>
+  NQTutorDock.init();
+  NQLessonShell.init({ pillClass: 'pill-amber', pillLabel: 'Lesson 3 of 4' });
+  NQExplain.attach('network-explain-btn', 'network-explain-text');
+  NQFooter.init('Lesson 3 of 4.', '../');
+  NQNav.markActive();
+  NQProgress.recordStart('backprop');
+
+  NQReadAloud.init({
+    buttonId: 'read-aloud-btn',
+    statusId: 'read-aloud-status',
+    textIds: ['lesson-intro-text', 'network-explain-text', 'lesson-explainer-text'],
+  });
+
+  const viz = new NQNetworkViz('network-canvas', {
+    layerSizes: [2, 4, 1],
+    dataset: NQ_XOR_DATA,
+    learningRate: 0.5,
+    stepMode: true,
+    elements: {
+      stepBtn: document.getElementById('step-btn'),
+      resetBtn: document.getElementById('reset-btn'),
+      epochReadout: document.getElementById('epoch-readout'),
+      lossReadout: document.getElementById('loss-readout'),
+      accuracyReadout: document.getElementById('accuracy-readout'),
+      lrReadout: document.getElementById('lr-readout'),
+      boundaryCanvas: document.getElementById('boundary-canvas'),
+    },
+  });
+
+  NQBackpropStages.init({
+    viz,
+    container: document.getElementById('backprop-stages-card'),
+    stepBtnId: 'step-btn',
+    resetBtnId: 'reset-btn',
+  });
+
+  document.getElementById('gradient-check-btn').addEventListener('click', () => {
+    const input = NQ_XOR_DATA[viz.epoch % NQ_XOR_DATA.length].input;
+    const target = NQ_XOR_DATA[viz.epoch % NQ_XOR_DATA.length].target;
+    const results = NQNetwork.gradientCheck(viz.network, input, target, 3);
+    document.getElementById('gradient-check-results').innerHTML = results.map((r) => {
+      const close = Math.abs(r.analytic - r.numeric) < 1e-4;
+      return `<div class="chart-bar-row"><div class="chart-bar-label">${r.label}</div>
+        <div style="color:${close ? 'var(--success)' : 'var(--danger)'}; font-size:0.85rem; font-family:var(--font-mono);">
+        analytic ${r.analytic.toFixed(6)} · numeric ${r.numeric.toFixed(6)} ${close ? '✓ match' : '✗ mismatch'}</div></div>`;
+    }).join('');
+  });
+
+  NQProgress.renderCheck('check-container', [
+    {
+      text: 'Why is it called "backpropagation"?',
+      options: ['The error signal is sent backward from output to input to assign blame', 'It runs the network backward to make predictions', 'It undoes the last training step', 'It only affects the first layer'],
+      correctIndex: 0,
+    },
+    {
+      text: 'What do the amber-highlighted connections represent after a step?',
+      options: ['Connections that will be deleted', 'The connections that changed the most that epoch', 'Random connections', 'Connections with zero weight'],
+      correctIndex: 1,
+    },
+  ], () => {
+    NQProgress.markComplete('backprop');
+    document.getElementById('next-card').hidden = false;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Generator — Neural Quest</title>
+<link rel="icon" type="image/svg+xml" href="src/assets/icons/favicon.svg">
+<link rel="alternate icon" href="src/assets/icons/favicon.ico">
+<link rel="apple-touch-icon" href="src/assets/icons/apple-touch-icon.png">
+<meta name="description" content="Generate a new tutor question, or explore any topic — either paste-assembled through any AI chat tool, no backend or API key needed.">
+<link rel="stylesheet" href="src/css/theme.css">
+<link rel="stylesheet" href="src/css/course.css">
+<link rel="stylesheet" href="src/css/settings.css">
+</head>
+<body>
+<div id="site-nav-mount"></div>
+<div class="container" role="main">
+  <div class="hero">
+    <h1>Content generator</h1>
+    <p class="lede">Two things you can do here: generate a new tutor question for the class, or
+    explore any topic — even ones outside the 4 lessons. No backend, no API key: you copy a
+    ready-made prompt, paste it into any AI chat tool you already use, then paste the reply back
+    for a live preview.</p>
+  </div>
+
+  <div class="card">
+    <div class="toggle-row" id="mode-toggle" role="group" aria-label="Mode">
+      <button class="toggle-btn is-selected" data-mode="question" type="button" aria-pressed="true">Generate a question</button>
+      <button class="toggle-btn" data-mode="topic" type="button" aria-pressed="false">Explore a topic</button>
+    </div>
+  </div>
+
+  <!-- Mode B: instant starter library -->
+  <div class="card" id="topic-library-card" hidden>
+    <h3>10 ready-made topics (instant, no AI call)</h3>
+    <p class="lede-sm">Researched and verified for this project — pick one to see it right away.</p>
+    <div class="swatch-row" id="topic-library-buttons"></div>
+    <div id="topic-library-preview" style="margin-top:16px;"></div>
+  </div>
+
+  <!-- Shared prompt-builder form -->
+  <div class="card">
+    <h3 id="form-title">Describe the question you want</h3>
+    <p class="lede-sm" id="form-subtitle">Fill this in, then build a prompt to paste into any AI chat tool.</p>
+
+    <div style="margin-bottom:14px;">
+      <label style="display:block; margin-bottom:6px; color:var(--text-muted); font-size:0.9rem;">Topic</label>
+      <textarea id="topic-input" rows="2" placeholder="e.g. How backpropagation adjusts weights after a wrong prediction"></textarea>
+    </div>
+
+    <div id="question-type-row" style="margin-bottom:14px;">
+      <label style="display:block; margin-bottom:6px; color:var(--text-muted); font-size:0.9rem;">Question type</label>
+      <select id="question-type-select">
+        <option value="multiple choice, 4 options, exactly one correct">Multiple choice</option>
+        <option value="true or false, 2 options">True / False</option>
+        <option value="short answer, 4 plausible options">Short answer (as options)</option>
+        <option value="a Socratic guiding question paired with its direct answer">Socratic-hint pair</option>
+      </select>
+    </div>
+
+    <div style="margin-bottom:14px;">
+      <label style="display:block; margin-bottom:6px; color:var(--text-muted); font-size:0.9rem;">Audience / difficulty</label>
+      <input type="text" id="audience-input" placeholder="e.g. a Grade 11 student who just finished Lesson 3">
+    </div>
+
+    <label style="display:flex; align-items:center; gap:8px; margin-bottom:14px; font-size:0.9rem; color:var(--text-muted);">
+      <input type="checkbox" id="want-video-checkbox" checked> Also suggest a real YouTube video
+    </label>
+
+    <button class="btn btn-secondary" id="example-btn" type="button">See example prompt</button>
+    <button class="btn btn-primary" id="build-prompt-btn" type="button">Build prompt</button>
+  </div>
+
+  <div class="card" id="prompt-output-card" hidden>
+    <h3>1. Copy this, paste it into any AI chat tool (Claude, ChatGPT, etc.)</h3>
+    <textarea id="prompt-output" rows="8" readonly style="font-family:var(--font-mono); font-size:0.82rem;"></textarea>
+    <div style="margin-top:12px;">
+      <button class="btn btn-secondary" id="copy-prompt-btn" type="button">Copy</button>
+    </div>
+  </div>
+
+  <div class="card" id="paste-back-card" hidden>
+    <h3>2. Paste the AI's reply here</h3>
+    <textarea id="reply-input" rows="6" placeholder="Paste the JSON reply here…"></textarea>
+    <div style="margin-top:12px;">
+      <button class="btn btn-primary" id="preview-btn" type="button">Preview</button>
+    </div>
+    <p class="sim-readout" id="preview-status" style="margin-top:10px;"></p>
+  </div>
+
+  <div class="card" id="preview-card" hidden>
+    <h3>Live preview — this is what students would see</h3>
+    <div id="preview-content"></div>
+  </div>
+
+  <div class="card" id="code-output-card" hidden>
+    <h3>3. Paste this into the right file</h3>
+    <p class="lede-sm" id="code-output-hint"></p>
+    <textarea id="code-output" rows="8" readonly style="font-family:var(--font-mono); font-size:0.82rem;"></textarea>
+  </div>
+
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="data/topic-library.js"></script>
+<script src="src/js/teacher/prompt-builder.js"></script>
+<script src="src/js/core/error-handling.js"></script>
+<script src="src/js/core/page-motion.js"></script>
+<script src="src/js/core/page-transition.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="src/js/core/webgl-support.js"></script>
+<script src="src/js/core/network-background.js"></script>
+<script src="src/js/core/site-footer.js"></script>
+<script src="src/js/core/nav-active.js"></script>
+<script src="src/js/core/icons.js"></script>
+<script src="src/js/core/nav-shell.js"></script>
+<script>
+  NQNetworkBackground.init('body');
+  NQNavShell.init();
+  NQFooter.init('Nothing here calls any AI service directly — you control what gets pasted where, the same no-backend spirit as the rest of Neural Quest.');
+  NQNav.markActive();
+
+  let mode = 'question';
+
+  const els = {
+    modeToggle: document.getElementById('mode-toggle'),
+    topicLibraryCard: document.getElementById('topic-library-card'),
+    topicLibraryButtons: document.getElementById('topic-library-buttons'),
+    topicLibraryPreview: document.getElementById('topic-library-preview'),
+    formTitle: document.getElementById('form-title'),
+    formSubtitle: document.getElementById('form-subtitle'),
+    questionTypeRow: document.getElementById('question-type-row'),
+    topicInput: document.getElementById('topic-input'),
+    questionTypeSelect: document.getElementById('question-type-select'),
+    audienceInput: document.getElementById('audience-input'),
+    wantVideoCheckbox: document.getElementById('want-video-checkbox'),
+    promptOutputCard: document.getElementById('prompt-output-card'),
+    promptOutput: document.getElementById('prompt-output'),
+    pasteBackCard: document.getElementById('paste-back-card'),
+    replyInput: document.getElementById('reply-input'),
+    previewStatus: document.getElementById('preview-status'),
+    previewCard: document.getElementById('preview-card'),
+    previewContent: document.getElementById('preview-content'),
+    codeOutputCard: document.getElementById('code-output-card'),
+    codeOutputHint: document.getElementById('code-output-hint'),
+    codeOutput: document.getElementById('code-output'),
+  };
+
+  const EXAMPLES = {
+    question: 'How backpropagation adjusts weights after a wrong prediction',
+    topic: 'How diffusion models generate images',
+  };
+
+  function renderTopicLibrary() {
+    els.topicLibraryButtons.innerHTML = '';
+    NQ_TOPIC_LIBRARY.forEach((topic) => {
+      const btn = document.createElement('button');
+      btn.className = 'swatch-btn';
+      btn.type = 'button';
+      btn.textContent = topic.title;
+      btn.addEventListener('click', () => {
+        els.topicLibraryPreview.innerHTML = `
+          <p style="font-weight:600; margin-bottom:8px;">${topic.title}</p>
+          <p>${topic.explanation}</p>
+          <p style="font-weight:600; margin:12px 0 6px;">How to learn it:</p>
+          <ol style="margin:0; padding-left:20px;">${topic.learningSteps.map((s) => `<li style="margin-bottom:6px; color:var(--text-muted);">${s}</li>`).join('')}</ol>
+          <p class="sim-readout" style="margin-top:10px;"><svg class="nq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.4"/><path d="M7 4.5v11M13 4.5v11"/><path d="M2.5 8h4.5M2.5 12h4.5M13 8h4.5M13 12h4.5"/></svg> ${topic.videoSuggestion.reason}</p>
+        `;
+      });
+      els.topicLibraryButtons.appendChild(btn);
+    });
+  }
+  renderTopicLibrary();
+
+  function applyMode() {
+    document.querySelectorAll('#mode-toggle .toggle-btn').forEach((b) => {
+      const selected = b.dataset.mode === mode;
+      b.classList.toggle('is-selected', selected);
+      b.setAttribute('aria-pressed', String(selected));
+    });
+    els.topicLibraryCard.hidden = mode !== 'topic';
+    els.questionTypeRow.hidden = mode !== 'question';
+    if (mode === 'question') {
+      els.formTitle.textContent = 'Describe the question you want';
+      els.formSubtitle.textContent = 'Fill this in, then build a prompt to paste into any AI chat tool.';
+      els.topicInput.placeholder = 'e.g. How backpropagation adjusts weights after a wrong prediction';
+    } else {
+      els.formTitle.textContent = "Describe a topic you want to understand";
+      els.formSubtitle.textContent = "Not one of the 10 above? Describe it and build a prompt instead.";
+      els.topicInput.placeholder = 'e.g. How diffusion models generate images';
+    }
+    [els.promptOutputCard, els.pasteBackCard, els.previewCard, els.codeOutputCard].forEach((c) => (c.hidden = true));
+  }
+
+  document.querySelectorAll('#mode-toggle .toggle-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      mode = btn.dataset.mode;
+      applyMode();
+    });
+  });
+  applyMode();
+
+  document.getElementById('example-btn').addEventListener('click', () => {
+    els.topicInput.value = EXAMPLES[mode];
+    els.audienceInput.value = 'a Grade 11 student who just finished Lesson 3';
+  });
+
+  document.getElementById('build-prompt-btn').addEventListener('click', () => {
+    const topic = els.topicInput.value.trim();
+    if (!topic) { alert('Describe a topic first.'); return; }
+    const fields = {
+      topic,
+      questionType: els.questionTypeSelect.value,
+      audience: els.audienceInput.value.trim(),
+      wantVideo: els.wantVideoCheckbox.checked,
+    };
+    els.promptOutput.value = NQPromptBuilder.buildPrompt(fields, mode);
+    els.promptOutputCard.hidden = false;
+    els.pasteBackCard.hidden = false;
+  });
+
+  document.getElementById('copy-prompt-btn').addEventListener('click', () => {
+    els.promptOutput.select();
+    document.execCommand('copy');
+  });
+
+  // Escapes text pasted back from an external AI chat tool before it's
+  // interpolated into innerHTML — that reply is untrusted content, not
+  // app-authored text, the same reasoning as the feedback-quote escaping on
+  // research.html/teacher.html.
+  function escapeHtml(str) {
+    return String(str == null ? '' : str).replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    }[c]));
+  }
+
+  document.getElementById('preview-btn').addEventListener('click', () => {
+    const raw = els.replyInput.value.trim();
+    if (!raw) { els.previewStatus.textContent = 'Paste the AI\'s reply first.'; return; }
+    const result = NQPromptBuilder.parseResponse(raw, mode);
+    if (result.error) {
+      els.previewStatus.textContent = result.error;
+      els.previewCard.hidden = true;
+      els.codeOutputCard.hidden = true;
+      return;
+    }
+    els.previewStatus.textContent = 'Looks good — see the preview below.';
+    const data = result.data;
+    if (mode === 'question') {
+      els.previewContent.innerHTML = `
+        <div class="check-question">
+          <p class="q-text">${escapeHtml(data.question)}</p>
+          <div class="check-options">${data.options.map((o, i) => `<button class="check-option" type="button" disabled${i === data.correctIndex ? ' style="border-color:var(--success)"' : ''}>${escapeHtml(o)}</button>`).join('')}</div>
+        </div>
+        ${data.videoSuggestion && data.videoSuggestion.title ? `<p class="sim-readout" style="margin-top:10px;"><svg class="nq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.4"/><path d="M7 4.5v11M13 4.5v11"/><path d="M2.5 8h4.5M2.5 12h4.5M13 8h4.5M13 12h4.5"/></svg> ${escapeHtml(data.videoSuggestion.title)} — ${escapeHtml(data.videoSuggestion.reason || '')}</p>` : ''}
+      `;
+    } else {
+      els.previewContent.innerHTML = `
+        <p>${escapeHtml(data.explanation)}</p>
+        <p style="font-weight:600; margin:12px 0 6px;">How to learn it:</p>
+        <ol style="margin:0; padding-left:20px;">${data.learningSteps.map((s) => `<li style="margin-bottom:6px; color:var(--text-muted);">${escapeHtml(s)}</li>`).join('')}</ol>
+        ${data.videoSuggestion && data.videoSuggestion.title ? `<p class="sim-readout" style="margin-top:10px;"><svg class="nq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.4"/><path d="M7 4.5v11M13 4.5v11"/><path d="M2.5 8h4.5M2.5 12h4.5M13 8h4.5M13 12h4.5"/></svg> ${escapeHtml(data.videoSuggestion.title)} — ${escapeHtml(data.videoSuggestion.reason || '')}</p>` : ''}
+      `;
+    }
+    els.previewCard.hidden = false;
+
+    els.codeOutput.value = NQPromptBuilder.toCodeSnippet(Object.assign({ title: els.topicInput.value.trim() }, data), mode);
+    els.codeOutputHint.textContent = mode === 'question'
+      ? 'Paste this object into the right array in data/qa-knowledge.js or a lesson\'s quiz-question list.'
+      : 'Paste this object into the NQ_TOPIC_LIBRARY array in data/topic-library.js.';
+    els.codeOutputCard.hidden = false;
+  });
+</script>
+</body>
+</html>
