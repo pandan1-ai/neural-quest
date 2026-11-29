@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نبضة للإمارات</title>
+<meta name="description" content="300,000 نبضة قلب من أجل الإمارات — كل نبضة قلب ترفع علم الإمارات.">
+<meta property="og:title" content="نبضة للإمارات 🇦🇪">
+<meta property="og:description" content="كل نبضة قلب.. ترفع علم الإمارات. شارك بنبضتك.">
+<meta name="theme-color" content="#0b1424">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="heartbeat.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="pulse-flash" id="pulse-flash" aria-hidden="true"></div>
+
+<header class="top">
+  <h1>نبضة للإمارات <span class="flag-emoji" aria-hidden="true">🇦🇪</span></h1>
+  <p class="tagline">كل نبضة قلب.. ترفع علم الإمارات</p>
+  <span class="mode-badge" id="mode-badge" hidden></span>
+</header>
+
+<section class="panel" aria-labelledby="count-label">
+  <p class="count-label" id="count-label">عدد النبضات</p>
+  <p class="count" id="count" aria-live="polite" aria-atomic="true">0</p>
+  <p class="goal">من أصل <span id="goal">300,000</span> نبضة</p>
+
+  <div class="stages" id="stages" role="img" aria-label="ارتفاع العلم"></div>
+  <p class="stage-text"><span>ارتفاع العلم</span> <strong id="percent">0%</strong></p>
+  <p class="next-text" id="next-text"></p>
+</section>
+
+<div class="actions">
+  <button class="beat-btn" id="beat-btn" type="button">
+    <span class="heart" aria-hidden="true">❤️</span>
+    <span class="beat-label" id="beat-label">نبضة للإمارات</span>
+  </button>
+  <p class="beat-note" id="beat-note">نبضة واحدة لكل مشارك</p>
+</div>
+
+<button class="sound-btn" id="sound-btn" type="button" aria-pressed="false" title="الصوت">🔇</button>
+
+<section class="finale" id="finale" hidden aria-live="assertive">
+  <p class="finale-big">300 ألف نبضة.. وقلب واحد ينبض بحب الإمارات.</p>
+  <p class="finale-quote">«ما دام فينا قلب ينبض.. ستبقى رايتنا عالية».</p>
+  <p class="finale-flag" aria-hidden="true">🇦🇪</p>
+  <button class="replay-btn" id="replay-btn" type="button" hidden>▶ إعادة اللحظة</button>
+</section>
+
+<script src="vendor/three.min.js"></script>
+<script src="config.js"></script>
+<script src="heartbeat.js"></script>
+</body>
+</html>
