@@ -11,6 +11,9 @@ An interactive course, built on simulations, that teaches high-school students h
 - **Research mode.** The course itself is the experiment. It tests whether simulation-based learning raises completion and satisfaction compared with traditional teaching.
 - **Accessibility.** Settings for a dyslexia-friendly font and text size, plus a dedicated safety and privacy page.
 
+## National initiative: «بأسمائنا يعلو العلم»
+[`uae-flag.html`](uae-flag.html) is an interactive Arabic page for UAE National Day. Each name a visitor writes raises the UAE flag one step up the pole (55 names reach the top), adds the name to the wall, counts entries per emirate and offers a downloadable participation certificate.
+
 ## Tech
 Plain HTML, CSS and JavaScript, with no build step and no backend. The 3D visuals use `model-viewer`. Progress is stored in the browser, so no student data leaves the device.
 

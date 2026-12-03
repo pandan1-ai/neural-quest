@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بأسمائنا يعلو العلم</title>
+<meta name="description" content="مبادرة وطنية إماراتية تفاعلية: اكتب اسمك فيرتفع علم دولة الإمارات العربية المتحدة خطوة نحو القمة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #ff0000;
+    --green: #00732f;
+    --black: #000000;
+    --gold: #c9a24a;
+    --gold-soft: #e9d49a;
+    --bg: #0b1424;
+    --panel: rgba(255, 255, 255, 0.06);
+    --panel-strong: rgba(255, 255, 255, 0.1);
+    --line: rgba(255, 255, 255, 0.14);
+    --text: #f4f1ea;
+    --text-dim: #b9c0cc;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: radial-gradient(1200px 700px at 70% -10%, #1d3557 0%, var(--bg) 60%) fixed, var(--bg);
+    color: var(--text);
+    font-family: "Tajawal", system-ui, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .stripe {
+    height: 6px;
+    background: linear-gradient(to left, var(--red) 0 25%, var(--green) 25% 50%, #fff 50% 75%, var(--black) 75% 100%);
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }
+
+  header.hero { text-align: center; padding: 18px 0 8px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    background: rgba(201, 162, 74, 0.14); border: 1px solid rgba(201, 162, 74, 0.45);
+    color: var(--gold-soft); font-weight: 700; font-size: 14px;
+  }
+  h1 {
+    font-family: "Reem Kufi", "Tajawal", sans-serif;
+    font-size: clamp(34px, 6vw, 60px); line-height: 1.2;
+    margin: 14px 0 6px; letter-spacing: 0;
+  }
+  h1 .accent { color: var(--gold); }
+  .lede { color: var(--text-dim); font-size: clamp(16px, 2.2vw, 19px); margin: 0 auto; max-width: 640px; }
+
+  .grid {
+    display: grid; gap: 20px; margin-top: 28px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+  @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 20px;
+    backdrop-filter: blur(6px);
+  }
+  .scene-card { padding: 0; overflow: hidden; position: relative; align-self: start; }
+  @media (min-width: 881px) { .scene-card { position: sticky; top: 16px; } }
+  #scene { display: block; width: 100%; height: clamp(420px, 62vh, 600px); }
+  .scene-overlay {
+    position: absolute; inset: 14px 14px auto 14px;
+    display: flex; justify-content: space-between; gap: 10px; pointer-events: none;
+  }
+  .chip {
+    background: rgba(0, 0, 0, 0.45); border: 1px solid var(--line);
+    padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 700;
+  }
+  .chip b { color: var(--gold-soft); font-variant-numeric: tabular-nums; }
+
+  .progress { margin: 4px 0 18px; }
+  .progress-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .count { font-family: "Reem Kufi", sans-serif; font-size: 44px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .count small { font-size: 16px; color: var(--text-dim); font-family: "Tajawal", sans-serif; font-weight: 500; }
+  .bar { height: 12px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 10px; }
+  .bar > span {
+    display: block; height: 100%; width: 0%;
+    background: linear-gradient(to left, var(--green), #fff 60%, var(--red));
+    border-radius: inherit; transition: width 0.9s cubic-bezier(.2,.8,.2,1);
+  }
+  .hint { color: var(--text-dim); font-size: 14px; margin: 8px 0 0; }
+
+  form { display: grid; gap: 12px; }
+  label { font-weight: 700; font-size: 15px; }
+  .field { display: grid; gap: 6px; }
+  input[type="text"], select {
+    width: 100%; font: inherit; font-size: 18px; color: var(--text);
+    background: rgba(0,0,0,0.35); border: 1.5px solid var(--line);
+    border-radius: 12px; padding: 12px 14px; outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  select { font-size: 16px; }
+  select option { color: #111; }
+  input[type="text"]:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,162,74,0.25); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 420px) { .row { grid-template-columns: 1fr; } }
+  .error { color: #ff8a8a; font-size: 14px; min-height: 1.2em; margin: 0; }
+
+  .btn {
+    font: inherit; font-weight: 800; font-size: 18px; cursor: pointer;
+    border: 0; border-radius: 12px; padding: 14px 18px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    transition: transform .15s, filter .2s, background .2s;
+  }
+  .btn:active { transform: translateY(1px) scale(0.99); }
+  .btn-primary { background: linear-gradient(135deg, #0a8a3f, var(--green)); color: #fff; box-shadow: 0 8px 24px rgba(0,115,47,0.35); }
+  .btn-primary:hover { filter: brightness(1.1); }
+  .btn-ghost { background: var(--panel-strong); color: var(--text); border: 1px solid var(--line); font-size: 15px; padding: 10px 14px; }
+  .btn-ghost:hover { background: rgba(255,255,255,0.16); }
+  .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  h2 { font-family: "Reem Kufi", sans-serif; font-size: 22px; margin: 0 0 12px; }
+  .section { margin-top: 20px; }
+
+  .emirates { display: grid; gap: 8px; }
+  .em-row { display: grid; grid-template-columns: 96px 1fr 34px; align-items: center; gap: 10px; font-size: 14px; }
+  .em-bar { height: 8px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+  .em-bar > span { display: block; height: 100%; width: 0; background: var(--gold); border-radius: inherit; transition: width .6s; }
+  .em-row .n { text-align: left; font-variant-numeric: tabular-nums; color: var(--text-dim); }
+
+  .names { display: flex; flex-wrap: wrap; gap: 8px; max-height: 260px; overflow: auto; padding: 2px; }
+  .name {
+    background: rgba(255,255,255,0.08); border: 1px solid var(--line);
+    padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 15px;
+    animation: pop .5s cubic-bezier(.2,1.4,.4,1);
+  }
+  .name small { color: var(--text-dim); font-weight: 500; margin-inline-start: 6px; }
+  .empty { color: var(--text-dim); font-size: 15px; }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  .cert {
+    display: none; margin-top: 16px; padding: 16px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(201,162,74,0.18), rgba(0,115,47,0.14));
+    border: 1px solid rgba(201,162,74,0.5);
+  }
+  .cert.show { display: block; animation: pop .5s ease; }
+  .cert p { margin: 0 0 10px; }
+  .cert .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .pledge {
+    text-align: center; margin-top: 28px; padding: 22px 16px;
+    font-family: "Reem Kufi", sans-serif; font-size: clamp(18px, 3vw, 24px); color: var(--gold-soft);
+  }
+  footer { text-align: center; color: var(--text-dim); font-size: 13px; margin-top: 10px; }
+  footer button { background: none; border: 0; color: var(--text-dim); text-decoration: underline; cursor: pointer; font: inherit; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 140%);
+    background: #111a2b; border: 1px solid var(--gold); color: var(--text);
+    padding: 12px 18px; border-radius: 12px; font-weight: 700; z-index: 10;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), visibility .35s; max-width: calc(100% - 32px); text-align: center;
+    visibility: hidden;
+  }
+  .toast.show { transform: translate(-50%, 0); visibility: visible; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="stripe" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="hero">
+    <span class="badge">🇦🇪 مبادرة وطنية · عيد الاتحاد الـ 55</span>
+    <h1>بأسمائنا <span class="accent">يعلو العلم</span></h1>
+    <p class="lede">اكتب اسمك وانضم إلى أبناء الإمارات ومحبيها. مع كل اسم يُكتب يرتفع علم دولة الإمارات العربية المتحدة خطوةً نحو القمة، حتى يرفرف عالياً بأسمائنا جميعاً.</p>
+  </header>
+
+  <main class="grid">
+    <section class="card scene-card" aria-label="سارية العلم">
+      <canvas id="scene" role="img" aria-label="علم الإمارات على السارية، يرتفع مع كل اسم"></canvas>
+      <div class="scene-overlay">
+        <span class="chip">الارتفاع <b id="pct">0%</b></span>
+        <span class="chip">آخر مشارك: <b id="lastName">—</b></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="progress">
+        <div class="progress-top">
+          <div class="count"><span id="count">0</span> <small>اسماً رفعوا العلم</small></div>
+          <div class="hint" id="goalText">الهدف: 55 اسماً</div>
+        </div>
+        <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+        <p class="hint" id="stageText">العلم في انتظار أول اسم… كن أنت البداية.</p>
+      </div>
+
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="name">اسمك</label>
+          <input id="name" type="text" maxlength="40" autocomplete="name" placeholder="مثال: حمدان الكندي" required>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="emirate">الإمارة</label>
+            <select id="emirate">
+              <option value="">اختر (اختياري)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="wish">رسالتك للوطن (اختياري)</label>
+            <input id="wish" type="text" maxlength="60" placeholder="دام عزك يا وطن">
+          </div>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+        <button class="btn btn-primary" type="submit">ارفع العلم 🇦🇪</button>
+      </form>
+
+      <div class="cert" id="cert" aria-live="polite">
+        <p id="certText"></p>
+        <div class="actions">
+          <button class="btn btn-ghost" id="dlCert" type="button">تحميل شهادة المشاركة</button>
+          <button class="btn btn-ghost" id="share" type="button">شارك المبادرة</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>مشاركة الإمارات السبع</h2>
+        <div class="emirates" id="emirates"></div>
+      </div>
+    </section>
+  </main>
+
+  <section class="card section">
+    <h2>أسماء رفعت العلم</h2>
+    <div class="names" id="names"><span class="empty">لا توجد أسماء بعد.</span></div>
+  </section>
+
+  <div class="pledge">«عاشت الإمارات… علمها في القلب، واسمها على كل لسان»</div>
+
+  <footer>
+    تُحفظ الأسماء على هذا الجهاز فقط ولا تُرسل إلى أي خادم.
+    · <button type="button" id="reset">إعادة تعيين المبادرة</button>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<span class="sr-only" id="live" aria-live="polite"></span>
+
+<script>
+(() => {
+  "use strict";
+
+  const GOAL = 55;
+  const STORE_KEY = "uae-flag-initiative-v1";
+  const EMIRATES = ["أبوظبي", "دبي", "الشارقة", "عجمان", "أم القيوين", "رأس الخيمة", "الفجيرة"];
+  const COLORS = { red: "#ff0000", green: "#00732f", white: "#ffffff", black: "#000000" };
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- Storage (safe) ----------
+  function load() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      const data = raw ? JSON.parse(raw) : null;
+      if (data && Array.isArray(data.entries)) return data;
+    } catch (e) { /* storage unavailable */ }
+    return { entries: [] };
+  }
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+  }
+  let state = load();
+
+  // ---------- DOM ----------
+  const $ = (id) => document.getElementById(id);
+  const form = $("form"), nameInput = $("name"), emirateSel = $("emirate"), wishInput = $("wish");
+  const errorEl = $("error"), countEl = $("count"), barEl = $("bar"), pctEl = $("pct");
+  const stageEl = $("stageText"), lastEl = $("lastName"), namesEl = $("names"), emEl = $("emirates");
+  const certEl = $("cert"), certText = $("certText"), toastEl = $("toast"), liveEl = $("live");
+
+  EMIRATES.forEach((e) => {
+    const o = document.createElement("option");
+    o.value = e; o.textContent = e; emirateSel.appendChild(o);
+  });
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toastEl.classList.remove("show"), 2800);
+  }
+
+  const arNum = (n) => n.toLocaleString("ar-AE");
+
+  function stageMessage(n) {
+    if (n === 0) return "العلم في انتظار أول اسم… كن أنت البداية.";
+    if (n < GOAL * 0.25) return "بدأ العلم يرتفع… كل اسم يصنع الفرق.";
+    if (n < GOAL * 0.5) return "ربع الطريق! العلم يشق طريقه نحو السماء.";
+    if (n < GOAL * 0.75) return "تجاوزنا المنتصف… الإمارات تنادي أبناءها.";
+    if (n < GOAL) return "اقتربنا من القمة! بقي " + arNum(GOAL - n) + " فقط.";
+    return "ارتفع العلم إلى القمة! وما زال يرفرف أعلى مع كل اسم جديد.";
+  }
+
+  function render() {
+    const n = state.entries.length;
+    const p = Math.min(n / GOAL, 1);
+    countEl.textContent = arNum(n);
+    barEl.style.width = (p * 100).toFixed(1) + "%";
+    pctEl.textContent = arNum(Math.round(p * 100)) + "٪";
+    stageEl.textContent = stageMessage(n);
+    lastEl.textContent = n ? state.entries[n - 1].name : "—";
+
+    // names wall (newest first)
+    namesEl.textContent = "";
+    if (!n) {
+      const s = document.createElement("span");
+      s.className = "empty"; s.textContent = "لا توجد أسماء بعد.";
+      namesEl.appendChild(s);
+    } else {
+      state.entries.slice(-300).reverse().forEach((e) => {
+        const chip = document.createElement("span");
+        chip.className = "name";
+        chip.textContent = e.name;
+        if (e.emirate) {
+          const sm = document.createElement("small");
+          sm.textContent = e.emirate;
+          chip.appendChild(sm);
+        }
+        if (e.wish) chip.title = e.wish;
+        namesEl.appendChild(chip);
+      });
+    }
+
+    // emirates tally
+    const counts = Object.fromEntries(EMIRATES.map((e) => [e, 0]));
+    state.entries.forEach((e) => { if (counts[e.emirate] !== undefined) counts[e.emirate]++; });
+    const max = Math.max(1, ...Object.values(counts));
+    emEl.textContent = "";
+    EMIRATES.forEach((e) => {
+      const row = document.createElement("div");
+      row.className = "em-row";
+      const label = document.createElement("span"); label.textContent = e;
+      const bar = document.createElement("div"); bar.className = "em-bar";
+      const fill = document.createElement("span"); fill.style.width = (counts[e] / max * 100) + "%";
+      bar.appendChild(fill);
+      const num = document.createElement("span"); num.className = "n"; num.textContent = arNum(counts[e]);
+      row.append(label, bar, num);
+      emEl.appendChild(row);
+    });
+
+    scene.target = p;
+  }
+
+  // ---------- Scene (canvas) ----------
+  const canvas = $("scene");
+  const ctx = canvas.getContext("2d");
+  const scene = { target: 0, shown: 0, gust: 0, tags: [], confetti: [], stars: [], W: 0, H: 0, dpr: 1 };
+
+  function resize() {
+    const r = canvas.getBoundingClientRect();
+    scene.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    scene.W = r.width; scene.H = r.height;
+    canvas.width = Math.round(r.width * scene.dpr);
+    canvas.height = Math.round(r.height * scene.dpr);
+    ctx.setTransform(scene.dpr, 0, 0, scene.dpr, 0, 0);
+    scene.stars = Array.from({ length: 70 }, () => ({
+      x: Math.random() * r.width, y: Math.random() * r.height * 0.7,
+      r: Math.random() * 1.3 + 0.3, tw: Math.random() * Math.PI * 2,
+    }));
+  }
+
+  function geometry() {
+    const { W, H } = scene;
+    const groundY = H - 46;
+    const poleX = Math.max(46, W * 0.24);
+    const poleTop = 46;
+    const fw = Math.min(W * 0.52, 300);
+    const fh = fw / 2;
+    const lowY = groundY - fh - 24;     // flag top when at bottom
+    const highY = poleTop + 14;         // flag top when at peak
+    return { groundY, poleX, poleTop, fw, fh, lowY, highY };
+  }
+
+  function lerpColor(a, b, t) {
+    const pa = a.match(/\w\w/g).map((h) => parseInt(h, 16));
+    const pb = b.match(/\w\w/g).map((h) => parseInt(h, 16));
+    return "rgb(" + pa.map((v, i) => Math.round(v + (pb[i] - v) * t)).join(",") + ")";
+  }
+
+  function drawSky(t) {
+    const { W, H } = scene;
+    const p = scene.shown;
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, lerpColor("#07101f", "#3a78c2", p));
+    g.addColorStop(0.6, lerpColor("#122440", "#f2b880", p));
+    g.addColorStop(1, lerpColor("#1d2f4f", "#ffd9a0", p));
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // stars fade as dawn breaks
+    const sa = Math.max(0, 1 - p * 1.6);
+    if (sa > 0) {
+      scene.stars.forEach((s) => {
+        ctx.globalAlpha = sa * (0.5 + 0.5 * Math.sin(t * 0.002 + s.tw));
+        ctx.fillStyle = "#fff";
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+    }
+
+    // rising sun
+    const sunY = H - 40 - p * (H * 0.45);
+    const sg = ctx.createRadialGradient(W * 0.72, sunY, 4, W * 0.72, sunY, 120);
+    sg.addColorStop(0, "rgba(255,230,170," + (0.25 + p * 0.65) + ")");
+    sg.addColorStop(1, "rgba(255,200,120,0)");
+    ctx.fillStyle = sg;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function drawSkyline() {
+    const { W, H } = scene;
+    const base = H - 46;
+    ctx.fillStyle = lerpColor("#060c17", "#2b2f45", scene.shown);
+    ctx.beginPath();
+    ctx.moveTo(0, base);
+    // a generic, stylised city silhouette
+    const blocks = [
+      [0.00, 0.10, 40], [0.10, 0.16, 70], [0.16, 0.20, 52], [0.40, 0.46, 88],
+      [0.46, 0.50, 60], [0.50, 0.56, 120], [0.56, 0.60, 76], [0.78, 0.84, 96],
+      [0.84, 0.90, 58], [0.90, 1.00, 44],
+    ];
+    blocks.forEach(([a, b, h]) => {
+      ctx.lineTo(W * a, base); ctx.lineTo(W * a, base - h);
+      ctx.lineTo(W * b, base - h); ctx.lineTo(W * b, base);
+    });
+    // a tall spire
+    ctx.lineTo(W * 0.64, base); ctx.lineTo(W * 0.655, base - 120); ctx.lineTo(W * 0.665, base - 190);
+    ctx.lineTo(W * 0.675, base - 120); ctx.lineTo(W * 0.69, base);
+    ctx.lineTo(W, base); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+    ctx.fill();
+    // domes
+    [[0.30, 26], [0.36, 18], [0.72, 22]].forEach(([x, r]) => {
+      ctx.beginPath(); ctx.arc(W * x, base, r, Math.PI, 0); ctx.fill();
+    });
+    // ground / sand
+    const gg = ctx.createLinearGradient(0, base, 0, H);
+    gg.addColorStop(0, lerpColor("#2a2216", "#c79b5b", scene.shown));
+    gg.addColorStop(1, lerpColor("#1a140c", "#8f6a3a", scene.shown));
+    ctx.fillStyle = gg;
+    ctx.fillRect(0, base, W, H - base);
+  }
+
+  function drawPole(geo) {
+    const { poleX, poleTop, groundY } = geo;
+    // base plinth
+    ctx.fillStyle = "#3a3f4b";
+    ctx.fillRect(poleX - 22, groundY - 8, 44, 12);
+    // pole
+    const pg = ctx.createLinearGradient(poleX - 4, 0, poleX + 4, 0);
+    pg.addColorStop(0, "#8d96a6"); pg.addColorStop(0.5, "#f1f4f8"); pg.addColorStop(1, "#7a8392");
+    ctx.fillStyle = pg;
+    ctx.fillRect(poleX - 3.5, poleTop, 7, groundY - poleTop);
+    // gold finial
+    const fg = ctx.createRadialGradient(poleX - 3, poleTop - 9, 1, poleX, poleTop - 6, 10);
+    fg.addColorStop(0, "#fff3c4"); fg.addColorStop(1, "#b8892c");
+    ctx.fillStyle = fg;
+    ctx.beginPath(); ctx.arc(poleX, poleTop - 6, 8, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function drawFlag(geo, t) {
+    const { poleX, fw, fh, lowY, highY, groundY } = geo;
+    const topY = lowY + (highY - lowY) * scene.shown;
+    const x0 = poleX + 3.5;
+    const amp = (reduceMotion ? 0 : 5) + scene.gust * 10 + scene.shown * 3;
+    const speed = 0.005 + scene.gust * 0.004;
+
+    // ropes
+    ctx.strokeStyle = "rgba(240,240,240,0.55)"; ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(poleX + 5, geo.poleTop); ctx.lineTo(x0, topY);
+    ctx.moveTo(x0, topY + fh); ctx.lineTo(poleX + 5, groundY - 14);
+    ctx.stroke();
+
+    const step = 2;
+    for (let i = 0; i < fw; i += step) {
+      const k = i / fw;                         // 0 at hoist, 1 at fly
+      const phase = t * speed - i * 0.045;
+      const dy = Math.sin(phase) * amp * k;
+      const shade = Math.cos(phase) * 0.22 * Math.min(1, amp / 6) * k;
+      const x = x0 + i - k * k * amp * 0.6;     // slight pull-in at the fly
+      const y = topY + dy;
+      const w = step + 0.6;
+      if (i < fw / 4) {
+        ctx.fillStyle = COLORS.red; ctx.fillRect(x, y, w, fh);
+      } else {
+        ctx.fillStyle = COLORS.green; ctx.fillRect(x, y, w, fh / 3 + 0.5);
+        ctx.fillStyle = COLORS.white; ctx.fillRect(x, y + fh / 3, w, fh / 3 + 0.5);
+        ctx.fillStyle = COLORS.black; ctx.fillRect(x, y + (2 * fh) / 3, w, fh / 3);
+      }
+      if (shade !== 0) {
+        ctx.fillStyle = shade > 0 ? "rgba(255,255,255," + shade + ")" : "rgba(0,0,0," + (-shade * 1.3) + ")";
+        ctx.fillRect(x, y, w, fh);
+      }
+    }
+    return { topY, x0 };
+  }
+
+  function spawnTag(text) {
+    const geo = geometry();
+    scene.tags.push({ text, y: geo.groundY - 20, life: 1 });
+  }
+
+  function drawTags(geo, dt) {
+    const flagTop = geo.lowY + (geo.highY - geo.lowY) * scene.shown;
+    ctx.font = "700 15px Tajawal, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    scene.tags = scene.tags.filter((tg) => tg.life > 0);
+    scene.tags.forEach((tg) => {
+      tg.y -= dt * 0.12;
+      if (tg.y < flagTop + geo.fh / 2) tg.life -= dt * 0.002;
+      const x = geo.poleX - 14;
+      ctx.globalAlpha = Math.max(0, tg.life);
+      const w = ctx.measureText(tg.text).width + 22;
+      ctx.fillStyle = "rgba(201,162,74,0.92)";
+      roundRect(x - w, tg.y - 14, w, 28, 14); ctx.fill();
+      ctx.fillStyle = "#1a1408";
+      ctx.fillText(tg.text, x - w / 2, tg.y + 1);
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  function burst(n) {
+    if (reduceMotion) return;
+    const palette = [COLORS.red, COLORS.green, COLORS.white, "#111", "#c9a24a"];
+    for (let i = 0; i < n; i++) {
+      scene.confetti.push({
+        x: scene.W * (0.2 + Math.random() * 0.6), y: -10 - Math.random() * scene.H * 0.4,
+        vx: (Math.random() - 0.5) * 0.12, vy: 0.08 + Math.random() * 0.14,
+        r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.01,
+        s: 5 + Math.random() * 6, c: palette[i % palette.length],
+      });
+    }
+  }
+
+  function drawConfetti(dt) {
+    scene.confetti = scene.confetti.filter((c) => c.y < scene.H + 20);
+    scene.confetti.forEach((c) => {
+      c.x += c.vx * dt; c.y += c.vy * dt; c.r += c.vr * dt;
+      ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.r);
+      ctx.fillStyle = c.c; ctx.fillRect(-c.s / 2, -c.s / 4, c.s, c.s / 2);
+      ctx.restore();
+    });
+  }
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(48, now - last); last = now;
+    const ease = reduceMotion ? 1 : 1 - Math.pow(0.0035, dt / 1000);
+    scene.shown += (scene.target - scene.shown) * ease;
+    scene.gust = Math.max(0, scene.gust - dt * 0.0006);
+
+    const geo = geometry();
+    drawSky(now);
+    drawSkyline();
+    drawPole(geo);
+    drawFlag(geo, now);
+    drawTags(geo, dt);
+    drawConfetti(dt);
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- Interaction ----------
+  nameInput.addEventListener("input", () => {
+    // every letter typed stirs the wind under the flag
+    scene.gust = Math.min(1, scene.gust + 0.18);
+    errorEl.textContent = "";
+  });
+
+  form.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const name = nameInput.value.replace(/\s+/g, " ").trim();
+    if (name.length < 2) {
+      errorEl.textContent = "فضلاً اكتب اسمك (حرفان على الأقل).";
+      nameInput.focus();
+      return;
+    }
+    const entry = { name, emirate: emirateSel.value, wish: wishInput.value.trim().slice(0, 60), at: Date.now() };
+    const before = state.entries.length;
+    state.entries.push(entry);
+    save();
+
+    spawnTag(name);
+    scene.gust = 1;
+    render();
+
+    const n = state.entries.length;
+    certText.textContent = "شكراً " + name + "! أنت المشارك رقم " + arNum(n) + " في رفع علم الإمارات. 🇦🇪";
+    certEl.classList.add("show");
+    certEl.dataset.name = name;
+    certEl.dataset.n = n;
+    liveEl.textContent = "ارتفع العلم. عدد المشاركين " + n;
+
+    if (before < GOAL && n >= GOAL) {
+      burst(220);
+      toast("🎉 ارتفع علم الإمارات إلى القمة بأسمائكم!");
+    } else if (n % 10 === 0) {
+      burst(70);
+      toast("✨ " + arNum(n) + " اسماً… العلم يعلو!");
+    } else {
+      burst(18);
+    }
+
+    nameInput.value = ""; wishInput.value = "";
+    nameInput.focus();
+  });
+
+  // ---------- Certificate ----------
+  async function makeCertificate(name, n) {
+    try { await document.fonts.load('700 60px "Reem Kufi"'); await document.fonts.load('500 30px "Tajawal"'); } catch (e) {}
+    const W = 1600, H = 1000;
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const g = c.getContext("2d");
+    g.fillStyle = "#fbf7ee"; g.fillRect(0, 0, W, H);
+    // border in flag colours
+    g.fillStyle = COLORS.red; g.fillRect(W - 60, 0, 60, H);
+    g.fillStyle = COLORS.green; g.fillRect(0, 0, W - 60, 22);
+    g.fillStyle = COLORS.black; g.fillRect(0, H - 22, W - 60, 22);
+    g.strokeStyle = "#c9a24a"; g.lineWidth = 4; g.strokeRect(70, 60, W - 200, H - 120);
+
+    // small flag
+    const fx = W / 2 - 120, fy = 110, fw = 240, fh = 120;
+    g.fillStyle = COLORS.green; g.fillRect(fx, fy, fw, fh / 3);
+    g.fillStyle = "#fff"; g.fillRect(fx, fy + fh / 3, fw, fh / 3);
+    g.fillStyle = COLORS.black; g.fillRect(fx, fy + (2 * fh) / 3, fw, fh / 3);
+    g.fillStyle = COLORS.red; g.fillRect(fx, fy, fw / 4, fh);
+    g.strokeStyle = "#ddd"; g.lineWidth = 2; g.strokeRect(fx, fy, fw, fh);
+
+    g.direction = "rtl"; g.textAlign = "center"; g.fillStyle = "#1b1b1b";
+    g.font = '700 64px "Reem Kufi", sans-serif';
+    g.fillText("شهادة مشاركة", W / 2 - 30, 330);
+    g.font = '500 32px "Tajawal", sans-serif'; g.fillStyle = "#555";
+    g.fillText("تتشرف مبادرة «بأسمائنا يعلو العلم» بأن تشكر", W / 2 - 30, 410);
+    g.font = '700 84px "Reem Kufi", sans-serif'; g.fillStyle = COLORS.green;
+    g.fillText(name, W / 2 - 30, 530);
+    g.font = '500 32px "Tajawal", sans-serif'; g.fillStyle = "#333";
+    g.fillText("لمشاركته في رفع علم دولة الإمارات العربية المتحدة", W / 2 - 30, 620);
+    g.fillText("احتفاءً بعيد الاتحاد الخامس والخمسين", W / 2 - 30, 670);
+    g.font = '700 30px "Tajawal", sans-serif'; g.fillStyle = "#9a7a2e";
+    g.fillText("المشارك رقم " + arNum(n) + "  ·  " + new Date().toLocaleDateString("ar-AE"), W / 2 - 30, 780);
+    g.font = '700 34px "Reem Kufi", sans-serif'; g.fillStyle = "#1b1b1b";
+    g.fillText("عاشت الإمارات 🇦🇪", W / 2 - 30, 870);
+    return c;
+  }
+
+  $("dlCert").addEventListener("click", async () => {
+    const c = await makeCertificate(certEl.dataset.name || "", Number(certEl.dataset.n) || 0);
+    const a = document.createElement("a");
+    a.download = "شهادة-بأسمائنا-يعلو-العلم.png";
+    a.href = c.toDataURL("image/png");
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  $("share").addEventListener("click", async () => {
+    const text = "شاركتُ في مبادرة «بأسمائنا يعلو العلم» ورفعتُ علم الإمارات 🇦🇪 شارك أنت أيضاً:";
+    const url = location.href;
+    try {
+      if (navigator.share) { await navigator.share({ title: "بأسمائنا يعلو العلم", text, url }); return; }
+      await navigator.clipboard.writeText(text + " " + url);
+      toast("تم نسخ رابط المبادرة ✅");
+    } catch (e) { /* cancelled */ }
+  });
+
+  $("reset").addEventListener("click", () => {
+    if (!confirm("سيتم حذف جميع الأسماء المحفوظة على هذا الجهاز وإنزال العلم إلى البداية. هل أنت متأكد؟")) return;
+    state = { entries: [] };
+    save();
+    certEl.classList.remove("show");
+    render();
+    toast("تمت إعادة تعيين المبادرة");
+  });
+
+  window.addEventListener("resize", resize);
+  resize();
+  render();
+  scene.shown = 0;   // start at the bottom so returning visitors watch it rise again
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
