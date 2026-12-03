@@ -12,7 +12,7 @@ An interactive course, built on simulations, that teaches high-school students h
 - **Accessibility.** Settings for a dyslexia-friendly font and text size, plus a dedicated safety and privacy page.
 
 ## National initiative: «بأسمائنا يعلو العلم»
-[`uae-flag.html`](uae-flag.html) is an interactive Arabic page for UAE National Day. Each name a visitor writes raises the UAE flag one step up the pole (55 names reach the top), adds the name to the wall, counts entries per emirate and offers a downloadable participation certificate.
+[`uae-flag.html`](uae-flag.html) is an interactive bilingual (Arabic / English) page for UAE National Day. Each name a visitor writes, in Arabic or English, raises the UAE flag one step up the pole (1,000 names reach the top), adds the name to a searchable wall, counts entries per emirate and offers a downloadable participation certificate in either language.
 
 ## Tech
 Plain HTML, CSS and JavaScript, with no build step and no backend. The 3D visuals use `model-viewer`. Progress is stored in the browser, so no student data leaves the device.
