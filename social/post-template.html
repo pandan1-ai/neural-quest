@@ -1,0 +1,147 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#c9a24a;--gold2:#e6c77a;--soft:#f1e2b8;--ivory:#f6efe0;
+    --sadu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Crect width='48' height='24' fill='%238c1d18'/%3E%3Cpath d='M0 24 12 12 24 24Z' fill='%23f4ead5'/%3E%3Cpath d='M24 24 36 12 48 24Z' fill='%23c9a24a'/%3E%3Cpath d='M0 0 12 12 24 0Z' fill='%23c9a24a'/%3E%3Cpath d='M24 0 36 12 48 0Z' fill='%23f4ead5'/%3E%3Crect x='10' y='10' width='4' height='4' transform='rotate(45 12 12)' fill='%23111'/%3E%3Crect x='34' y='10' width='4' height='4' transform='rotate(45 36 12)' fill='%23111'/%3E%3C/svg%3E");
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;overflow:hidden}
+  body{font-family:"IBM Plex Sans Arabic",sans-serif;color:var(--ivory);overflow:hidden;position:relative;
+    background:
+      radial-gradient(60% 40% at 72% 88%, rgba(255,214,150,.55), transparent 70%),
+      linear-gradient(180deg,#060d1b 0%,#0f2246 45%,#2d4f80 72%,#c48a5c 100%);}
+  .sadu{position:absolute;left:0;right:0;height:var(--sh);background:var(--sadu) repeat-x center/auto 100%}
+  .sadu.t{top:0}.sadu.b{bottom:0}
+  .stars{position:absolute;inset:0;background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 33% 9%,#fff 50%,transparent 51%),
+    radial-gradient(1.6px 1.6px at 58% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 82% 22%,#fff 50%,transparent 51%),
+    radial-gradient(1.3px 1.3px at 90% 6%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 22% 32%,#fff 50%,transparent 51%),
+    radial-gradient(1.2px 1.2px at 70% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 46% 26%,#fff 50%,transparent 51%);opacity:.8}
+  .skyline{position:absolute;left:0;right:0;bottom:var(--sh);height:var(--cityh);opacity:.9}
+
+  /* pole + flag scene */
+  .scene{position:absolute;direction:ltr}
+  .pole{position:absolute;left:0;top:0;bottom:0;width:var(--pw);border-radius:4px;background:linear-gradient(90deg,#7f8898,#f4f6fa 45%,#6e7787)}
+  .finial{position:absolute;left:calc(var(--pw)/2);top:calc(var(--pw)*-2.2);width:calc(var(--pw)*2.6);height:calc(var(--pw)*2.6);transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,#b8892c)}
+  .flag{position:absolute;left:var(--pw);top:var(--ft);width:var(--fw);aspect-ratio:2/1;display:grid;grid-template-columns:1fr 3fr;
+    transform:perspective(900px) rotateY(-8deg) skewY(-2deg);transform-origin:left center;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .flag .r{background:#f00}.flag .s{display:grid;grid-template-rows:1fr 1fr 1fr}
+  .flag .s i:nth-child(1){background:#00732f}.flag .s i:nth-child(2){background:#fff}.flag .s i:nth-child(3){background:#000}
+  .flag:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,rgba(255,255,255,.18) 45%,transparent 58%,rgba(0,0,0,.18) 75%,transparent 90%)}
+  .rope{position:absolute;left:calc(var(--pw) + 2px);top:0;bottom:0;width:2px;background:rgba(240,240,240,.55)}
+  .notches{position:absolute;right:calc(100% - 0px);top:0;bottom:0;width:var(--nw)}
+  .notch{position:absolute;right:6px;height:2px;border-radius:2px;background:rgba(230,199,122,.85)}
+  .here{position:absolute;right:calc(100% + 14px);white-space:nowrap;direction:rtl;
+    font-weight:700;color:#1a1408;background:linear-gradient(135deg,var(--gold2),var(--gold));
+    border-radius:999px;padding:.25em .9em;box-shadow:0 0 0 6px rgba(201,162,74,.22),0 0 30px rgba(255,220,140,.6);font-size:var(--hs)}
+  .here.en{direction:ltr}
+
+  .badge{display:inline-block;border:2px solid rgba(233,212,154,.65);color:var(--soft);border-radius:999px;padding:.3em 1em;font-weight:700;background:rgba(0,0,0,.25)}
+  h1{font-family:"Reem Kufi",sans-serif;font-weight:700;margin:0;line-height:1.05;text-shadow:0 6px 24px rgba(0,0,0,.35)}
+  h1 .g{background:linear-gradient(180deg,#f6dc94,#c9a24a 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-weight:600;margin:0;color:#fff}
+  .goal{display:inline-block;font-weight:700;color:#1a1408;background:var(--soft);border-radius:999px;padding:.25em 1em}
+  .qrbox{background:#fff;border-radius:22px;padding:14px;box-shadow:0 14px 40px rgba(0,0,0,.35);text-align:center;color:#08111f}
+  .qrbox img{display:block;width:100%;height:auto}
+  .qrbox b{display:block;font-size:.8em;margin-top:6px}
+  .sponsor{display:inline-flex;align-items:center;gap:.5em;font-weight:600;color:var(--ivory);background:rgba(0,0,0,.3);border:1.5px solid rgba(201,162,74,.6);border-radius:999px;padding:.25em .4em .25em 1em}
+  .sponsor bdi{direction:ltr;font-weight:700;color:#1a1408;background:linear-gradient(135deg,var(--gold2),var(--gold));border-radius:999px;padding:.1em .7em}
+  [dir=ltr] .sponsor{padding:.25em 1em .25em .4em}
+  .cta{font-weight:700;color:#fff;background:linear-gradient(135deg,#0c9a47,#00732f);border-radius:18px;padding:.45em 1.1em;display:inline-block;box-shadow:0 10px 30px rgba(0,115,47,.45)}
+
+  /* ----- layouts ----- */
+  .text{position:absolute;text-align:center}
+  /* portrait post 1080x1350 */
+  body.post{width:1080px;height:1350px;--sh:22px;--cityh:150px;--pw:16px;--fw:430px;--ft:40px;--nw:60px;--hs:30px}
+  .post .text.top{left:60px;right:60px;top:74px}
+  .post .badge{font-size:28px}
+  .post h1{font-size:118px;margin-top:22px}
+  .post .scene{left:470px;top:470px;height:500px}
+  [lang=en] .post .sub{font-size:36px;max-width:640px}
+  .post .bottom{position:absolute;left:60px;right:60px;bottom:66px;display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+  .post .bottom .info{text-align:start;display:grid;gap:16px;justify-items:start}
+  .post .sub{font-size:40px}.post .goal{font-size:28px}.post .sponsor{font-size:26px}
+  .post .qrbox{width:230px;font-size:26px}
+  /* story 1080x1920 */
+  body.story{width:1080px;height:1920px;--sh:26px;--cityh:200px;--pw:18px;--fw:470px;--ft:50px;--nw:70px;--hs:34px}
+  .story .text.top{left:60px;right:60px;top:150px}
+  .story .badge{font-size:32px}
+  .story h1{font-size:136px;margin-top:30px}
+  .story .scene{left:460px;top:680px;height:540px}
+  .story .bottom{position:absolute;left:70px;right:70px;bottom:250px;display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center}
+  .story .sub{font-size:46px}.story .goal{font-size:32px}.story .sponsor{font-size:30px}
+  .story .row{display:flex;align-items:center;gap:34px}
+  .story .qrbox{width:250px;font-size:26px}
+  .story .tap{position:absolute;left:0;right:0;bottom:110px;text-align:center;font-weight:700;font-size:34px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+  /* wide 1200x675 */
+  body.wide{width:1200px;height:675px;--sh:14px;--cityh:110px;--pw:12px;--fw:290px;--ft:30px;--nw:46px;--hs:22px}
+  .wide .scene{left:300px;top:110px;height:440px}
+  .wide .text.side{right:40px;top:70px;width:550px}
+  .wide .badge{font-size:22px}
+  .wide h1{font-size:72px;margin-top:16px}
+  [lang=en] .wide h1, [lang=en].wide h1{font-size:64px}
+  .wide .sub{font-size:30px;margin-top:14px}
+  .wide .meta{display:flex;justify-content:center;gap:16px;margin-top:22px;align-items:center;flex-wrap:wrap}
+  .wide .goal{font-size:22px}.wide .sponsor{font-size:21px}
+  .wide .cta{font-size:26px;margin-top:22px}
+</style></head>
+<body>
+<div class="stars"></div>
+<svg class="skyline" viewBox="0 0 1080 200" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#0b1426" d="M0 200V120h60V80h50v40h40V60h30V40h20v20h30v60h50V90h60v110zM360 200V100h40V70h30v30h40v-40h50v140zM520 200V130h50V20l10-20 10 20v110h40V80h60v120zM740 200V110h40V70h80v50h50V90h60v110zM990 200V60h40v40h50v100z" opacity=".95"/>
+  <path fill="#0b1426" d="M240 200a46 46 0 0 1 92 0zM820 200a38 38 0 0 1 76 0z"/>
+</svg>
+<div class="sadu t"></div><div class="sadu b"></div>
+<div id="root"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const fmt = q.get('f') || 'post', lang = q.get('l') || 'ar';
+document.body.className = fmt;
+document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+document.documentElement.lang = lang;
+const T = lang === 'ar' ? {
+  badge:'🇦🇪 مبادرة وطنية · عيد الاتحاد الـ 55',
+  title:'بأسمائنا<br><span class="g">يعلو العلم</span>',
+  titleWide:'بأسمائنا <span class="g">يعلو العلم</span>',
+  sub:'اكتب اسمك… وارفع علم الإمارات', goal:'الهدف: ١٬٠٠٠ اسم', here:'اسمك هنا ✍️',
+  scan:'امسح الرمز', sponsor:'راعي المبادرة', tap:'👆 اضغط على الرابط وشارك باسمك', cta:'شارك الآن · الرابط بالأسفل',
+} : {
+  badge:'🇦🇪 A National Initiative · 55th Union Day',
+  title:'Our Names<br><span class="g">Raise the Flag</span>',
+  titleWide:'Our Names <span class="g">Raise the Flag</span>',
+  sub:'Write your name and raise the UAE flag', goal:'Goal: 1,000 names', here:'Your name here ✍️',
+  scan:'Scan to join', sponsor:'Initiative sponsor', tap:'👆 Tap the link and add your name', cta:'Join now · link below',
+};
+const scene = (h) => {
+  let notches = '';
+  const n = 22;
+  for (let i = 0; i < n; i++) {
+    const y = (i + 1) / (n + 1) * 100;
+    const w = i % 5 === 4 ? 30 : 16;
+    notches += `<span class="notch" style="top:${y}%;width:${w}px;opacity:${i < 7 ? .35 : .9}"></span>`;
+  }
+  return `<div class="scene" style="width:1px">
+    <div class="notches">${notches}<span class="here ${lang}" style="top:calc(var(--ft) + var(--fw)/2 + 26px)">${T.here}</span></div>
+    <div class="rope"></div><div class="pole"></div><div class="finial"></div>
+    <div class="flag"><div class="r"></div><div class="s"><i></i><i></i><i></i></div></div>
+  </div>`;
+};
+const sponsor = `<span class="sponsor">${T.sponsor} <bdi>@aaalkindi250</bdi></span>`;
+const qr = `<div class="qrbox"><img src="qr-uae-flag.png" alt=""><b>${T.scan}</b></div>`;
+let html = '';
+if (fmt === 'post') {
+  html = `<div class="text top"><span class="badge">${T.badge}</span><h1>${T.title}</h1></div>${scene()}
+  <div class="bottom"><div class="info"><p class="sub">${T.sub}</p><span class="goal">${T.goal}</span>${sponsor}</div>${qr}</div>`;
+} else if (fmt === 'story') {
+  html = `<div class="text top"><span class="badge">${T.badge}</span><h1>${T.title}</h1></div>${scene()}
+  <div class="bottom"><p class="sub">${T.sub}</p><div class="row">${qr}<div style="display:grid;gap:18px;justify-items:center"><span class="goal">${T.goal}</span>${sponsor}</div></div></div>
+  <div class="tap">${T.tap}</div>`;
+} else {
+  html = `${scene()}<div class="text side"><span class="badge">${T.badge}</span><h1>${T.titleWide}</h1><p class="sub">${T.sub}</p>
+  <div class="meta"><span class="goal">${T.goal}</span>${sponsor}</div><div class="cta">${T.cta}</div></div>`;
+}
+document.getElementById('root').innerHTML = html;
+</script>
+</body></html>
