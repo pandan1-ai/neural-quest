@@ -325,6 +325,21 @@
   .story-title { font-family: var(--display); font-size: 6cqw; font-weight: 700; margin: 0; }
   .story-tags { font-size: 3.8cqw; font-weight: 700; margin: 1cqw 0 0; }
   .story-url { font-size: 3.2cqw; margin: 1cqw 0 0; direction: ltr; opacity: 0.85; }
+  .story-sponsor { font-size: 4cqw; font-weight: 700; margin: 1.6cqw 0 0; }
+  .story-sponsor bdi { color: #6b1410; }
+
+  /* sponsor credit */
+  .sponsor {
+    display: inline-flex; align-items: center; gap: 10px; margin: 18px 0 0;
+    padding: 6px 8px 6px 16px; border-radius: 999px;
+    background: var(--panel-2); border: 1px solid var(--line-gold); font-size: 14px; color: var(--text-dim);
+  }
+  [dir="ltr"] .sponsor { padding: 6px 16px 6px 8px; }
+  .handle {
+    direction: ltr; font-weight: 700; color: #1a1408; font-size: 15px;
+    background: linear-gradient(135deg, var(--gold-2), var(--gold)); border-radius: 999px; padding: 3px 12px;
+  }
+  footer .handle { font-size: 12.5px; padding: 1px 8px; }
   .story-hint { color: var(--text); font-weight: 600; margin: 0; text-align: center; }
   .story-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 
@@ -353,6 +368,7 @@
       <span class="eyebrow" data-i18n="badge"></span>
       <h1 data-i18n-html="title"></h1>
       <p class="lede" data-i18n="lede"></p>
+      <p class="sponsor"><span data-i18n="sponsorLabel"></span> <bdi class="handle">@aaalkindi250</bdi></p>
     </section>
 
     <section class="card scene-card" data-i18n-aria="sceneLabel">
@@ -438,6 +454,7 @@
 </div>
 <div class="sadu" aria-hidden="true"></div>
 <footer>
+  <span data-i18n="sponsorLabel"></span> <bdi class="handle">@aaalkindi250</bdi> ·
   <span data-i18n="privacy"></span>
   · <button type="button" id="reset" data-i18n="reset"></button>
 </footer>
@@ -458,6 +475,7 @@
     <div class="story-foot">
       <p class="story-title" data-i18n="pageTitle"></p>
       <p class="story-tags" data-i18n="hashtags"></p>
+      <p class="story-sponsor"><span data-i18n="sponsorLabel"></span> <bdi dir="ltr">@aaalkindi250</bdi></p>
       <p class="story-url">pandan1-ai.github.io/neural-quest/uae-flag.html</p>
     </div>
   </div>
@@ -482,6 +500,7 @@
   const LANG_KEY = "uae-flag-initiative-lang";
   const WALL_LIMIT = 400;
   const SHARE_URL = "https://pandan1-ai.github.io/neural-quest/uae-flag.html";
+  const HANDLE = "@aaalkindi250";   // the initiative's sponsor account
   const EMIRATES = [
     { id: "أبوظبي", en: "Abu Dhabi" },
     { id: "دبي", en: "Dubai" },
@@ -525,7 +544,8 @@
       storyBadge: "🇦🇪 عيد الاتحاد الـ 55",
       storyRaised: "رفعتُ علم الإمارات",
       storyNum: (n, g) => "المشارك رقم " + n + " من " + g,
-      storyHint: "📸 التقط صورة للشاشة وشاركها في حساباتك",
+      storyHint: "📸 التقط صورة للشاشة وشاركها، ولا تنسَ الإشارة إلى ⁦@aaalkindi250⁩",
+      sponsorLabel: "راعي المبادرة",
       saveImage: "حفظ الصورة",
       close: "إغلاق",
       hashtags: "#عيد_الاتحاد_55  #بأسمائنا_يعلو_العلم",
@@ -552,7 +572,7 @@
       copied: "تم نسخ رابط المبادرة ✅",
       confirmReset: "سيتم حذف جميع الأسماء المحفوظة على هذا الجهاز وإنزال العلم إلى البداية. هل أنت متأكد؟",
       resetDone: "تمت إعادة تعيين المبادرة",
-      shareText: "شاركتُ في مبادرة «بأسمائنا يعلو العلم» ورفعتُ علم الإمارات 🇦🇪 شارك أنت أيضاً:",
+      shareText: "شاركتُ في مبادرة «بأسمائنا يعلو العلم» برعاية ⁦@aaalkindi250⁩ ورفعتُ علم الإمارات 🇦🇪 شارك أنت أيضاً:",
       summit: "القمة",
       start: "بداية السارية",
       stages: [
@@ -603,7 +623,8 @@
       storyBadge: "🇦🇪 55th Union Day",
       storyRaised: "I raised the UAE flag",
       storyNum: (n, g) => "Participant " + n + " of " + g,
-      storyHint: "📸 Take a screenshot and share it on your accounts",
+      storyHint: "📸 Take a screenshot, share it and tag @aaalkindi250",
+      sponsorLabel: "Initiative sponsor",
       saveImage: "Save image",
       close: "Close",
       hashtags: "#UAENationalDay  #OurNamesRaiseTheFlag",
@@ -630,7 +651,7 @@
       copied: "Initiative link copied ✅",
       confirmReset: "This deletes every name saved on this device and lowers the flag to the start. Are you sure?",
       resetDone: "The initiative has been reset",
-      shareText: "I took part in “Our Names Raise the Flag” and helped raise the UAE flag 🇦🇪 Join in:",
+      shareText: "I took part in “Our Names Raise the Flag”, sponsored by @aaalkindi250, and helped raise the UAE flag 🇦🇪 Join in:",
       summit: "Summit",
       start: "Foot of the pole",
       stages: [
@@ -1372,7 +1393,11 @@
     g.font = "700 64px 'Reem Kufi', sans-serif"; g.fillText(t.pageTitle, cx, 1640);
     g.font = "700 40px 'IBM Plex Sans Arabic', sans-serif"; g.fillText(t.hashtags, cx, 1720);
     g.direction = "ltr"; g.font = "500 34px 'IBM Plex Sans Arabic', sans-serif";
-    g.fillText("pandan1-ai.github.io/neural-quest/uae-flag.html", cx, 1790);
+    g.fillText("pandan1-ai.github.io/neural-quest/uae-flag.html", cx, 1850);
+    g.direction = lang === "ar" ? "rtl" : "ltr";
+    g.font = "700 42px 'IBM Plex Sans Arabic', sans-serif";
+    g.fillStyle = "#2a1d0a";
+    g.fillText(t.sponsorLabel + " ⁦" + HANDLE + "⁩", cx, 1785);
     return cv;
   }
 
@@ -1428,7 +1453,9 @@
     g.font = "700 30px 'IBM Plex Sans Arabic', sans-serif"; g.fillStyle = "#9a7a2e";
     g.fillText(c.number(fmt(n)) + "  ·  " + new Date().toLocaleDateString(lang === "ar" ? "ar-AE" : "en-GB"), cx, 780);
     g.font = "700 34px 'Reem Kufi', sans-serif"; g.fillStyle = "#1b1b1b";
-    g.fillText(c.closing, cx, 870);
+    g.fillText(c.closing, cx, 850);
+    g.font = "600 26px 'IBM Plex Sans Arabic', sans-serif"; g.fillStyle = "#6b5a2e";
+    g.fillText(T().sponsorLabel + " ⁦" + HANDLE + "⁩", cx, 905);
     return cv;
   }
 
