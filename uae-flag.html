@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بأسمائنا يعلو العلم</title>
 <meta name="description" content="مبادرة وطنية إماراتية تفاعلية: اكتب اسمك بالعربية أو الإنجليزية فيرتفع علم دولة الإمارات خطوة نحو القمة. An interactive UAE national initiative: every name raises the flag.">
+<link rel="canonical" href="https://pandan1-ai.github.io/neural-quest/uae-flag.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pandan1-ai.github.io/neural-quest/uae-flag.html">
+<meta property="og:title" content="بأسمائنا يعلو العلم 🇦🇪 Our Names Raise the Flag">
+<meta property="og:description" content="اكتب اسمك وارفع علم الإمارات مع ألف اسم احتفاءً بعيد الاتحاد الـ 55. Write your name and help raise the UAE flag.">
+<meta property="og:image" content="https://pandan1-ai.github.io/neural-quest/src/assets/uae-flag-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_AE">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="بأسمائنا يعلو العلم 🇦🇪 Our Names Raise the Flag">
+<meta name="twitter:description" content="اكتب اسمك وارفع علم الإمارات مع ألف اسم. Write your name and help raise the UAE flag.">
+<meta name="twitter:image" content="https://pandan1-ai.github.io/neural-quest/src/assets/uae-flag-og.png">
+<meta name="theme-color" content="#0b1424">
+<link rel="icon" type="image/svg+xml" href="src/assets/icons/favicon.svg">
+<link rel="apple-touch-icon" href="src/assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -175,6 +192,64 @@
     visibility: hidden;
   }
   .toast.show { transform: translate(-50%, 0); visibility: visible; }
+  /* ---------- Screenshot-ready social card ---------- */
+  .story {
+    position: fixed; inset: 0; z-index: 20;
+    background: rgba(4, 8, 16, 0.97);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; padding: 16px;
+  }
+  .story[hidden] { display: none; }
+  .story-card {
+    position: relative; overflow: hidden;
+    height: min(76vh, 760px); aspect-ratio: 9 / 16; max-width: 100%;
+    border-radius: 24px; border: 1px solid rgba(201,162,74,0.6);
+    background:
+      radial-gradient(120% 60% at 50% 0%, #3a78c2 0%, transparent 70%),
+      linear-gradient(180deg, #1d3557 0%, #c98a5a 78%, #e9b97a 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    text-align: center; padding: 7% 7% 6%;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    container-type: inline-size;
+  }
+  .story-card::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 1.6cqw; min-height: 5px;
+    background: linear-gradient(to left, var(--red) 0 25%, var(--green) 25% 50%, #fff 50% 75%, var(--black) 75% 100%);
+  }
+  .story-badge {
+    font-weight: 700; font-size: 4.2cqw; color: var(--gold-soft);
+    border: 1px solid rgba(233,212,154,0.6); border-radius: 999px; padding: 1.4cqw 4cqw;
+    background: rgba(0,0,0,0.25);
+  }
+  .story-flag-wrap { display: flex; align-items: flex-start; gap: 0; margin-top: 2cqw; }
+  .story-pole { width: 1.6cqw; height: 58cqw; background: linear-gradient(90deg,#8d96a6,#f1f4f8,#7a8392); border-radius: 2px; position: relative; }
+  .story-pole::before { content: ""; position: absolute; top: -3cqw; left: 50%; transform: translateX(-50%); width: 4cqw; height: 4cqw; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff3c4, #b8892c); }
+  .story-flag {
+    width: 52cqw; aspect-ratio: 2 / 1; display: grid; grid-template-columns: 1fr 3fr;
+    transform-origin: left center; animation: wave 2.4s ease-in-out infinite;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  }
+  .story-flag .r { background: var(--red); }
+  .story-flag .s { display: grid; grid-template-rows: 1fr 1fr 1fr; }
+  .story-flag .s i:nth-child(1) { background: var(--green); }
+  .story-flag .s i:nth-child(2) { background: #fff; }
+  .story-flag .s i:nth-child(3) { background: #000; }
+  @keyframes wave { 0%,100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(-3deg) scaleX(0.97); } }
+  .story-raised { font-family: "Reem Kufi", sans-serif; font-size: 7cqw; font-weight: 700; margin: 0; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.35); }
+  .story-name {
+    font-family: "Reem Kufi", sans-serif; font-weight: 700; color: #fff6dc;
+    font-size: 11cqw; line-height: 1.15; margin: 1cqw 0; word-break: break-word;
+    text-shadow: 0 3px 14px rgba(0,0,0,0.45);
+  }
+  .story-num { font-size: 4.6cqw; font-weight: 800; color: #1a1408; background: var(--gold-soft); border-radius: 999px; padding: 1.2cqw 4cqw; display: inline-block; }
+  .story-bar { width: 80%; height: 2.2cqw; border-radius: 999px; background: rgba(0,0,0,0.25); overflow: hidden; margin: 3cqw auto 0; }
+  .story-bar span { display: block; height: 100%; background: linear-gradient(to left, var(--green), #fff 60%, var(--red)); }
+  .story-foot { color: #2a1d0a; }
+  .story-title { font-family: "Reem Kufi", sans-serif; font-size: 6cqw; font-weight: 700; margin: 0; }
+  .story-tags { font-size: 3.8cqw; font-weight: 700; margin: 1cqw 0 0; }
+  .story-url { font-size: 3.2cqw; margin: 1cqw 0 0; direction: ltr; opacity: 0.85; }
+  .story-hint { color: var(--text); font-weight: 700; margin: 0; text-align: center; }
+  .story-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   @media (prefers-reduced-motion: reduce) {
@@ -237,6 +312,7 @@
       <div class="cert" id="cert" aria-live="polite">
         <p id="certText"></p>
         <div class="actions">
+          <button class="btn btn-ghost" id="openStory" type="button" data-i18n="storyBtn"></button>
           <button class="btn btn-ghost" id="dlCert" type="button" data-i18n="download"></button>
           <button class="btn btn-ghost" id="share" type="button" data-i18n="share"></button>
         </div>
@@ -264,6 +340,34 @@
     <span data-i18n="privacy"></span>
     · <button type="button" id="reset" data-i18n="reset"></button>
   </footer>
+</div>
+<div class="story" id="story" role="dialog" aria-modal="true" data-i18n-aria="storyBtn" hidden>
+  <div class="story-card" id="storyCard">
+    <div>
+      <div class="story-badge" data-i18n="storyBadge"></div>
+    </div>
+    <div class="story-flag-wrap" dir="ltr" aria-hidden="true">
+      <div class="story-pole"></div>
+      <div class="story-flag"><div class="r"></div><div class="s"><i></i><i></i><i></i></div></div>
+    </div>
+    <div>
+      <p class="story-raised" data-i18n="storyRaised"></p>
+      <div class="story-name"><bdi id="storyName"></bdi></div>
+      <span class="story-num" id="storyNum"></span>
+      <div class="story-bar"><span id="storyBar"></span></div>
+    </div>
+    <div class="story-foot">
+      <p class="story-title" data-i18n="pageTitle"></p>
+      <p class="story-tags" data-i18n="hashtags"></p>
+      <p class="story-url">pandan1-ai.github.io/neural-quest/uae-flag.html</p>
+    </div>
+  </div>
+  <p class="story-hint" data-i18n="storyHint"></p>
+  <div class="story-actions">
+    <button class="btn btn-primary" id="saveStory" type="button" data-i18n="saveImage"></button>
+    <button class="btn btn-ghost" id="shareStory" type="button" data-i18n="share"></button>
+    <button class="btn btn-ghost" id="closeStory" type="button" data-i18n="close"></button>
+  </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 <span class="sr-only" id="live" aria-live="polite"></span>
@@ -312,6 +416,15 @@
       submit: "ارفع العلم 🇦🇪",
       download: "تحميل شهادة المشاركة",
       share: "شارك المبادرة",
+      storyBtn: "بطاقة السوشال ميديا 📸",
+      storyBadge: "🇦🇪 عيد الاتحاد الـ 55",
+      storyRaised: "رفعتُ علم الإمارات",
+      storyNum: (n, g) => "المشارك رقم " + n + " من " + g,
+      storyHint: "📸 التقط صورة للشاشة وشاركها في حساباتك",
+      saveImage: "حفظ الصورة",
+      close: "إغلاق",
+      hashtags: "#عيد_الاتحاد_55  #بأسمائنا_يعلو_العلم",
+      storyFile: "بطاقة-بأسمائنا-يعلو-العلم.png",
       emiratesTitle: "مشاركة الإمارات السبع",
       namesTitle: "أسماء رفعت العلم",
       searchPh: "ابحث عن اسم…",
@@ -370,6 +483,15 @@
       submit: "Raise the flag 🇦🇪",
       download: "Download certificate",
       share: "Share the initiative",
+      storyBtn: "Social media card 📸",
+      storyBadge: "🇦🇪 55th Union Day",
+      storyRaised: "I raised the UAE flag",
+      storyNum: (n, g) => "Participant " + n + " of " + g,
+      storyHint: "📸 Take a screenshot and share it on your accounts",
+      saveImage: "Save image",
+      close: "Close",
+      hashtags: "#UAENationalDay  #OurNamesRaiseTheFlag",
+      storyFile: "our-names-raise-the-flag-card.png",
       emiratesTitle: "The Seven Emirates",
       namesTitle: "Names that raised the flag",
       searchPh: "Search for a name…",
@@ -423,6 +545,10 @@
   let state = load();
   let lang = "ar";
   try { if (localStorage.getItem(LANG_KEY) === "en") lang = "en"; } catch (e) {}
+  // A link like uae-flag.html?lang=en opens straight in English (and ?lang=ar in Arabic).
+  const urlLang = new URLSearchParams(location.search).get("lang");
+  if (urlLang === "en" || urlLang === "ar") lang = urlLang;
+  const SHARE_URL = "https://pandan1-ai.github.io/neural-quest/uae-flag.html";
   const T = () => I18N[lang];
 
   // ---------- DOM ----------
@@ -484,6 +610,7 @@
     if (certEl.classList.contains("show")) {
       certText.textContent = t.thanks(iso(certEl.dataset.name), fmt(Number(certEl.dataset.n)));
     }
+    if (!storyEl.hidden) fillStory();
     errorEl.textContent = "";
     render(false);
   }
@@ -825,8 +952,122 @@
     }
 
     nameInput.value = ""; wishInput.value = "";
-    nameInput.focus();
+    // give the flag a moment to rise, then show the screenshot-ready card
+    setTimeout(openStory, reduceMotion ? 0 : 1400);
   });
+
+  // ---------- Social card ----------
+  const storyEl = $("story");
+  function fillStory() {
+    const t = T();
+    const n = Number(certEl.dataset.n) || state.entries.length;
+    $("storyName").textContent = certEl.dataset.name || "";
+    $("storyNum").textContent = t.storyNum(fmt(n), fmt(GOAL));
+    $("storyBar").style.width = Math.min(100, (n / GOAL) * 100) + "%";
+  }
+  function openStory() {
+    if (!certEl.dataset.name) return;
+    fillStory();
+    storyEl.hidden = false;
+    $("closeStory").focus();
+  }
+  function closeStory() {
+    storyEl.hidden = true;
+    nameInput.focus();
+  }
+  $("openStory").addEventListener("click", openStory);
+  $("closeStory").addEventListener("click", closeStory);
+  storyEl.addEventListener("click", (e) => { if (e.target === storyEl) closeStory(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !storyEl.hidden) closeStory(); });
+
+  async function makeStoryImage() {
+    try { await document.fonts.load('700 60px "Reem Kufi"'); await document.fonts.load('700 30px "Tajawal"'); } catch (e) {}
+    const t = T();
+    const name = certEl.dataset.name || "";
+    const n = Number(certEl.dataset.n) || 0;
+    const W = 1080, H = 1920, cx = W / 2;
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const g = cv.getContext("2d");
+    const bg = g.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#1d3557"); bg.addColorStop(0.78, "#c98a5a"); bg.addColorStop(1, "#e9b97a");
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    const glow = g.createRadialGradient(cx, 0, 10, cx, 0, 900);
+    glow.addColorStop(0, "rgba(58,120,194,0.9)"); glow.addColorStop(1, "rgba(58,120,194,0)");
+    g.fillStyle = glow; g.fillRect(0, 0, W, H);
+    // top stripe
+    [[COLORS.red, 0], [COLORS.green, 1], ["#fff", 2], ["#000", 3]].forEach(([c, i]) => {
+      g.fillStyle = c; g.fillRect(W - (i + 1) * W / 4, 0, W / 4, 16);
+    });
+    g.textAlign = "center"; g.direction = lang === "ar" ? "rtl" : "ltr";
+    // badge
+    g.font = '700 44px "Tajawal", sans-serif';
+    const bw = g.measureText(t.storyBadge).width + 80;
+    g.fillStyle = "rgba(0,0,0,0.25)"; g.strokeStyle = "rgba(233,212,154,0.7)"; g.lineWidth = 2;
+    g.beginPath(); g.roundRect(cx - bw / 2, 120, bw, 84, 42); g.fill(); g.stroke();
+    g.fillStyle = "#e9d49a"; g.fillText(t.storyBadge, cx, 177);
+    // pole + flag
+    const px = 250, ptop = 300, fw = 560, fh = 280;
+    const pg = g.createLinearGradient(px - 9, 0, px + 9, 0);
+    pg.addColorStop(0, "#8d96a6"); pg.addColorStop(0.5, "#f1f4f8"); pg.addColorStop(1, "#7a8392");
+    g.fillStyle = pg; g.fillRect(px - 9, ptop, 18, 620);
+    g.fillStyle = "#c9a24a"; g.beginPath(); g.arc(px, ptop - 10, 22, 0, Math.PI * 2); g.fill();
+    const fx = px + 9, fy = ptop + 20;
+    for (let i = 0; i < fw; i += 2) {
+      const k = i / fw, dy = Math.sin(i * 0.018) * 18 * k;
+      if (i < fw / 4) { g.fillStyle = COLORS.red; g.fillRect(fx + i, fy + dy, 2.6, fh); }
+      else {
+        g.fillStyle = COLORS.green; g.fillRect(fx + i, fy + dy, 2.6, fh / 3 + 1);
+        g.fillStyle = "#fff"; g.fillRect(fx + i, fy + dy + fh / 3, 2.6, fh / 3 + 1);
+        g.fillStyle = "#000"; g.fillRect(fx + i, fy + dy + 2 * fh / 3, 2.6, fh / 3);
+      }
+      const sh = Math.cos(i * 0.018) * 0.18 * k;
+      g.fillStyle = sh > 0 ? "rgba(255,255,255," + sh + ")" : "rgba(0,0,0," + (-sh) + ")";
+      g.fillRect(fx + i, fy + dy, 2.6, fh);
+    }
+    // texts
+    g.shadowColor = "rgba(0,0,0,0.4)"; g.shadowBlur = 18;
+    g.fillStyle = "#fff"; g.font = '700 76px "Reem Kufi", sans-serif';
+    g.fillText(t.storyRaised, cx, 1100);
+    g.fillStyle = "#fff6dc"; g.font = '700 118px "Reem Kufi", sans-serif';
+    g.direction = /[؀-ۿ]/.test(name) ? "rtl" : "ltr";
+    g.fillText(name, cx, 1250, W - 120);
+    g.direction = lang === "ar" ? "rtl" : "ltr";
+    g.shadowBlur = 0;
+    const num = t.storyNum(fmt(n), fmt(GOAL));
+    g.font = '800 48px "Tajawal", sans-serif';
+    const nw = g.measureText(num).width + 80;
+    g.fillStyle = "#e9d49a"; g.beginPath(); g.roundRect(cx - nw / 2, 1310, nw, 84, 42); g.fill();
+    g.fillStyle = "#1a1408"; g.fillText(num, cx, 1367);
+    g.fillStyle = "rgba(0,0,0,0.25)"; g.beginPath(); g.roundRect(W * 0.1, 1440, W * 0.8, 24, 12); g.fill();
+    const pbar = g.createLinearGradient(W * 0.9, 0, W * 0.1, 0);
+    pbar.addColorStop(0, COLORS.green); pbar.addColorStop(0.6, "#fff"); pbar.addColorStop(1, COLORS.red);
+    g.fillStyle = pbar; g.beginPath(); g.roundRect(lang === "ar" ? W * 0.9 - W * 0.8 * Math.min(1, n / GOAL) : W * 0.1, 1440, Math.max(24, W * 0.8 * Math.min(1, n / GOAL)), 24, 12); g.fill();
+    g.fillStyle = "#2a1d0a";
+    g.font = '700 64px "Reem Kufi", sans-serif'; g.fillText(t.pageTitle, cx, 1640);
+    g.font = '700 40px "Tajawal", sans-serif'; g.fillText(t.hashtags, cx, 1720);
+    g.direction = "ltr"; g.font = '500 34px "Tajawal", sans-serif';
+    g.fillText("pandan1-ai.github.io/neural-quest/uae-flag.html", cx, 1790);
+    return cv;
+  }
+
+  $("saveStory").addEventListener("click", async () => {
+    const cv = await makeStoryImage();
+    const t = T();
+    // On phones, the share sheet lets people post the image straight to Instagram, X, WhatsApp…
+    try {
+      const blob = await new Promise((r) => cv.toBlob(r, "image/png"));
+      const file = new File([blob], t.storyFile, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], text: t.shareText + " " + SHARE_URL });
+        return;
+      }
+    } catch (e) { if (e && e.name === "AbortError") return; }
+    const a = document.createElement("a");
+    a.download = t.storyFile;
+    a.href = cv.toDataURL("image/png");
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  $("shareStory").addEventListener("click", () => $("share").click());
 
   // ---------- Certificate ----------
   async function makeCertificate(name, n) {
@@ -878,7 +1119,7 @@
 
   $("share").addEventListener("click", async () => {
     const t = T();
-    const url = location.href;
+    const url = lang === "en" ? SHARE_URL + "?lang=en" : SHARE_URL;
     try {
       if (navigator.share) { await navigator.share({ title: t.pageTitle, text: t.shareText, url }); return; }
       await navigator.clipboard.writeText(t.shareText + " " + url);
